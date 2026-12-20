@@ -1,0 +1,119 @@
+---
+import "@fontsource-variable/playfair-display/wght-italic.css";
+import { Image } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import TextRing from "../components/TextRing.astro";
+import logo from "../assets/pages/logo-404.png";
+---
+<BaseLayout noindex>
+  <section class="lost" aria-labelledby="lost-title">
+    <div class="lost__content">
+      <div class="lost__text">
+        <div class="lost__titles">
+          <p class="t-mono-eyebrow lost__eyebrow">ERROR 404 // OFF THE TRAIL</p>
+          <h1 id="lost-title" class="t-display-cta">Looks like this<br /><span class="lost__accent">trail</span> ends here.</h1>
+          <p class="t-body-large lost__body">The page you are looking for doesn't exist or has been moved.</p>
+        </div>
+        <div class="lost__actions">
+          <a href="/" class="lost__btn"><span class="lost__btn-label">Back to Home</span></a>
+          <a href="/#work" class="lost__work">See my work →</a>
+        </div>
+      </div>
+      <div class="lost__badge" aria-hidden="true">
+        <TextRing size={220} fontSize={11} letterSpacing={2} duration={24} />
+        <Image src={logo} alt="" width={120} height={120} densities={[1, 2]} class="lost__logo" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .lost {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 70vh;
+    padding: 120px 32px;
+  }
+  .lost__content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 1016px;
+  }
+  .lost__text { display: flex; flex-direction: column; gap: 32px; flex: 1 0 0; min-width: 0; }
+  .lost__titles { display: flex; flex-direction: column; gap: 20px; }
+  /* +20px: Framer has an empty heading line here */
+  .lost__eyebrow { color: var(--color-text-primary); margin-bottom: 20px; }
+  .lost__accent {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 700;
+    color: var(--color-accent-burgundy);
+  }
+  .lost__body { max-width: 520px; color: var(--color-text-secondary); animation: lost-up 0.9s var(--ease-out) both; }
+  @keyframes lost-up { from { opacity: 0; transform: translateY(80px); } }
+
+  .lost__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
+
+  /* Framer "Medium" button: dark pill with a rotating light edge */
+  @property --lost-angle { syntax: "<angle>"; inherits: false; initial-value: 77deg; }
+  .lost__btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 20px;
+    border-radius: 37px;
+    background: conic-gradient(from var(--lost-angle), rgb(30 21 21) 270deg, rgb(223 239 215) 360deg);
+    box-shadow: inset 0 -1px 0 0 rgb(47 43 67 / 0.1), 0 1px 3px 0 rgb(47 43 67 / 0.1);
+    color: rgb(255 255 255);
+    text-decoration: none;
+    overflow: hidden;
+    animation: lost-spin 6s linear infinite;
+  }
+  .lost__btn::before {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    border-radius: 34px;
+    background: rgb(30 21 21);
+  }
+  .lost__btn-label {
+    position: relative;
+    font-family: Satoshi, var(--font-body);
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: -0.16px;
+    line-height: 24px;
+  }
+  @keyframes lost-spin { to { --lost-angle: 437deg; } }
+
+  .lost__work {
+    font-family: Inter, var(--font-body);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--color-accent-burgundy);
+    text-decoration: none;
+  }
+  .lost__work:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+  .lost__badge { position: relative; width: 220px; height: 220px; flex: none; display: grid; place-items: center; }
+  .lost__badge :global(.text-ring) { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .lost__logo { position: relative; z-index: 1; width: 120px; height: 120px; }
+
+  @media (min-width: 810px) and (max-width: 1199.98px) {
+    .lost { min-height: 77.8704vh; padding: 96px 32px; }
+    .lost__badge { width: 180px; height: 180px; }
+    .lost__work { font-size: 18px; }
+  }
+  @media (max-width: 809.98px) {
+    .lost { padding: 80px 24px; }
+    .lost__content { flex-direction: column; align-items: flex-start; gap: 40px; }
+    .lost__text { flex: none; width: 100%; }
+    .lost__badge { width: 150px; height: 150px; }
+    .lost__work { font-size: 17px; }
+  }
+</style>

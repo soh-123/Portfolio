@@ -1,0 +1,166 @@
+---
+import { Image } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import audiobook from "../assets/pages/audiobook.png";
+
+// One visible card in Framer; the "100 Days of Vector" card is hidden there.
+const projects = [
+  {
+    title: "AI Audiobook Creator",
+    href: "https://github.com/soh-123/Audiobook_creator",
+    image: audiobook,
+    alt: "AudioBook Creator logo: light green lettering inside a square outline on black",
+    tags: [
+      { label: "Python", tone: "python" },
+      { label: "Programming", tone: "link" },
+    ],
+  },
+];
+---
+<BaseLayout>
+  <section class="side-head" aria-labelledby="side-title">
+    <div class="side-head__inner">
+      <h1 id="side-title" class="t-header-48 side-head__title">Side Quests</h1>
+      <div class="side-head__sub">
+        <p>Design is my passion, but I make time sometimes to code and do artistic projects and challenges</p>
+      </div>
+    </div>
+  </section>
+
+  <ul class="side-grid" role="list">
+    {projects.map((p) => (
+      <li class="side-card">
+        <a href={p.href} target="_blank" rel="noopener noreferrer" class="side-card__link">
+          <div class="side-card__visual">
+            <Image src={p.image} alt={p.alt} width={969} widths={[540, 969]} sizes="(max-width: 809.98px) 100vw, 488px" class="side-card__img" />
+          </div>
+          <div class="side-card__content">
+            <ul class="side-card__tags" role="list">
+              {p.tags.map((t) => <li class:list={["side-card__tag", `is-${t.tone}`]}>{t.label}</li>)}
+            </ul>
+            <h2 class="t-header-20 side-card__title">{p.title}<span class="sr-only"> (opens GitHub in a new tab)</span></h2>
+          </div>
+        </a>
+      </li>
+    ))}
+  </ul>
+</BaseLayout>
+
+<style>
+  /* Header: Framer section "qrm2pf" */
+  .side-head {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 30px;
+    width: 100%;
+    padding: 100px 0 10px;
+  }
+  .side-head__inner {
+    display: flex;
+    flex-flow: column wrap;
+    align-items: flex-start;
+    gap: 32px;
+    flex: 1 0 0;
+    max-width: 67%;
+    padding: 0 20px;
+  }
+  .side-head__title {
+    width: 130%;
+    min-width: 300px;
+    max-width: 660px;
+    color: var(--color-accent-burgundy);
+  }
+  .side-head__sub { width: 100%; max-width: 720px; padding-top: 4px; }
+  .side-head__sub p {
+    min-width: 200px;
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: -0.5px;
+    line-height: 1.4;
+    color: var(--color-text-secondary);
+  }
+
+  /* Grid: two columns of fixed 200px rows; cards overflow their row, as in Framer */
+  .side-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(50px, 1fr));
+    grid-template-rows: repeat(2, 200px);
+    grid-auto-rows: 200px;
+    justify-content: center;
+    gap: 80px 60px;
+    width: 100%;
+    padding: 60px;
+    overflow: clip;
+    list-style: none;
+  }
+  .side-card {
+    justify-self: start;
+    align-self: start;
+    width: 488px;
+    animation: card-in 0.8s var(--ease-out) both;
+  }
+  @keyframes card-in { from { opacity: 0; transform: translateY(50px); } }
+
+  .side-card__link {
+    display: flex;
+    flex-direction: column;
+    border-radius: 16px;
+    color: inherit;
+    text-decoration: none;
+  }
+  .side-card__visual {
+    position: relative;
+    aspect-ratio: 1.5;
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  .side-card__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.1);
+    transition: transform var(--duration-spring) var(--ease-out);
+  }
+  .side-card__link:hover .side-card__img,
+  .side-card__link:focus-visible .side-card__img { transform: scale(1.15); }
+
+  .side-card__content { display: flex; flex-direction: column; gap: 16px; padding-top: 24px; }
+  .side-card__tags { display: flex; align-items: center; gap: 24px; padding: 0; list-style: none; }
+  .side-card__tag {
+    padding: 4px 8px;
+    border-radius: 69px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--color-tag-text);
+  }
+  .side-card__tag.is-python { background: var(--color-tag-python); }
+  .side-card__tag.is-link { background: var(--color-text-link); color: var(--color-tag-on-link); }
+  .side-card__title { color: var(--color-primary); }
+  .side-card__link:hover .side-card__title { text-decoration: underline; text-underline-offset: 4px; }
+
+  @media (min-width: 810px) and (max-width: 1199.98px) {
+    .side-head { height: 413px; }
+    .side-head__inner { flex-direction: row; flex: none; width: min-content; height: 100%; }
+    .side-head__title { width: auto; }
+    .side-head__sub { width: 220px; }
+  }
+  @media (max-width: 1199.98px) {
+    .side-grid {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .side-card { align-self: auto; }
+  }
+  @media (max-width: 809.98px) {
+    .side-head__inner { flex: none; width: 100%; max-width: 100%; }
+    .side-head__title { width: 300px; }
+    .side-head__sub { width: 0; }
+    .side-card { width: 100%; }
+  }
+</style>

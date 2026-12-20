@@ -1,0 +1,82 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const EMAIL = "sohier.lotfy@hotmail.com";
+---
+<BaseLayout>
+  <section class="contact" aria-labelledby="contact-title">
+    <div class="contact__left">
+      <h1 id="contact-title" class="t-header-48 contact__title slide-in">Thanks for stopping by — I’d love to connect</h1>
+      <div class="contact__touch slide-in slide-in--far">
+        <p class="contact__label">Get in touch</p>
+        <a class="contact__link" href={`mailto:${EMAIL}`}>
+          <span>{EMAIL}</span>
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M 13.667 1.583 L 4 1.583 C 3.586 1.583 3.25 1.919 3.25 2.333 C 3.25 2.747 3.586 3.083 4 3.083 L 11.856 3.083 L 1.803 13.136 C 1.51 13.429 1.51 13.904 1.803 14.197 C 2.096 14.49 2.571 14.49 2.864 14.197 L 12.917 4.144 L 12.917 12 C 12.917 12.414 13.252 12.75 13.667 12.75 C 14.081 12.75 14.417 12.414 14.417 12 L 14.417 2.333 C 14.417 1.919 14.081 1.583 13.667 1.583 Z" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact {
+    display: flex;
+    align-items: flex-end;
+    width: 100%;
+    max-width: 1800px;
+    margin-inline: auto;
+    padding: 100px;
+  }
+  .contact__left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 64px;
+    flex: 1;
+    max-width: 700px;
+  }
+  .contact__title { color: var(--color-text-primary); }
+  .contact__touch {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 43%;
+    min-width: 300px;
+  }
+  .contact__label {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--color-text-muted);
+  }
+  .contact__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: max-content;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--color-text-strong);
+    text-decoration: none;
+  }
+  .contact__link svg { flex: none; transition: transform var(--duration-base) var(--ease-out); }
+  .contact__link:hover span { text-decoration: underline; text-underline-offset: 3px; }
+  .contact__link:hover svg { transform: translate(2px, -2px); }
+
+  /* Framer "appear": slides in from the right */
+  .slide-in { animation: slide-in 0.8s var(--ease-out) both; }
+  .slide-in--far { animation-name: slide-in-far; animation-delay: 0.1s; }
+  @keyframes slide-in { from { opacity: 0; transform: translateX(30px); } }
+  @keyframes slide-in-far { from { opacity: 0; transform: translateX(40px); } }
+
+  @media (min-width: 810px) and (max-width: 1199.98px) {
+    .contact__left { max-width: 1010px; }
+  }
+  @media (max-width: 809.98px) {
+    .contact { flex-direction: column; align-items: flex-start; padding: 30px; }
+    .contact__left { flex: none; width: 100%; gap: 44px; padding-bottom: 70px; }
+  }
+</style>

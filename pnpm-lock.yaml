@@ -14,9 +14,6 @@ dependencies:
   '@astrojs/sitemap':
     specifier: ^3.7.8
     version: 3.7.8
-  '@fontsource-variable/montserrat':
-    specifier: ^5.3.1
-    version: 5.3.1
   '@fontsource-variable/playfair-display':
     specifier: ^5.3.1
     version: 5.3.1
@@ -603,10 +600,6 @@ packages:
     requiresBuild: true
     dependencies:
       tslib: 2.9.1
-
-  /@fontsource-variable/montserrat@5.3.1:
-    resolution: {integrity: sha512-KlgXE1upHkZ4oVuzjI1RgIvHweICnltgti0Z5UA+Yq9bUuHb/1KL9NSeQlqNWLFNmvyfoeffak00DBmW1XfQRg==}
-    dev: false
 
   /@fontsource-variable/playfair-display@5.3.1:
     resolution: {integrity: sha512-mdMgIReoDsChVlJ+HMEVLtSV0TdeMA0mCQxmMuBZhPQvJ2Cz92swOUx7L+f7tgZBj+iJF51auwTsAoItvL+ehw==}

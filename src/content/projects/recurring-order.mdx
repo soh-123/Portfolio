@@ -10,4 +10,120 @@ card:
   background: recurring
   glow: mint
 home: { order: 4, mobileOrder: 2 }
+seoTitle: Recurring Order
+description: "Turning a recurring-order brief into complete flows: setup, management, cancellation and edge cases."
+
+intro: "A recurring order feature for a food and coffee ordering app. Customers turn an order they repeat into one that places itself, on a schedule they choose, and stay in control of what they pay for and when."
+showcase:
+  kind: phones
+  theme: recurring
+  images:
+    - image: ../../assets/projects/recurring-order/create.png
+      alt: Creating a recurring order
+    - image: ../../assets/projects/recurring-order/details.png
+      alt: Recurring order details
+    - image: ../../assets/projects/recurring-order/list.png
+      alt: Recurring orders list
+meta:
+  - { label: Role, value: UX Designer }
+  - { label: Industry, value: E-commerce · Food ordering }
+  - { label: Tools, value: Figma }
+glance:
+  problem: "Customers who order the same thing again and again had to rebuild it by hand every time. The business wanted those orders to repeat on their own, without customers losing control of what they pay and when."
+  did: "Took the product requirements and turned each one into a complete flow: creating a recurring order, choosing its cycle, managing it, cancelling and reactivating it, and handling items that are no longer available."
+  outcome: "Every requirement mapped to a flow, and every flow to its states, in a handoff-ready Figma file."
+next:
+  title: Easy Cash Mobile Wallet →
+  href: /projects/easycash
 ---
+
+import create from "../../assets/projects/recurring-order/create.png";
+import details from "../../assets/projects/recurring-order/details.png";
+import list from "../../assets/projects/recurring-order/list.png";
+import allUnavailable from "../../assets/projects/recurring-order/all-unavailable.png";
+import cancelConfirm from "../../assets/projects/recurring-order/cancel-confirm.png";
+
+<CaseSection title="The brief" loose>
+
+The requirements were clear. A customer should be able to:
+
+<Rich>
+
+<Gap />
+
+- Create a recurring order at checkout, or from one of their past orders.
+- Choose the cycle: every few weeks or months, on specific days, or with no fixed date.
+- Be charged automatically on each cycle, on the day they picked.
+- See all their recurring orders, active and inactive, and when the next one is due.
+- Change the items, cycle, delivery address and payment method, and see the order history.
+- Cancel a recurring order, or reactivate one they cancelled.
+- Decide what happens when items aren’t available on the day an order is due.
+
+</Rich>
+
+My job was to turn each of these into a flow that met it exactly: nothing missing, nothing extra, and no screen that contradicted the rules underneath.
+
+</CaseSection>
+
+<CaseSection title="From requirement to flow">
+
+#### Setting it up
+
+A single sheet covers the whole cycle: weeks or months, how many, and which days, with an option to recur without a fixed date. The rule that matters most to customers, when their money is taken, sits right under the day picker: the day you pick is the day you’re charged on each cycle.
+
+#### Managing it
+
+The details screen opens with the next order date, then lists everything that can change: cycle, address, payment method and order history, each one tap away. The list of recurring orders separates active from inactive, shows when the next order is due, and keeps expired and cancelled orders visible instead of making them disappear.
+
+<ImageRow panel="recurring" images={[
+  { src: create, alt: "Creating a recurring order" },
+  { src: details, alt: "Recurring order details" },
+  { src: list, alt: "Recurring orders list" },
+]} />
+
+#### Stopping it
+
+Cancelling is always confirmed with a plain question, and the safe option, going back, is the main button. A cancelled order stays in the list as inactive, and reactivating it asks the customer to confirm the date the next order will be placed.
+
+</CaseSection>
+
+<CaseSection title="When items aren’t available">
+
+The requirement said the customer decides, so the flow splits on how much is missing:
+
+<Rich>
+
+<Gap />
+
+- Some items missing: the customer gets a notification and chooses to continue with the remaining items, with the new total shown, or cancel that order.
+- All items missing: that cycle’s order is cancelled, and the customer chooses whether to keep the recurring order for the next cycle or stop it.
+
+</Rich>
+
+<ImageRow panel="recurring" images={[
+  { src: allUnavailable, alt: "All items unavailable" },
+  { src: cancelConfirm, alt: "Cancel confirmation" },
+]} />
+
+</CaseSection>
+
+<CaseSection title="Also on this project">
+
+Recurring order was one of several features I designed for the same app. Two others followed the same approach: start from the requirements, then cover every state before handing over.
+
+<Rich>
+
+<Gap />
+
+- Gift cards: buying cards for up to 10 people at once, with a set amount range, a personal message and scheduled delivery. Redeeming works by code, and each card moves through clear statuses: active, sent and used.
+- Transactional emails: the full order lifecycle for customers (confirmation, update, cancellation, delivery and review) and the matching emails for merchants (new order, no action after a day, awaiting fulfilment, unavailable items, and daily, weekly and monthly summaries).
+
+</Rich>
+
+</CaseSection>
+
+<CaseSection title="Reflections">
+
+This project was about precision more than invention. The requirements were already clear, so the work was making sure every one of them had a screen, every screen had its states, and nothing in the flow contradicted the rules underneath, like when money is taken or what happens to an order that can’t be fulfilled.
+
+</CaseSection>

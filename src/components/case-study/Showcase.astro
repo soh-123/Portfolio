@@ -1,37 +1,51 @@
 ---
-/** Gradient panel of phone screens at the top of a case study. */
+/**
+ * Top-of-case-study visual. Three kinds, as in Framer:
+ * - phones: gradient panel of phone screens (--showcase-<theme>, --showcase-<theme>-border)
+ * - image:  one wide image (aspect ratio), optional inside border (--color-glow-<border>)
+ * - tiles:  tinted panel of square illustrations (--color-card-<theme>)
+ */
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 
 interface Props {
-  theme: string; // uses --showcase-<theme> and --showcase-<theme>-border
+  kind?: "phones" | "image" | "tiles";
+  theme?: string;
+  border?: string;
+  aspect?: number;
   images: { image: ImageMetadata; alt: string }[];
 }
-const { theme, images } = Astro.props;
+const { kind = "phones", theme, border, aspect = 1.89, images } = Astro.props;
+const first = images[0];
+const max = (img: ImageMetadata, n: number) => Math.min(n, img.width);
 ---
-<div class="showcase-wrap">
-  <div class="showcase" style={`--sc-bg: var(--showcase-${theme}); --sc-border: var(--showcase-${theme}-border)`}>
-    {images.map((f, i) => (
-      <Image src={f.image} alt={f.alt} width={520} widths={[260, 520]} sizes="(max-width: 809.98px) 30vw, 260px" class="showcase__img" loading={i === 0 ? "eager" : "lazy"} />
-    ))}
-  </div>
+<div class:list={["showcase-wrap", `is-${kind}`]}>
+  {kind === "phones" && (
+    <div class="showcase showcase--phones" style={`--sc-bg: var(--showcase-${theme}); --sc-border: var(--showcase-${theme}-border)`}>
+      {images.map((f, i) => (
+        <Image src={f.image} alt={f.alt} width={max(f.image, 520)} widths={[260, max(f.image, 520)]} sizes="(max-width: 809.98px) 30vw, 260px" class="showcase__phone" loading={i === 0 ? "eager" : "lazy"} />
+      ))}
+    </div>
+  )}
+  {kind === "image" && (
+    <div class:list={["showcase showcase--image", { "has-border": border }]} style={`aspect-ratio: ${aspect}${border ? `; --sc-border: var(--color-glow-${border})` : ""}`}>
+      <Image src={first.image} alt={first.alt} width={max(first.image, 2032)} widths={[480, 1016, max(first.image, 2032)]} sizes="(max-width: 809.98px) 100vw, 1016px" class="showcase__img" loading="eager" fetchpriority="high" />
+    </div>
+  )}
+  {kind === "tiles" && (
+    <div class="showcase showcase--tiles" style={`--sc-bg: var(--color-card-${theme})`}>
+      {images.map((f, i) => (
+        <Image src={f.image} alt={f.alt} width={520} widths={[260, 520]} sizes="(max-width: 809.98px) 30vw, 260px" class="showcase__tile" loading={i === 0 ? "eager" : "lazy"} />
+      ))}
+    </div>
+  )}
 </div>
 
 <style>
   .showcase-wrap { width: 100%; max-width: var(--container-max); margin-inline: auto; padding: 0 32px 48px; }
-  .showcase {
-    position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    gap: 28px;
-    padding: 48px 32px 0;
-    border-radius: var(--radius-card);
-    background: var(--sc-bg);
-    overflow: hidden;
-  }
-  /* Framer draws the border inside, over the content */
-  .showcase::after {
+  .showcase { position: relative; border-radius: var(--radius-card); overflow: hidden; }
+  /* Framer draws borders inside, over the content */
+  .showcase--phones::after, .showcase--image.has-border::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -39,10 +53,34 @@ const { theme, images } = Astro.props;
     border-radius: inherit;
     pointer-events: none;
   }
-  .showcase__img { flex: 1; min-width: 0; max-width: 260px; height: auto; border-radius: 20px 20px 0 0; }
+
+  .showcase--phones {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 28px;
+    padding: 48px 32px 0;
+    background: var(--sc-bg);
+  }
+  .showcase__phone { flex: 1; min-width: 0; max-width: 260px; height: auto; border-radius: 20px 20px 0 0; }
+
+  .showcase__img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  .showcase--tiles {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 28px;
+    padding: 48px 32px;
+    background: var(--sc-bg);
+  }
+  .showcase__tile { flex: 1; min-width: 0; max-width: 260px; height: auto; border-radius: var(--radius-xl); }
 
   @media (max-width: 809.98px) {
     .showcase-wrap { padding-inline: 0; }
-    .showcase { height: 227px; gap: var(--space-5); padding: 28px 16px 0; }
+    .showcase--phones { height: 227px; gap: var(--space-5); padding: 28px 16px 0; }
+    .showcase--image { aspect-ratio: auto !important; height: 227px; }
+    .showcase--tiles { gap: var(--space-5); padding: 24px 16px; }
+    .showcase__tile { border-radius: var(--radius-glance); }
   }
 </style>

@@ -33,6 +33,11 @@
   --color-accent-rust: rgb(199 62 29);             /* Accent / Rust */
   --color-accent-mustard: rgb(230 180 34);         /* Accent / Mustard */
 
+  /* Side-project tags (Framer: #085e2f, Text / Link) */
+  --color-tag-python: rgb(8 94 47);
+  --color-tag-text: rgb(255 255 255);
+  --color-tag-on-link: rgb(255 255 255);
+
   /* ── Borders ──────────────────────────────────────────── */
   --color-border-card: rgb(140 105 65 / 0.28);     /* Border / Card */
   --color-border-subtle: rgb(217 217 217);         /* Border / Subtle */
@@ -63,6 +68,17 @@
   --showcase-payit: linear-gradient(160deg, rgb(74 30 140), rgb(124 72 204));
   --showcase-payit-border: rgb(124 72 204);
   --panel-payit: rgb(241 236 250);
+  --showcase-recurring: linear-gradient(160deg, rgb(27 68 64), rgb(20 132 122));
+  --showcase-recurring-border: rgb(20 132 122);
+  --panel-recurring: rgb(226 240 237);
+
+  /* ── Thread research quote cards (fixed colours in Framer, both themes) ── */
+  --quote-blue-bg: rgb(230 241 251);
+  --quote-blue-text: rgb(36 101 169);
+  --quote-sand-bg: rgb(250 238 218);
+  --quote-sand-text: rgb(134 80 12);
+  --quote-rose-bg: rgb(250 236 231);
+  --quote-rose-text: rgb(191 64 21);
 
   /* ── Photo frames & captions (About gallery) ──────────── */
   --color-photo-frame: rgb(255 255 255);
@@ -80,7 +96,8 @@
 
   /* ── Type families ────────────────────────────────────── */
   --font-display: "Playfair Display Variable", "Playfair Display", Georgia, "Times New Roman", serif;
-  --font-body: "Montserrat Variable", Montserrat, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: Montserrat, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-italic: Inter, system-ui, sans-serif;
   --font-mono: "Overpass Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* ── Spacing (4px base; values observed in Framer) ────── */
@@ -147,6 +164,8 @@
   --color-text-link: rgb(150 172 255);
 
   --color-primary: rgb(220 236 226);
+  /* Framer keeps white text on the light-blue tag in dark mode (2.2:1); dark text passes */
+  --color-tag-on-link: rgb(19 19 19);
   --color-accent-burgundy: rgb(236 128 140);
   --color-accent-rust: rgb(244 130 98);
 

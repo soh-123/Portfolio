@@ -14,6 +14,9 @@ body {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  /* Framer breaks long words rather than overflowing narrow columns */
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 img, picture, svg, video { display: block; max-width: 100%; }
 input, button, textarea, select { font: inherit; color: inherit; }
@@ -57,3 +60,7 @@ html { scroll-behavior: smooth; }
   max-width: var(--container-max);
   margin-inline: auto;
 }
+
+/* Framer text presets set italics to Inter 400 */
+/* (even bold italic text renders as Inter 400 italic on the live site) */
+:where(p, li) :is(em, em strong, strong em) { font-family: var(--font-italic); font-weight: 400; font-style: italic; }

@@ -1,0 +1,65 @@
+---
+/**
+ * An image next to its text, half and half (Kody improvements, Thread v1).
+ * `reverse` puts the text first on desktop/tablet. On phone the image always
+ * comes first, then the text (as in Framer). `stack` keeps it stacked everywhere.
+ */
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  h: number; ht?: number; hp?: number;
+  r?: string;
+  reverse?: boolean;
+  stack?: boolean;        // image under the text at every size
+  stackTablet?: boolean;  // stacked from tablet down
+  textFirst?: boolean;    // text above the image when stacked
+  pad?: number;
+  gap?: number; pgap?: number;
+  box?: number;           // fixed desktop box height (cropped), as in Framer
+}
+const { src, alt, h, ht, hp, r = "16px", reverse = false, stack = false, stackTablet = false, textFirst = false, pad = 0, gap = 10, pgap, box } = Astro.props;
+const style = [
+  `--mr-h: ${h}px`, `--mr-ht: ${ht ?? h}px`, `--mr-hp: ${hp ?? ht ?? h}px`,
+  `--mr-r: ${r}`, `--mr-pad: ${pad}px`, `--mr-gap: ${gap}px`, `--mr-pgap: ${pgap ?? gap}px`,
+  `--mr-box: ${box ? `${box}px` : "auto"}`,
+].join("; ");
+const max = Math.min(1200, src.width);
+---
+<div class:list={["media-row", { reverse, stack, stackTablet, textFirst }]} style={style}>
+  <Image src={src} alt={alt} width={max} widths={[600, max]} sizes="(max-width: 809.98px) 100vw, 500px" class="media-row__img" />
+  <div class="media-row__text"><slot /></div>
+</div>
+
+<style>
+  .media-row {
+    display: flex;
+    align-items: center;
+    gap: var(--mr-gap);
+    padding: var(--mr-pad);
+    height: var(--mr-box);
+    overflow: hidden;
+  }
+  .media-row.reverse { flex-direction: row-reverse; }
+  .media-row__img, .media-row__text { flex: 1 1 0; min-width: 0; }
+  .media-row__img { height: var(--mr-h); object-fit: cover; border-radius: var(--mr-r); }
+
+  .media-row.stack { flex-direction: column-reverse; align-items: stretch; }
+  .media-row.stack .media-row__img { flex: none; width: 100%; }
+  .media-row.stack .media-row__text { flex: none; }
+
+  @media (max-width: 1199.98px) {
+    .media-row { height: auto; }
+    .media-row__img { height: var(--mr-ht); }
+    .media-row.stackTablet { flex-direction: column-reverse; align-items: stretch; }
+    .media-row.stackTablet > * { flex: none; width: 100%; }
+  }
+  @media (max-width: 809.98px) {
+    .media-row, .media-row.reverse { flex-direction: column; align-items: stretch; gap: var(--mr-pgap); }
+    .media-row.textFirst { flex-direction: column-reverse; }
+    .media-row > * { flex: none; width: 100%; }
+    .media-row__img { height: var(--mr-hp); }
+  }
+</style>

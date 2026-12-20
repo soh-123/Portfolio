@@ -1,0 +1,58 @@
+---
+/** Thread: three tilted research quotes. Colours are fixed per card, as in Framer. */
+interface Props {
+  quotes: { text: string; cite: string; theme: "blue" | "sand" | "rose"; rotate: number }[];
+}
+const { quotes } = Astro.props;
+---
+<ul class="quotes" role="list">
+  {quotes.map((q) => (
+    <li class={`quote quote--${q.theme}`} style={`--rot: ${q.rotate}deg`}>
+      <blockquote class="t-body-default quote__text">{q.text}</blockquote>
+      <p class="t-body-default quote__cite">{q.cite}</p>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .quotes {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    padding: 40px;
+    width: 923px;
+    max-width: 100%;
+    overflow: hidden;
+  }
+  .quote {
+    flex: none;
+    width: 281px;
+    height: 315px;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 60px;
+    border-radius: 50px;
+    background: var(--q-bg);
+    transform: rotate(var(--rot));
+  }
+  .quote__text, .quote__cite { color: var(--q-text); width: 100%; }
+  .quote--blue { --q-bg: var(--quote-blue-bg); --q-text: var(--quote-blue-text); }
+  .quote--sand { --q-bg: var(--quote-sand-bg); --q-text: var(--quote-sand-text); }
+  .quote--rose { --q-bg: var(--quote-rose-bg); --q-text: var(--quote-rose-text); }
+
+  /* Framer stacks the cards from tablet down: content-sized on tablet, fixed size on phone */
+  @media (max-width: 1199.98px) {
+    .quotes { width: 100%; flex-direction: column; align-items: center; }
+    .quote { width: auto; height: auto; }
+    .quote__text, .quote__cite { width: 208px; }
+  }
+  @media (max-width: 809.98px) {
+    .quote { width: 281px; height: 315px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .quote { transition: transform var(--duration-spring) var(--ease-spring); }
+  }
+</style>

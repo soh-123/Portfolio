@@ -1,9 +1,9 @@
 ---
 /** A titled block of the case study body. `loose` = Framer's wider 33px rhythm. */
-interface Props { title: string; loose?: boolean }
-const { title, loose = false } = Astro.props;
+interface Props { title: string; loose?: boolean; nested?: boolean; ptop?: number }
+const { title, loose = false, nested = false, ptop } = Astro.props;
 ---
-<section class:list={["case-section", { "is-loose": loose }]}>
+<section class:list={["case-section", { "is-loose": loose, "is-nested": nested, "has-ptop": ptop }]} style={ptop ? `--ptop: ${ptop}px` : undefined}>
   <h2 class="t-header-32 case-section__title">{title}</h2>
   <slot />
 </section>
@@ -20,7 +20,11 @@ const { title, loose = false } = Astro.props;
   }
   .case-section.is-loose { gap: 33px; }
   .case-section__title { max-width: 710px; }
+  /* inside <Split>: the column already has the page padding */
+  .case-section.is-nested { max-width: none; margin: 0; padding: 0 0 48px; }
   @media (max-width: 809.98px) {
-    .case-section { padding-inline: var(--space-8); }
+    .case-section:not(.is-nested) { padding-inline: var(--space-8); }
+    /* extra top space on phone, set per section in Framer */
+    .case-section.has-ptop { padding-top: var(--ptop); }
   }
 </style>

@@ -1,6 +1,6 @@
 ---
 import "@fontsource-variable/playfair-display";
-import "@fontsource-variable/montserrat";
+import "../styles/fonts.css";
 import "@fontsource/overpass-mono/400.css";
 import "../styles/global.css";
 import Nav from "../components/Nav.astro";
@@ -29,6 +29,7 @@ const ogImage = image ? new URL(image, Astro.site).href : undefined;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" href="/fonts/montserrat-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />

@@ -1,33 +1,77 @@
 ---
-/** Tinted panel with 2–3 screens side by side (stacked on phone). */
+/**
+ * Images side by side.
+ * - With `panel`: tinted panel of phone screens (max 300px each), stacked on phone.
+ * - Without: plain row. `h` (+ `ht`) gives the row a fixed height and crops the
+ *   images to fill it (cover); otherwise images keep their proportions.
+ * `phone` decides the phone layout: stack them, keep only the first, or hide the row.
+ */
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 
 interface Props {
-  panel: string; // uses --panel-<panel>
   images: { src: ImageMetadata; alt: string }[];
+  panel?: string;       // uses --panel-<panel>
+  gap?: number;         // px, default 24
+  h?: number; ht?: number; hp?: number;
+  r?: string;           // image radius, default 24px
+  phone?: "stack" | "first" | "hidden";
+  boxp?: number;        // phone: fixed box height, image centred in it (Framer)
+  pw?: number;          // phone: image width
+  t1?: [number, number]; // tablet: first image fixed [w, h], the rest keep their ratio (Framer)
 }
-const { panel, images } = Astro.props;
+const { images, panel, gap = 24, h, ht, hp, r = "24px", phone = "stack", boxp, pw, t1 } = Astro.props;
+const px = (v?: number) => (v === undefined ? "auto" : `${v}px`);
+const style = [
+  panel && `--panel: var(--panel-${panel})`,
+  `--row-gap: ${gap}px`,
+  `--row-h: ${px(h)}`,
+  `--row-ht: ${px(ht ?? h)}`,
+  `--row-hp: ${px(hp)}`,
+  `--img-r: ${r}`,
+  `--row-boxp: ${px(boxp)}`,
+  `--row-pw: ${pw ? `${pw}px` : "100%"}`,
+  t1 && `--t1-w: ${t1[0]}px; --t1-h: ${t1[1]}px`,
+].filter(Boolean).join("; ");
+const cap = (img: ImageMetadata, max: number) => Math.min(max, img.width);
 ---
-<div class="image-row" style={`--panel: var(--panel-${panel})`}>
+<div class:list={["image-row", panel ? "is-panel" : "is-plain", { "is-fixed": h !== undefined, "has-t1": !!t1 }, `phone-${phone}`]} style={style}>
   {images.map((f) => (
-    <Image src={f.src} alt={f.alt} width={600} widths={[300, 600]} sizes="(max-width: 809.98px) 80vw, 300px" class="image-row__img" />
+    panel
+      ? <Image src={f.src} alt={f.alt} width={cap(f.src, 600)} widths={[300, cap(f.src, 600)]} sizes="(max-width: 809.98px) 80vw, 300px" class="image-row__img" />
+      : <Image src={f.src} alt={f.alt} width={cap(f.src, 1200)} widths={[600, cap(f.src, 1200)]} sizes="(max-width: 809.98px) 100vw, 500px" class="image-row__img" />
   ))}
 </div>
 
 <style>
-  .image-row {
-    display: flex;
+  .image-row { display: flex; gap: var(--row-gap); }
+  .image-row__img { flex: 1; min-width: 0; height: auto; border-radius: var(--img-r); }
+
+  .is-panel {
     justify-content: center;
     align-items: flex-start;
-    gap: var(--space-8);
     padding: 32px 24px;
     background: var(--panel);
     border-radius: var(--radius-card);
   }
-  .image-row__img { flex: 1; min-width: 0; max-width: 300px; height: auto; border-radius: var(--radius-card); }
+  .is-panel .image-row__img { max-width: 300px; }
+
+  .is-plain { align-items: flex-start; }
+  .is-fixed { height: var(--row-h); overflow: hidden; align-items: stretch; }
+  .is-fixed .image-row__img { height: 100%; object-fit: cover; }
+
+  @media (min-width: 810px) and (max-width: 1199.98px) {
+    .is-fixed { height: var(--row-ht); }
+    .has-t1 { align-items: center; justify-content: center; }
+    .has-t1 .image-row__img { height: auto; }
+    .has-t1 .image-row__img:first-child { flex: none; width: var(--t1-w); height: var(--t1-h); }
+  }
   @media (max-width: 809.98px) {
     .image-row { flex-direction: column; align-items: center; }
     .image-row__img { width: 100%; }
+    .is-fixed { height: var(--row-boxp); overflow: visible; justify-content: center; }
+    .is-fixed .image-row__img { flex: none; height: var(--row-hp); width: var(--row-pw); max-width: none; }
+    .phone-first .image-row__img + .image-row__img { display: none; }
+    .phone-hidden { display: none; }
   }
 </style>

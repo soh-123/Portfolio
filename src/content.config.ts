@@ -60,15 +60,31 @@ const projects = defineCollection({
 
       // ── Case study ────────────────────────────────────────
       intro: z.string().optional(),
+      /** Title may use the full header width (Framer: Kody) instead of 660px */
+      wideTitle: z.boolean().default(false),
+      /** Phone: body text in a 328px column, as set in Framer (Thread) */
+      narrowPhoneText: z.boolean().default(false),
+      /** Phone intro uses Body/Large (18px) instead of Body/Intro, as Framer does on Kody */
+      introPhoneLarge: z.boolean().default(false),
       showcase: z
         .object({
-          /** Token suffix: uses --showcase-<theme> and --showcase-<theme>-border */
-          theme: z.string(),
+          /** phones: gradient panel of screens · image: one wide image · tiles: square illustrations */
+          kind: z.enum(["phones", "image", "tiles"]).default("phones"),
+          /** phones: --showcase-<theme>(-border) · tiles: --color-card-<theme> */
+          theme: z.string().optional(),
+          /** image: inside border colour, --color-glow-<border> */
+          border: z.string().optional(),
+          aspect: z.number().optional(),
           images: z.array(figure),
         })
         .optional(),
-      meta: z.object({ role: z.string(), industry: z.string(), tools: z.string() }).optional(),
-      glance: z.object({ problem: z.string(), did: z.string(), outcome: z.string() }).optional(),
+      /** Role / Industry / Tools / ... in Framer's order. `href` makes the value a link. */
+      meta: z.array(z.object({ label: z.string(), value: z.string(), href: z.string().optional() })).optional(),
+      /** row: details row above "At a glance" · split: "At a glance" first, details beside the first sections (MDX <Split>) */
+      details: z.enum(["row", "split"]).default("row"),
+      glance: z
+        .object({ problem: z.string(), did: z.string(), outcome: z.string(), problemLabel: z.string().optional() })
+        .optional(),
       next: z.object({ title: z.string(), href: z.string() }).optional(),
     });
   },

@@ -5,6 +5,16 @@ import CaseSection from "../../components/case-study/CaseSection.astro";
 import ImageRow from "../../components/case-study/ImageRow.astro";
 import P from "../../components/case-study/P.astro";
 import H4 from "../../components/case-study/H4.astro";
+import UL from "../../components/case-study/UL.astro";
+import Rich from "../../components/case-study/Rich.astro";
+import Gap from "../../components/case-study/Gap.astro";
+import Figure from "../../components/case-study/Figure.astro";
+import MediaRow from "../../components/case-study/MediaRow.astro";
+import Group from "../../components/case-study/Group.astro";
+import Grid from "../../components/case-study/Grid.astro";
+import Split from "../../components/case-study/Split.astro";
+import QuoteCards from "../../components/case-study/QuoteCards.astro";
+import Gallery from "../../components/case-study/Gallery.astro";
 
 export async function getStaticPaths() {
   // Only projects with a written case study get a page
@@ -16,5 +26,10 @@ const { project } = Astro.props;
 const { Content } = await render(project);
 ---
 <CaseStudyLayout project={project}>
-  <Content components={{ CaseSection, ImageRow, p: P, h4: H4 }} />
+  <Content
+    components={{
+      p: P, h4: H4, ul: UL,
+      CaseSection, ImageRow, Rich, Gap, Figure, MediaRow, Group, Grid, Split, QuoteCards, Gallery,
+    }}
+  />
 </CaseStudyLayout>

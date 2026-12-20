@@ -1,5 +1,5 @@
 ---
-title: Teaching programming to kids
+title: Teaching Programming for Kids
 order: 6
 card:
   tag: EdTech · UX
@@ -9,4 +9,181 @@ card:
   alt: "Kody app screens: a child's lesson progress and a robot-building unit"
   background: blush
   glow: amber
+seoTitle: Kody - Teaching Programming for Kids
+description: "Kody is a playful edutech mobile app aimed at children around ages 9–12 that seeks to spark curiosity and build coding skills through interactive lessons, "
+
+wideTitle: true
+introPhoneLarge: true
+intro: "Kody is a playful edutech mobile app aimed at children around ages 9-12 that seeks to spark curiosity and build coding skills through interactive lessons, games, and hands on exploration. The project was completed in a 4 week timeframe, with the designer working solo."
+showcase:
+  kind: image
+  images:
+    - image: ../../assets/projects/kody/showcase.png
+      alt: Kody app screens for teaching programming to kids
+details: split
+meta:
+  - { label: Role, value: UI/ UX Designer }
+  - { label: Industry, value: Education Technology }
+  - { label: Tools, value: "Figma, Miro" }
+  - { label: Time, value: 4 Weeks }
+  - { label: Prototype, value: Click Here, href: "https://www.figma.com/proto/hAsagyzlezumiQeadCp1Rz/Kody---teaching-programming-for-kids?page-id=20%3A0&node-id=223-17396&viewport=-310%2C-1160%2C0.13&t=7mZBkjhjr92AaJUk-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=223%3A17396" }
+glance:
+  problem: "Coding apps for 9–12-year-olds are either too childish or too complex, so kids get bored or overwhelmed and lose interest."
+  did: "Researched child development and coding education, prioritized ideas by value versus complexity, and iterated through 9+ Figma versions with feedback from kids, solo in 4 weeks."
+  outcome: "Testing drove three key changes: a learning path matched to each child’s grade, visual progress tiles instead of statistics, and a visual progress bar for onboarding."
+next:
+  title: Dental Management System →
+  href: /projects/dentstorm
 ---
+
+import challenge from "../../assets/projects/kody/challenge.png";
+import researchPaths from "../../assets/projects/kody/research-paths.png";
+import research2 from "../../assets/projects/kody/research-2.png";
+import research3 from "../../assets/projects/kody/research-3.png";
+import research4 from "../../assets/projects/kody/research-4.png";
+import research5 from "../../assets/projects/kody/research-5.png";
+import ideas from "../../assets/projects/kody/ideas.png";
+import prioritization from "../../assets/projects/kody/prioritization.png";
+import designSystem from "../../assets/projects/kody/design-system.png";
+import learningPath from "../../assets/projects/kody/learning-path.png";
+import profile from "../../assets/projects/kody/profile.png";
+import onboarding from "../../assets/projects/kody/onboarding.png";
+
+<Split meta={frontmatter.meta}>
+
+<CaseSection title="Challenge" nested>
+
+<Rich tone="secondary" wp="328px">
+
+Children aged 9-12 learn quickly, are naturally curious, and are in a developmental phase where building problem-solving skills is key.
+
+</Rich>
+
+<Figure src={challenge} alt="Two ways coding apps fail kids: too childlike or too complicated" h={201} hp={116} r="16px" />
+
+<Rich tone="secondary" wp="322px">
+
+There's not too many apps to support their learning journey when it comes to programming or robotics, either it's too childlike so the kid get bored quickly or complicated, so he will be overwhelmed and lose interest.
+
+</Rich>
+
+</CaseSection>
+
+<CaseSection title="Solution" nested>
+
+<Rich tone="secondary" wp="320px">
+
+Find the best approach to teach programming to children aged 9–12 tailoring the learning experience to their developmental stage and curiosity, and making coding education engaging, accessible, and age-appropriate.
+
+</Rich>
+
+</CaseSection>
+
+</Split>
+
+<CaseSection title="Research">
+
+<Rich tone="secondary">
+
+**To better understand my little user, I focused on 3 main paths :**
+
+</Rich>
+
+<Figure src={researchPaths} alt="The three research paths: cognitive development, mobile interaction and limitations of teaching programming" h={217} hp={162} wp={322} r="16px" />
+
+<Figure src={research2} alt="Cognitive development: Piaget’s stages, showing that ages 7–12 understand the world through logical thinking" h={376} hp={162} wp={322} r="16px" />
+
+After a deep dive into child psychology and advanced methods for teaching programming, research shows that children between ages 7–12 understand the world more through logical thinking than through abstract concepts  meaning their learning requires concrete, intuitive interactions.
+
+<Figure src={research3} alt="Mobile interaction research: less motor load and more visual or auditory engagement" h={403} ht={356} wt={648} hp={162} wp={322} r="16px" />
+
+<Figure src={research4} alt="Limitations of teaching programming: teaching certain code segments to create an early interest" h={350} hp={162} wp={322} r="16px" />
+
+Many studies highlight that programming can be particularly difficult for that age group — complexity often overwhelms them, reducing motivation and retention.
+
+<Figure src={research5} alt="Interview notes and clustered themes from analyzing the research data" h={344} ht={314} wt={653} hp={162} wp={322} r="16px" />
+
+Based on these insights and listening to the target audience’s experiences, the design direction was shaped to match the cognitive and interaction characteristics of 9–12-year-old children.
+
+</CaseSection>
+
+<CaseSection title="Design">
+
+#### Ideation & Prioritization
+
+<Rich tone="secondary">
+
+To help with coming up with the best idea, I used the 2 min idea generating method and arranged them on complexity-value feature prioritization graph to find out the best idea that would be doable to apply.
+
+</Rich>
+
+<ImageRow gap={10} h={298} ht={269} r="16px" phone="hidden" images={[
+  { src: ideas, alt: "Sticky notes from the two-minute idea generation" },
+  { src: prioritization, alt: "Ideas arranged on a complexity and value prioritization graph" },
+]} />
+
+<Rich tone="secondary">
+
+**Design System**
+
+</Rich>
+
+<Figure src={designSystem} alt="Kody design system: colors, logo, buttons, UI elements and typography" h={420} ht={360} hp={240} r="16px" />
+
+#### Major Improvements to the Design
+
+<Rich tone="secondary">
+
+Developing the task flow helped me understand the experience from the user’s perspective, structure the app logically, and determine the best approach to integrate features that matter most to dentists.
+
+</Rich>
+
+<MediaRow src={learningPath} alt="Learning path screen, before and after the layout change" h={390} ht={324} hp={300} pgap={50}>
+
+<Rich width="332px">
+
+**Changing the learning path layout**<br /><br />I found that the user reacted negatively to content designed for children that were even one school grade below or above their own level. <br /><br />And they wanted to know more details about the next level without being too serious or too childish.
+
+</Rich>
+
+</MediaRow>
+
+<MediaRow src={profile} alt="Profile screen, before and after replacing the statistics with large tiles" h={390} ht={324} hp={300} pgap={60} reverse>
+
+<Rich width="332px">
+
+**Remove Statistics**
+
+<br />Originally designed to plant the accountability and encourage the user<br /><br />Based on feedback, the user didn’t interact with the statistics on profile screen and that causes to lose the reason of adding it<br /><br />instead, adding the same informations in big squares with refering icon had a great feedback.
+
+</Rich>
+
+</MediaRow>
+
+<MediaRow src={onboarding} alt="Onboarding step, before and after adding a visual progress bar" h={390} ht={324} hp={300} pgap={40}>
+
+<Rich width="332px">
+
+**Visual progressing bar**
+
+<br />During the testing sessions, I found that most of the users are overwhelmed in the onboarding process.<br /><br />Though I already added the step numbering but I found that this specific age get attracted more with visuals
+
+</Rich>
+
+</MediaRow>
+
+</CaseSection>
+
+<CaseSection title="Conclusion" ptop={50}>
+
+<Rich tone="secondary">
+
+Kody was my first full UX project. Through the process, many lessons were learned: the importance of iteration (over 9 Figma file versions), the need for intention in every design decision, and adherence to accessibility standards (e.g. planned WCAG compliance). 
+
+<Gap />
+
+More importantly — beyond the deliverables — the journey gave a real sense of what working through a full UX process feels like. The designer realized that good design is not just about output, but about aligning solutions with real user needs, constantly seeking feedback, and being willing to iterate and improve.
+
+</Rich>
+
+</CaseSection>

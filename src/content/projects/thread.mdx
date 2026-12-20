@@ -10,4 +10,176 @@ card:
   background: peach
   glow: orange
 home: { order: 3, mobileOrder: 1 }
+seoTitle: Thread-Study continuity tool
+description: "Thread is a study continuity tool that helps adult learners pick up exactly where they left off.\n"
+
+narrowPhoneText: true
+intro: "Thread helps adult learners pick up exactly where they left off after a study session is interrupted. It captures notes during a session, makes sense of them automatically, and hands them back the moment the learner returns.\n\nTurning \"where was I?\" into \"oh right, here.\""
+showcase:
+  kind: image
+  border: orange
+  images:
+    - image: ../../assets/projects/thread/showcase.svg
+      alt: "An illustration showing scattered study session notes on the left, a gap representing an interruption in the middle, and a clean resumption dashboard card on the right, all connected by a single continuous orange thread."
+meta:
+  - { label: Role, value: Product Designer & Full-Stack Developer }
+  - { label: Industry, value: Education Technology }
+  - { label: Tools, value: "Figma, React, MongoDB, Anthropic API" }
+  - { label: Time, value: "One semester (CS6460, Georgia Tech)" }
+glance:
+  problem: "Busy adult learners lose momentum after every interruption. Rebuilding where they left off costs time and mental energy, and that hidden cost is why many drop off."
+  did: "Grounded the design in interruption research, ran three design iterations with real learners (a 12-person survey and in-person think-aloud sessions), then built the full MERN app with the Anthropic API, solo."
+  outcome: "Only 4 of 12 testers said they’d complete the original 4-step session ending, so it became one auto-filled summary. Handing categorization to AI removed the step that broke people’s flow mid-thought."
+next:
+  title: Recurring Order →
+  href: /projects/recurring-order
 ---
+
+import v1StudyScreen from "../../assets/projects/thread/v1-study-screen.png";
+import v1EndSession from "../../assets/projects/thread/v1-end-session.png";
+import v3Chat from "../../assets/projects/thread/v3-chat.png";
+import v3Summary from "../../assets/projects/thread/v3-summary.png";
+import v3Home from "../../assets/projects/thread/v3-home.png";
+import v3Timeline from "../../assets/projects/thread/v3-timeline.png";
+
+<CaseSection title="Research & Discovery" loose>
+
+Turns out, "I forgot what I was doing" is a documented cognitive event, not a personal failing. So before sketching a single screen, the question became: what does the science actually say about mental interruption? and how we can use previous researches in understanding and solve this problem?
+
+#### ‣The real problem:
+
+Busy adult learners drop off at noticeably higher rates than other learners, and it was not because they lose interest. They drop off because every interruption costs them time and mental energy to rebuild what they were doing ,and that invisible cost is what quietly kills momentum.
+
+#### ‣Three things stuck with me from the literature:
+
+<QuoteCards quotes={[
+  { text: "Interruptions don't just pause focus, they fade it.", cite: "— Altmann & Trafton, 2002", theme: "blue", rotate: 10 },
+  { text: "Leaving yourself a clue beats trusting your memory, every time.", cite: "— Iqbal et al., 2019", theme: "sand", rotate: -20 },
+  { text: "The right external system doesn't just save information, it makes the comeback easier.", cite: "— Risko & Gilbert, 2016", theme: "rose", rotate: 10 },
+]} />
+
+#### ‣What's already out there:
+
+Notion remembers your notes. Trello remembers your tasks. Nothing remembers your train of thought, the half-formed idea, the question you were chewing on right before you got pulled away. That's the gap Thread lives in.
+
+<Group gap={17}>
+
+#### ‣ Design principles derived from research:
+
+<Rich emphasis>
+
+*Three rules came out of all that reading, and every screen had to answer to them*
+
+</Rich>
+
+<Rich>
+
+1- Store what the learner is thinking so they don't have to carry it. 
+
+2- Surface it the moment they come back, so it's recognized, not rebuilt. <br />3- Make capturing a thought feel like part of studying not an extra work on top of it.
+
+</Rich>
+
+</Group>
+
+</CaseSection>
+
+<CaseSection title="Design Process">
+
+*Three rounds. Three very different reactions from real people. Here's how the idea evolved each time someone actually used it.*
+
+#### ‣Iteration 1: laying the foundation:
+
+<Rich>
+
+The first version (it was even called something else "Check Point") nailed the core idea before anything else:
+
+- a dashboard card showing exactly what you finished, what's next, and what you were still wondering about. 
+
+</Rich>
+
+<Group gap={10}>
+
+<MediaRow src={v1StudyScreen} alt="First version of the study screen, with Note, Question, Key idea and Record capture options" reverse textFirst h={286} ht={222} hp={206} pad={10} box={282}>
+
+- The study screen had four ways to capture a thought: Note, Question, Key idea, Record 
+
+</MediaRow>
+
+<MediaRow src={v1EndSession} alt="The four end-of-session steps of the first version" stack h={244} ht={168} hp={111} pad={10} box={282}>
+
+- Ending a session meant four steps: confirm, checklist, last thought, next move.
+
+</MediaRow>
+
+</Group>
+
+#### ‣ Iteration 2: what 12 people actually said:
+
+A usability survey went out to 12 active learners. Most people found their way around easily. But the end-of-session checklist was a problem, only 4 out of 12 said they'd actually complete it every time. Two said they'd just skip it.
+
+So the second pass simplified that flow, added a bit of personal stats to the dashboard, labeled the capture types more clearly, and split the timeline so "recent" and "still open" weren't tangled together.
+
+#### ‣ Iteration 3: the one that changed everything:
+
+<Rich>
+
+Three in-person sessions, watching people think out loud, surfaced the real issue:
+
+**asking someone to categorize their own thought while they're mid-thought breaks their flow.** 
+
+One person kept pausing, not to think about the material, but to decide which folder their idea belonged in.
+
+</Rich>
+
+That's the moment the name changed from "Check Point" to Thread, and the design caught up with it. The Anthropic API took over the categorizing completely. Now it's just a chat: type or speak, and it sorts itself into Note, Question, Key idea, or Next step. The to-do list stepped back from the spotlight. 
+
+<Figure src={v3Chat} alt="Thread study screen: a chat where each thought is sorted automatically" w={670} r="50px" frame={567} />
+
+And the four-step ending shrank into one, single auto filled summary you just glance at and confirm.
+
+<Figure src={v3Summary} alt="The single auto-filled session summary, with Confirm and Edit buttons" w={670} r="50px" frame={567} />
+
+Restyling the home screen to emphasize the recent session while keeping the open sessions on surface as a reminder
+
+<Figure src={v3Home} alt="Thread home screen with the current focus session and open sessions" w={670} r="50px" frame={567} />
+
+Better sorting system for the session timeline to keep tracking of the topics and completed sessions
+
+<Figure src={v3Timeline} alt="Session timeline grouped by topic, with status labels" w={670} r="50px" frame={567} />
+
+</CaseSection>
+
+<CaseSection title="Building phase">
+
+<Rich>
+
+Design was only half the project, the rest had to actually run. 
+
+Thread is a full MERN app: MongoDB, Express, React, Node, all built solo. Wiring the Anthropic API into the capture flow took a few rounds of trial and error to get the categorization fast enough that it didn't interrupt the writing, nobody wants to pause mid-thought waiting for an AI to label it. Figma's Dev Mode helped keep the build honest to the design instead of drifting from it.
+
+</Rich>
+
+Code's on GitHub if you want to look under the hood: 
+
+</CaseSection>
+
+<CaseSection title="Reflections">
+
+<Rich full>
+
+***A few things became clear once real people actually used Thread.***
+
+<Gap />
+
+- The resumption card worked exactly as hoped, a glance at the last step, the next move, the open question, and use will just continue. 
+- Handing categorization to AI was the bigger win, earlier versions asked people to label their own thoughts mid-session, and it kept breaking their focus. The moment that decision disappeared, writing felt like writing again.
+- The end-of-session summary never fully stopped feeling like a chore, even shrunk to one step — it's asking people to reflect right when they're most done thinking for the day. Worth being honest too: everyone who tested this came from my own circle, and every test was a single session. Whether Thread holds up over weeks of real, fragmented studying is still an open question.
+
+<Gap />
+
+Doing this entirely solo was its own lesson. There was no one to bounce a half formed idea off, no one to catch a blind spot before it became a wrong turn, every research question, design decision, and bug was mine to sit with until it made sense. It was slower than working with a team would've been, and harder some days than I expected. But it also meant I understood every part of Thread completely, not just the parts I happened to work on. That's a kind of ownership you don't get any other way.
+
+</Rich>
+
+</CaseSection>

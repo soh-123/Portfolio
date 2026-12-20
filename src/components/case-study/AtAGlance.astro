@@ -1,8 +1,8 @@
 ---
 /** "At a glance" summary card: Problem / What I did / Outcome. */
-interface Props { problem: string; did: string; outcome: string }
-const { problem, did, outcome } = Astro.props;
-const rows = [["Problem", problem], ["What I did", did], ["Outcome", outcome]];
+interface Props { problem: string; did: string; outcome: string; problemLabel?: string }
+const { problem, did, outcome, problemLabel = "Problem" } = Astro.props;
+const rows = [[problemLabel, problem], ["What I did", did], ["Outcome", outcome]];
 ---
 <div class="glance-wrap">
   <section class="glance" aria-labelledby="glance-title">

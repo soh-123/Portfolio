@@ -1,0 +1,10 @@
+---
+/** A plain vertical group with its own gap (e.g. Framer's 17px block in Thread). */
+interface Props { gap?: number }
+const { gap = 16 } = Astro.props;
+---
+<div class="group" style={`--group-gap: ${gap}px`}><slot /></div>
+
+<style>
+  .group { display: flex; flex-direction: column; gap: var(--group-gap); }
+</style>

@@ -9,5 +9,7 @@ export default defineConfig({
   trailingSlash: "never",
   build: { format: "file" }, // /projects/payit.html → served as /projects/payit (no trailing slash, like Framer)
   integrations: [react(), mdx(), sitemap({ filter: (page) => !page.includes("/styleguide") })],
+  // Keep quotes exactly as typed in Framer (no automatic curly quotes)
+  markdown: { smartypants: false },
   prefetch: { prefetchAll: true, defaultStrategy: "hover" },
 });

@@ -1,6 +1,6 @@
 ---
 /**
- * Case study page: header, showcase, Role/Industry/Tools, At a glance,
+ * Case study page: header, showcase, details row (or <Split> in the MDX), At a glance,
  * the MDX body (sections), next case study. Data comes from the project's MDX.
  */
 import type { CollectionEntry } from "astro:content";
@@ -16,17 +16,21 @@ const d = project.data;
 const ogImage = d.card.image?.src;
 ---
 <BaseLayout title={d.seoTitle ?? d.title} description={d.description} image={ogImage}>
-  <article class="case">
+  <article class:list={["case", { "is-narrow-text": d.narrowPhoneText }]}>
     <header class="case__header">
       <div class="case__header-inner">
-        <h1 class="t-header-48 case__title">{d.title}</h1>
-        {d.intro && <p class="t-body-intro case__intro">{d.intro}</p>}
+        <h1 class:list={["t-header-48 case__title", { "is-wide": d.wideTitle }]}>{d.title}</h1>
+        {d.intro && (
+          <div class:list={["case__intro", { "is-phone-large": d.introPhoneLarge }]}>
+            {d.intro.split(/\n\n/).map((para) => <p class="t-body-intro">{para}</p>)}
+          </div>
+        )}
       </div>
     </header>
 
     <div class="case__body">
-      {d.showcase && <Showcase theme={d.showcase.theme} images={d.showcase.images} />}
-      {d.meta && <MetaRow {...d.meta} />}
+      {d.showcase && <Showcase {...d.showcase} />}
+      {d.meta && d.details === "row" && <MetaRow items={d.meta} />}
       {d.glance && <AtAGlance {...d.glance} />}
       <slot />
       {d.next && <NextProject {...d.next} />}
@@ -44,10 +48,16 @@ const ogImage = d.card.image?.src;
     gap: var(--space-9);
   }
   .case__title { max-width: 660px; }
-  .case__intro { color: var(--color-text-secondary); }
+  .case__title.is-wide { max-width: none; }
+  .case__intro p { color: var(--color-text-secondary); }
+  .case__intro p + p { margin-top: var(--space-7); }
+  @media (max-width: 809.98px) {
+    .case__intro.is-phone-large p { font-size: 18px; line-height: 1.55; }
+  }
   .case__body { padding-block: 40px; }
 
   @media (max-width: 809.98px) {
     .case__header { padding: 32px var(--space-8); }
+    .is-narrow-text :global(.case-section > :is(p, h3, .rich:not(.no-narrow))) { max-width: 328px; }
   }
 </style>

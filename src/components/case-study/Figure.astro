@@ -1,0 +1,68 @@
+---
+/**
+ * A case-study image. Without a height it keeps its own proportions;
+ * with h / ht / hp (desktop / tablet / phone, px) it fills that height (cover),
+ * like a Framer image frame. `frame` centres a fixed-size image in a taller box.
+ */
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  h?: number; ht?: number; hp?: number;   // image height per breakpoint
+  w?: number; wt?: number; wp?: number;   // fixed width (desktop / tablet / phone), else full width
+  mw?: string;                            // max width, e.g. "600px"
+  r?: string;                             // corner radius, default 24px
+  frame?: number; framep?: number;        // box height around the image (px)
+  hideT?: boolean; hideP?: boolean;       // hidden on tablet / phone
+  eager?: boolean;
+}
+const { src, alt, h, ht, hp, w, wt, wp, mw, r = "24px", frame, framep, hideT = false, hideP = false, eager = false } = Astro.props;
+
+const px = (v?: number) => (v === undefined ? undefined : `${v}px`);
+const vars = [
+  `--fig-h: ${px(h) ?? "auto"}`,
+  `--fig-ht: ${px(ht ?? h) ?? "auto"}`,
+  `--fig-hp: ${px(hp ?? ht ?? h) ?? "auto"}`,
+  `--fig-w: ${px(w) ?? "100%"}`,
+  `--fig-wt: ${px(wt ?? w) ?? "100%"}`,
+  `--fig-mw: ${mw ?? "100%"}`,
+  `--fig-wp: ${px(wp) ?? "100%"}`,
+  `--fig-r: ${r}`,
+  frame !== undefined && `--frame-h: ${frame}px`,
+  `--frame-hp: ${px(framep ?? frame) ?? "auto"}`,
+].filter(Boolean).join("; ");
+
+const max = Math.min(1600, src.width);
+const widths = [400, 800, 1200, 1600].filter((x) => x < max).concat(max);
+---
+<div class:list={["fig-wrap", { "has-frame": frame !== undefined, hideT, hideP }]} style={vars}>
+  <div class="fig">
+    <Image src={src} alt={alt} width={max} widths={widths} sizes="(max-width: 809.98px) 100vw, 1016px" class="fig__img" loading={eager ? "eager" : "lazy"} />
+  </div>
+</div>
+
+<style>
+  .fig-wrap { display: flex; }
+  .fig-wrap.has-frame { height: var(--frame-h); align-items: center; justify-content: center; }
+  .fig {
+    width: var(--fig-w);
+    max-width: min(100%, var(--fig-mw));
+    height: var(--fig-h);
+    border-radius: var(--fig-r);
+    overflow: hidden;
+    flex: none;
+  }
+  .fig__img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  @media (min-width: 810px) and (max-width: 1199.98px) {
+    .fig { height: var(--fig-ht); width: var(--fig-wt); }
+    .hideT { display: none; }
+  }
+  @media (max-width: 809.98px) {
+    .fig { height: var(--fig-hp); width: var(--fig-wp); }
+    .fig-wrap.has-frame { height: var(--frame-hp); }
+    .hideP { display: none; }
+  }
+</style>

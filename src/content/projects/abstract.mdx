@@ -11,4 +11,115 @@ card:
   glow: sky
   imagePosition: top-left
 home: { featured: true, order: 0, mobileOrder: 0, imageCorners: top, imageRadius: 12 }
+seoTitle: Abstract-Open edX partner website
+description: Website and design system for Abstract Technology, an Open edX partner in Europe.
+
+intro: "Abstract Technology builds and hosts Open edX learning platforms for universities and companies across Europe. I designed their website and the design system behind it, so one set of components carries six pages, light and dark themes, desktop and mobile."
+showcase:
+  kind: image
+  border: sky
+  aspect: 1.45
+  images:
+    - image: ../../assets/projects/abstract/showcase.png
+      alt: Abstract Technology website homepage
+meta:
+  - { label: Role, value: Website and design system }
+  - { label: Industry, value: EdTech · B2B services }
+  - { label: Tools, value: Figma }
+  - { label: Time, value: 2 Months }
+  - { label: Live site, value: abstract-technology.de, href: "https://abstract-technology.de/home" }
+glance:
+  problem: "Abstract sells a technical service to people who aren’t technical. Learning leads need to see what they’d get, trust the team with their learners’ data, and judge how hard switching would be, all before booking a call."
+  did: "Designed the landing page and five supporting pages (About, Pricing, Events, Blog, Contact) in light and dark, plus mobile, on top of a design system I built for it: color scales, a type scale, 4/8 spacing and documented components."
+  outcome: "Launched and live at abstract-technology.de. Every core component ships with spacing and anatomy specs, so developers build from the spec instead of guessing from the mockup."
+next:
+  title: Family Wallet for Kids →
+  href: /projects/payit
 ---
+
+import whatWeBuild from "../../assets/projects/abstract/what-we-build.png";
+import colorScales from "../../assets/projects/abstract/color-scales.png";
+import typeScale from "../../assets/projects/abstract/type-scale.png";
+import spacingScale from "../../assets/projects/abstract/spacing-scale.png";
+import buttonVariants from "../../assets/projects/abstract/button-variants.png";
+import componentSpec from "../../assets/projects/abstract/component-spec.png";
+
+<CaseSection title="The challenge" loose>
+
+Their buyers are heads of digital learning and L&D teams. Before they book a call, they need answers to three questions: what exactly do you build, can we trust you with our data, and how painful is it to move?
+
+#### Structuring the page around those questions
+
+Each part of the landing page answers one of them, in the order a buyer asks:
+
+<Rich>
+
+<Gap />
+
+**What do you build?** Three service cards, “Three things. Done properly.”: the Open edX platform, analytics and AI, and migration and support. Each has one short promise and one link.
+
+<Gap />
+
+**Can we trust you?** The Open edX certified partner badge sits in the hero, followed by GDPR-compliant EU hosting, “your code, your data, your infrastructure”, and testimonials from institutions.
+
+<Gap />
+
+**How hard is it to move?** The migration card names Moodle, Canvas and Blackboard directly, and an FAQ and a four-step “From brief to go-live” process close the page.
+
+</Rich>
+
+<Figure src={whatWeBuild} alt="The “What we build” section of the landing page, with three service cards" />
+
+#### One action, one color
+
+Amber is used for one thing only: Book a call. Everything else uses Sky Blue or neutral Slate, so wherever a visitor is on the page, the next step is the most visible thing on screen. The same call to action closes the page for people who read everything first.
+
+</CaseSection>
+
+<CaseSection title="Design system">
+
+The site had to work in light and dark, on desktop and mobile, across six page types. Instead of designing each page on its own, I set up the foundations first and built every page from them.
+
+<ImageRow images={[
+  { src: colorScales, alt: "Color scales for each color role, from 50 to 900" },
+  { src: typeScale, alt: "Type scale with Clash Display and Montserrat" },
+]} />
+
+#### Color
+
+Six roles, each with a full 50–900 scale: Sky Blue for primary actions and links, Amber for the main call to action, Slate as the anchor for text and dark surfaces, Steel and Ice for borders, and a neutral scale for backgrounds. Naming colors by role keeps both themes consistent: the role stays the same, only the value changes.
+
+#### Type
+
+Two families on one shared scale: Clash Display for headlines and Montserrat for everything else. Both run from Display 2xl down to Text xs in four weights, so a heading and a label can switch family without changing the size logic.
+
+#### Spacing
+
+Multiples of 4, preferring 8, from 4 to 128px. Every padding and gap in the components comes from this list.
+
+<ImageRow images={[
+  { src: spacingScale, alt: "Spacing scale from 4 to 128px" },
+  { src: buttonVariants, alt: "Button variants: styles, sizes and icon positions" },
+]} />
+
+#### Components
+
+Buttons come in default, CTA and secondary styles, three sizes, four icon positions and an icon-only version, each with hover and disabled states in light and dark. Navigation, service cards, event cards, category pills and testimonials follow the same pattern.
+
+</CaseSection>
+
+<CaseSection title="Built for handoff">
+
+A design system only helps if developers can build from it without guessing, so each core component has its own spec.
+
+<Figure src={componentSpec} alt="Component spec showing spacing and anatomy" mw="600px" />
+
+The spacing view marks every padding, gap and width, and says which sizes are fixed and which hug their content. The anatomy view numbers each part and lists its font, size and line height, plus the properties a developer will see in the component, like left icon, right icon and variant. This is the part of the work closest to my engineering background: writing the instructions, not only drawing the screen.
+
+</CaseSection>
+
+<CaseSection title="Reflections">
+
+This project was less about inventing new screens and more about making many screens agree with each other. Setting up the foundations first is what made six pages, two themes and two screen sizes manageable in two months.
+
+</CaseSection>
