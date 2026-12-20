@@ -44,7 +44,7 @@ const ogImage = image ? new URL(image, Astro.site).href : undefined;
     <meta property="og:url" content={canonical} />
     {ogImage && <meta property="og:image" content={ogImage} />}
     <meta name="twitter:card" content={ogImage ? "summary_large_image" : "summary"} />
-    <meta name="theme-color" content="#f8f6f2" />
+    <meta name="theme-color" content="#fcfcfb" />
     {/* Apply the saved theme before first paint (no flash). Key shared with ThemeToggle. */}
     <script is:inline>
       try { if (localStorage.getItem("sl-theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}

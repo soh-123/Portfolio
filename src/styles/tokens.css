@@ -12,7 +12,7 @@
   color-scheme: light;
 
   /* ── Surfaces ─────────────────────────────────────────── */
-  --color-surface-page: rgb(248 246 242);          /* Surface / Page */
+  --color-surface-page: rgb(252 252 251);          /* Surface / Page (neutral near-white; was Framer cream 248 246 242) */
   --color-surface-card: rgb(255 255 255);          /* Surface / Card */
   --color-surface-pill: rgb(255 255 255 / 0.6);    /* Surface / Pill */
   --color-surface-pill-on-dark: rgb(255 255 255 / 0.3); /* Surface / Pill on Dark */
