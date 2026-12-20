@@ -35,7 +35,8 @@ import cat from "../../assets/home/photo-cat.jpeg";
 </script>
 
 <style>
-  .about { padding: var(--space-12) 0 96px; scroll-margin-top: var(--space-6); }
+  /* overflow-x: clip keeps rotated photos and their hover captions from widening very narrow screens */
+  .about { padding: var(--space-12) 0 96px; scroll-margin-top: 100px; overflow-x: clip; }
   .about__wrap { max-width: var(--container-max); margin-inline: auto; padding-inline: 32px; }
   .about__card {
     display: flex;

@@ -1,0 +1,12 @@
+---
+/** Links in case-study text (Framer: burgundy, no underline). External links open in a new tab. */
+interface Props { href: string }
+const { href } = Astro.props;
+const external = /^https?:\/\//.test(href);
+---
+<a href={href} class="case-link" {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}><slot />{external && <span class="sr-only"> (opens in a new tab)</span>}</a>
+
+<style>
+  .case-link { color: var(--color-accent-burgundy); text-underline-offset: 3px; }
+  .case-link:hover { text-decoration: underline; }
+</style>

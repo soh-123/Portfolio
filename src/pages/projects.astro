@@ -11,7 +11,7 @@ const projects = (await getCollection("projects")).sort((a, b) => a.data.order -
     <div class="projects__inner">
       <SectionHeader eyebrow="WORK // NMLA-02" id="projects-title" level="h1">Projects</SectionHeader>
       <div class="projects__grid">
-        {projects.map((p) => <ProjectCard project={p} />)}
+        {projects.map((p) => <ProjectCard project={p} headingLevel="h2" />)}
       </div>
     </div>
   </section>

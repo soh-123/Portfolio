@@ -1,0 +1,26 @@
+---
+/** Pill button that copies the email (port of Framer CopyEmail.tsx). No framework. */
+import "./CopyEmail.css";
+import { EMAIL } from "../scripts/copy";
+
+interface Props { email?: string; label?: string; copiedLabel?: string }
+const { email = EMAIL, label = "Copy email", copiedLabel = "Copied ✓" } = Astro.props;
+---
+<button type="button" class="copy-email" data-copy-email data-email={email} data-label={label} data-copied={copiedLabel} aria-label={`Copy ${email}`}>
+  <span aria-live="polite">{label}</span>
+</button>
+
+<script>
+  import { copyText } from "../scripts/copy";
+
+  document.querySelectorAll<HTMLButtonElement>("[data-copy-email]").forEach((btn) => {
+    const text = btn.querySelector("span")!;
+    let timer: number | undefined;
+    btn.addEventListener("click", async () => {
+      await copyText(btn.dataset.email ?? "");
+      text.textContent = btn.dataset.copied ?? "";
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => { text.textContent = btn.dataset.label ?? ""; }, 1800);
+    });
+  });
+</script>

@@ -77,4 +77,9 @@ import { RESUME_URL as RESUME } from "../../data/links";
     .hero__content { gap: var(--space-6); padding-right: 0; }
     .hero__graphic { zoom: 0.9; } /* Framer scales the group to 0.9 on phone */
   }
+  /* Very narrow phones (below Framer's smallest canvas): keep the text column to the screen and shrink the photo group a bit more */
+  @media (max-width: 374px) {
+    .hero { grid-template-columns: minmax(0, 1fr); }
+    .hero__graphic { zoom: 0.8; }
+  }
 </style>

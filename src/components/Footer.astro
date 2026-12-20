@@ -5,10 +5,12 @@ const links = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/sohierlotfy/", external: true },
   { label: "Instagram", href: "https://www.instagram.com/sohier.namlah/", external: true },
 ];
+// Year at build time; the inline script below keeps it current between rebuilds.
+const year = new Date().getFullYear();
 ---
 <footer class="footer">
   <div class="footer__inner">
-    <p class="footer__copy"><span aria-hidden="true" class="footer__mark">©</span><span class="sr-only">Copyright </span><span class="footer__text">2026  Sohier Lotfy . Built one step at a time</span></p>
+    <p class="footer__copy"><span aria-hidden="true" class="footer__mark">©</span><span class="sr-only">Copyright </span><span class="footer__text"><span class="footer__year">{year}</span>  Sohier Lotfy . Built one step at a time</span></p>
     <ul class="footer__links" role="list">
       {links.map((l) => (
         <li>
@@ -24,6 +26,7 @@ const links = [
     </ul>
   </div>
 </footer>
+<script is:inline>document.querySelectorAll(".footer__year").forEach((el) => { el.textContent = String(new Date().getFullYear()); });</script>
 
 <style>
   .footer {

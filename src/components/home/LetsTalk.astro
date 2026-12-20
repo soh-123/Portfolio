@@ -1,8 +1,8 @@
 ---
 import { Image } from "astro:assets";
 import TextRing from "../TextRing.astro";
-import CopyEmailIcon from "../islands/CopyEmailIcon.tsx";
-import { EMAIL } from "../islands/copy";
+import CopyEmailIcon from "../CopyEmailIcon.astro";
+import { EMAIL } from "../../scripts/copy";
 import ant from "../../assets/home/badge-ant.png";
 ---
 <section id="contact" class="talk" aria-labelledby="talk-title">
@@ -14,7 +14,7 @@ import ant from "../../assets/home/badge-ant.png";
       </div>
       <div class="talk__email">
         <a class="t-body-emphasis talk__link" href={`mailto:${EMAIL}`}>{EMAIL}</a>
-        <CopyEmailIcon client:visible>
+        <CopyEmailIcon>
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <rect x="8.75" y="8.75" width="11.5" height="11.5" rx="2.25" stroke="currentColor" stroke-width="1.5" />
             <path d="M15.25 8.75V5.75C15.25 4.507 14.243 3.5 13 3.5H6c-1.243 0-2.25 1.007-2.25 2.25V13c0 1.243 1.007 2.25 2.25 2.25h2.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
@@ -30,7 +30,7 @@ import ant from "../../assets/home/badge-ant.png";
 </section>
 
 <style>
-  .talk { padding: 96px 32px; scroll-margin-top: var(--space-6); }
+  .talk { padding: 96px 32px; }
   .talk__inner {
     max-width: var(--container-footer);
     margin-inline: auto;

@@ -1,0 +1,32 @@
+---
+/**
+ * Port of the Framer override `withCopyEmail` (CopyOnClick.tsx): the slotted icon
+ * copies the email when clicked and shows a "Copied ✓" note. No framework.
+ */
+import "./CopyEmailIcon.css";
+import { EMAIL } from "../scripts/copy";
+
+interface Props { email?: string }
+const { email = EMAIL } = Astro.props;
+---
+<span class="copy-icon" data-copy-icon data-email={email}>
+  <button type="button" class="copy-icon__btn" aria-label={`Copy email address ${email}`} title="Copy email"><slot /></button>
+  <span class="copy-icon__note" aria-live="polite" data-visible="false"></span>
+</span>
+
+<script>
+  import { copyText } from "../scripts/copy";
+
+  document.querySelectorAll<HTMLElement>("[data-copy-icon]").forEach((root) => {
+    const btn = root.querySelector("button")!;
+    const note = root.querySelector<HTMLElement>(".copy-icon__note")!;
+    let timer: number | undefined;
+    btn.addEventListener("click", async () => {
+      await copyText(root.dataset.email ?? "");
+      note.textContent = "Copied ✓";
+      note.dataset.visible = "true";
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => { note.dataset.visible = "false"; note.textContent = ""; }, 1600);
+    });
+  });
+</script>

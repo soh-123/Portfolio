@@ -70,7 +70,7 @@ const cap = (img: ImageMetadata, max: number) => Math.min(max, img.width);
     .image-row { flex-direction: column; align-items: center; }
     .image-row__img { width: 100%; }
     .is-fixed { height: var(--row-boxp); overflow: visible; justify-content: center; }
-    .is-fixed .image-row__img { flex: none; height: var(--row-hp); width: var(--row-pw); max-width: none; }
+    .is-fixed .image-row__img { flex: none; height: var(--row-hp); width: min(var(--row-pw), 100vw - 32px); max-width: none; }
     .phone-first .image-row__img + .image-row__img { display: none; }
     .phone-hidden { display: none; }
   }

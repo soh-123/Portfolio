@@ -13,8 +13,11 @@ interface Props {
   onHome?: boolean;
   class?: string;
   style?: string;
+  /** Card title level: h3 under a section h2 (Home), h2 directly under the page h1 (/projects) */
+  headingLevel?: "h2" | "h3";
 }
-const { project, full = false, onHome = false, class: className, style } = Astro.props;
+const { project, full = false, onHome = false, class: className, style, headingLevel = "h3" } = Astro.props;
+const Title = headingLevel;
 const { card, home } = project.data;
 const o = onHome ? home : undefined;
 const fit = o?.imageFit ?? card.imageFit;
@@ -33,7 +36,7 @@ const onDark = ["abstract", "payit", "recurring"].includes(card.background);
   <div class="project-card__content">
     <p class="t-label-tag project-card__tag">{card.tag}</p>
     <div class="project-card__text">
-      <h3 class="t-card-title project-card__title">{card.title}</h3>
+      <Title class="t-card-title project-card__title">{card.title}</Title>
       <p class="t-body-card project-card__summary">{card.summary}</p>
     </div>
   </div>

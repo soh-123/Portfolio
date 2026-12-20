@@ -1,6 +1,6 @@
 ---
 /** Site navigation (Framer component "Navigation 2"). Not sticky, transparent background. */
-import ThemeToggle from "./islands/ThemeToggle";
+import ThemeToggle from "./ThemeToggle.astro";
 
 const links = [
   { label: "Work", href: "/#work" },
@@ -23,7 +23,7 @@ const links = [
           <li><a href={l.href} class="nav__link">{l.label}</a></li>
         ))}
       </ul>
-      <ThemeToggle client:load />
+      <ThemeToggle />
     </div>
   </nav>
 </header>

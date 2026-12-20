@@ -6,6 +6,7 @@ import ImageRow from "../../components/case-study/ImageRow.astro";
 import P from "../../components/case-study/P.astro";
 import H4 from "../../components/case-study/H4.astro";
 import UL from "../../components/case-study/UL.astro";
+import A from "../../components/case-study/A.astro";
 import Rich from "../../components/case-study/Rich.astro";
 import Gap from "../../components/case-study/Gap.astro";
 import Figure from "../../components/case-study/Figure.astro";
@@ -28,7 +29,7 @@ const { Content } = await render(project);
 <CaseStudyLayout project={project}>
   <Content
     components={{
-      p: P, h4: H4, ul: UL,
+      p: P, h4: H4, ul: UL, a: A,
       CaseSection, ImageRow, Rich, Gap, Figure, MediaRow, Group, Grid, Split, QuoteCards, Gallery,
     }}
   />
