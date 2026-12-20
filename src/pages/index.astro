@@ -1,14 +1,27 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import HomeHero from "../components/home/HomeHero.astro";
+import RecentWork from "../components/home/RecentWork.astro";
+import PathTimeline from "../components/home/PathTimeline.astro";
+import AboutCard from "../components/home/AboutCard.astro";
+import LetsTalk from "../components/home/LetsTalk.astro";
 ---
 <BaseLayout>
-  <section class="placeholder container">
-    <p class="t-mono-eyebrow">Phase 1</p>
-    <h1 class="t-header-48">Home is rebuilt in phase 2.</h1>
-    <p class="t-body-default">Nav, footer, tokens and fonts are live. See <a href="/styleguide">/styleguide</a>.</p>
-  </section>
+  <div class="home">
+    <HomeHero />
+    <RecentWork />
+    <div class="home__path"><PathTimeline /></div>
+    <div class="home__about"><AboutCard /></div>
+    <div class="home__talk"><LetsTalk /></div>
+  </div>
 </BaseLayout>
+
 <style>
-  .placeholder { padding: var(--space-13) var(--gutter); display: grid; gap: var(--space-6); }
-  .placeholder a { color: var(--color-text-link); text-decoration: underline; }
+  .home { display: flex; flex-direction: column; }
+  /* Framer puts About before Path on tablet and phone (visual order only). */
+  @media (max-width: 1199.98px) {
+    .home__about { order: 1; }
+    .home__path { order: 2; }
+    .home__talk { order: 3; }
+  }
 </style>

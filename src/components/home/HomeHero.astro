@@ -1,0 +1,80 @@
+---
+import { Image } from "astro:assets";
+import PillLink from "../PillLink.astro";
+import portrait from "../../assets/home/portrait.png";
+
+const RESUME = "https://drive.google.com/file/d/1qIJhIHYbDVsjCjpq7bM2a6_4WJMxfFPb/view?usp=sharing";
+---
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__content appear">
+    <p class="t-mono-eyebrow hero__eyebrow">BARCELONA // NMLA-01</p>
+    <div class="hero__text">
+      <h1 id="hero-title" class="sr-only">Sohier Lotfy</h1>
+      <p class="t-body-intro">I'm a product designer with an engineering background, focused on turning complex systems into clear flows, states and design systems.</p>
+      <p class="t-body-intro">Currently designing mobile and web banking for a bank in Saudi Arabia, while studying part-time for a master's in HCI at Georgia Tech.</p>
+      <div class="hero__actions">
+        <PillLink href="/#work">See my work</PillLink>
+        <PillLink href={RESUME} external variant="plain">Resume ↗</PillLink>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero__graphic">
+    <svg class="hero__path" width="297" height="287" viewBox="0 0 297 287" fill="none" aria-hidden="true">
+      <path d="M297 0V187C297 242.228 252.228 287 197 287H0" stroke-width="3" stroke-dasharray="6 6" />
+    </svg>
+    <Image src={portrait} alt="Portrait of Sohier Lotfy" width={330} height={330} densities={[1, 2]} class="hero__portrait" loading="eager" fetchpriority="high" />
+    <p class="t-mono-caption hero__label hero__label--long" aria-hidden="true">LONG: CURIOUS_MIND</p>
+    <p class="t-mono-caption hero__label hero__label--lat" aria-hidden="true">LAT: HUMAN SCALE</p>
+  </div>
+</section>
+
+<style>
+  .hero {
+    width: 100%;
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding: var(--space-12) 32px;
+    display: grid;
+    grid-template-columns: 1fr 370px;
+    overflow: hidden;
+  }
+  .hero__content { display: flex; flex-direction: column; gap: 29px; padding-right: var(--space-11); }
+  .hero__eyebrow { color: var(--color-text-primary); }
+  .hero__text { display: flex; flex-direction: column; gap: var(--space-7); padding-block: 27px; }
+  .hero__text .t-body-intro { text-wrap: wrap; }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-7); }
+
+  .hero__graphic { position: relative; width: 370px; height: 447px; }
+  .hero__path { position: absolute; left: 73px; top: 118px; stroke: var(--color-accent-mustard); }
+  .hero__portrait {
+    position: relative;
+    width: 330px;
+    height: 330px;
+    object-fit: cover;
+    border-radius: var(--radius-portrait);
+    transition: transform var(--duration-spring) var(--ease-spring);
+  }
+  .hero__portrait:hover { transform: rotate(-4deg); }
+  .hero__label { position: absolute; color: var(--color-accent-burgundy); white-space: nowrap; }
+  .hero__label--long { left: 17px; top: 347px; }
+  .hero__label--lat { left: 78px; top: 426px; }
+
+  /* Framer "appear": from y+100, opacity 0, spring, 0.4s delay */
+  .appear { animation: hero-appear 0.9s var(--ease-out) 0.4s both; }
+  @keyframes hero-appear { from { opacity: 0; transform: translateY(100px); } }
+
+  @media (max-width: 1199.98px) {
+    .hero { padding-block: var(--space-11); }
+  }
+  @media (max-width: 809.98px) {
+    .hero {
+      grid-template-columns: 1fr;
+      justify-items: center;
+      row-gap: var(--space-10);
+      padding: var(--space-10) var(--space-8);
+    }
+    .hero__content { gap: var(--space-6); padding-right: 0; }
+    .hero__graphic { zoom: 0.9; } /* Framer scales the group to 0.9 on phone */
+  }
+</style>

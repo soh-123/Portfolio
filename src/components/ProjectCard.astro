@@ -1,0 +1,127 @@
+---
+/**
+ * Project card for Home and /projects. `full` = the wide horizontal card.
+ * All content comes from the project's MDX frontmatter (card.*).
+ */
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+  full?: boolean;
+  class?: string;
+  style?: string;
+}
+const { project, full = false, class: className, style } = Astro.props;
+const { card } = project.data;
+const onDark = ["abstract", "payit", "recurring"].includes(card.background);
+const radius = card.imageCorners === "top" ? `${card.imageRadius}px ${card.imageRadius}px 0 0` : `${card.imageRadius}px`;
+---
+<a
+  href={`/projects/${project.id}`}
+  class:list={["project-card", { "project-card--full": full, "is-on-dark": onDark }, className]}
+  style={`--card-bg: var(--${onDark ? "gradient" : "color-card"}-${card.background}); --card-glow: var(--color-glow-${card.glow}); --img-radius: ${radius}; --img-fit: ${card.imageFit}; ${style ?? ""}`}
+>
+  <span class="project-card__glow" aria-hidden="true"></span>
+  <div class="project-card__content">
+    <p class="t-label-tag project-card__tag">{card.tag}</p>
+    <div class="project-card__text">
+      <h3 class="t-card-title project-card__title">{card.title}</h3>
+      <p class="t-body-card project-card__summary">{card.summary}</p>
+    </div>
+  </div>
+  <div class="project-card__media">
+    <Image
+      src={card.image}
+      alt={card.alt}
+      width={full ? 1040 : 920}
+      widths={full ? [520, 1040] : [460, 920]}
+      sizes={full ? "(max-width: 809.98px) 100vw, 520px" : "(max-width: 809.98px) 100vw, 460px"}
+      class="project-card__img"
+    />
+  </div>
+</a>
+
+<style>
+  .project-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-7);
+    padding: 28px 28px 0;
+    border-radius: var(--radius-card);
+    background: var(--card-bg);
+    color: var(--color-text-primary);
+    transition: transform var(--duration-spring) var(--ease-spring), box-shadow var(--duration-spring) var(--ease-spring);
+  }
+  /* Framer draws borders inside the box, over the content */
+  .project-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--color-border-card);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  .project-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-card-hover); }
+  .project-card:focus-visible { outline-offset: 4px; border-radius: var(--radius-card); }
+
+  .project-card__glow {
+    position: absolute;
+    z-index: -1;
+    width: 360px;
+    aspect-ratio: 1;
+    right: -140px;
+    top: -120px;
+    border-radius: var(--radius-round);
+    background: var(--card-glow);
+    filter: blur(75px);
+    opacity: 0.2;
+    pointer-events: none;
+  }
+
+  .project-card__content { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); }
+  .project-card__text { display: flex; flex-direction: column; gap: var(--space-3); }
+  .project-card__tag {
+    padding: var(--space-2) 14px;
+    border-radius: 30px;
+    background: var(--color-surface-pill);
+    color: var(--color-text-primary);
+  }
+  .project-card__title { color: var(--color-text-primary); }
+
+  /* Gradient cards keep cream text in both themes */
+  .is-on-dark .project-card__tag { background: var(--color-surface-pill-on-dark); color: var(--color-neutral-cream); }
+  .is-on-dark .project-card__title,
+  .is-on-dark .project-card__summary { color: var(--color-neutral-cream); }
+
+  .project-card__media { flex: 1; min-height: 220px; position: relative; }
+  .project-card__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: var(--img-fit);
+    object-position: 50% 0%;
+    border-radius: var(--img-radius);
+  }
+
+  /* ── Full-width variant ─────────────────────────────── */
+  .project-card--full {
+    flex-direction: row;
+    gap: var(--space-6);
+    height: 300px;
+    padding: 32px 16px 0 32px;
+  }
+  .project-card--full .project-card__glow { width: 380px; right: -110px; top: -40px; }
+  .project-card--full .project-card__content { flex: 0 0 46%; }
+  .project-card--full .project-card__img { object-position: 0% 0%; }
+
+  @media (max-width: 809.98px) {
+    .project-card { padding-inline: 24px; }
+    .project-card--full { flex-direction: column; height: auto; gap: var(--space-7); padding: 28px 24px 0; }
+    .project-card--full .project-card__content { flex: none; }
+  }
+</style>

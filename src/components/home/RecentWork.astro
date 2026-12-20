@@ -1,0 +1,44 @@
+---
+import { getCollection } from "astro:content";
+import SectionHeader from "../SectionHeader.astro";
+import ProjectCard from "../ProjectCard.astro";
+import PillLink from "../PillLink.astro";
+
+const onHome = (await getCollection("projects")).filter((p) => p.data.home);
+const featured = onHome.find((p) => p.data.home!.featured);
+const grid = onHome.filter((p) => !p.data.home!.featured).sort((a, b) => a.data.home!.order - b.data.home!.order);
+---
+<section id="work" class="work" aria-labelledby="work-title">
+  <div class="work__inner">
+    <SectionHeader eyebrow="WORK // NMLA-02" id="work-title">Recent Work</SectionHeader>
+    {featured && <ProjectCard project={featured} full />}
+    <div class="work__grid">
+      {grid.map((p) => <ProjectCard project={p} style={`--mobile-order: ${p.data.home!.mobileOrder}`} class="work__card" />)}
+    </div>
+    <PillLink href="/projects" size="small" class="work__more">More projects</PillLink>
+  </div>
+</section>
+
+<style>
+  .work { padding: var(--space-12) 32px; scroll-margin-top: var(--space-6); }
+  .work__inner {
+    max-width: var(--container-footer);
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-9);
+  }
+  .work__grid { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: var(--space-7); }
+  :global(.work__more) { align-self: center; }
+
+  /* Framer shows the grid in a different order on tablet and phone.
+     This is visual only (DOM/tab order stays the desktop order). */
+  @media (max-width: 1199.98px) {
+    .work__grid :global(.work__card) { order: var(--mobile-order); }
+  }
+  @media (max-width: 809.98px) {
+    .work { padding: var(--space-11) var(--space-8); }
+    .work__inner { gap: var(--space-8); }
+    .work__grid { grid-template-columns: 1fr; grid-auto-rows: auto; gap: var(--space-6); }
+  }
+</style>

@@ -1,0 +1,37 @@
+---
+/** Rounded outline link ("See my work", "More projects"). */
+interface Props {
+  href: string;
+  external?: boolean;
+  size?: "card" | "small";   // Body/Card (16px) or Body/Small (18px) label
+  variant?: "pill" | "plain";
+  class?: string;
+}
+const { href, external = false, size = "card", variant = "pill", class: className } = Astro.props;
+---
+<a
+  href={href}
+  class:list={["pill-link", `pill-link--${variant}`, size === "card" ? "t-body-card" : "t-body-small", className]}
+  {...(external ? { target: "_blank", rel: "noopener" } : {})}
+>
+  <slot />{external && <span class="sr-only"> (opens in a new tab)</span>}
+</a>
+
+<style>
+  .pill-link {
+    display: inline-flex;
+    align-items: center;
+    color: var(--color-text-strong);
+    border-radius: var(--radius-pill);
+    padding: var(--space-5) 22px;
+    transition: background-color var(--duration-base) var(--ease-out), color var(--duration-base) var(--ease-out);
+  }
+  .pill-link--pill {
+    background: var(--color-surface-pill);
+    border: 1px solid var(--color-border-card);
+    padding: calc(var(--space-5) - 1px) 21px;
+  }
+  .pill-link--pill:hover { background: var(--color-surface-card); }
+  .pill-link--plain { padding-inline: var(--space-1); }
+  .pill-link--plain:hover { color: var(--color-accent-burgundy); }
+</style>

@@ -1,0 +1,56 @@
+---
+import SectionHeader from "../SectionHeader.astro";
+
+const rows = [
+  { org: "Crealogix", role: "Product Designer", years: "2026 — Now" },
+  { org: "Georgia Institute of Technology", role: "Master’s in Computer Science, HCI", years: "2024 — Now" },
+  { org: "Namlah Studio", role: "Freelancer UX Engineer", years: "2024 — Now" },
+  { org: "Digital Growth Venture", role: "UX Engineer", years: "2023 — 2024" },
+  { org: "First Abu Dhabi Bank (FAB)", role: "UX Designer", years: "2021 — 2023" },
+  { org: "Easy Cash mobile wallet", role: "UI Designer", years: "2020 — 2021" },
+  { org: "VR/3D medical simulations", role: "Earlier work", years: "2019 — 2020" },
+  { org: "Embedded Systems Engineer Intern", role: "", years: "2018" },
+  { org: "Faculty of Electronic Engineering, Egypt", role: "B.Sc. Electronic Engineering", years: "2012 — 2017" },
+];
+---
+<section class="path" aria-labelledby="path-title">
+  <div class="path__wrap">
+    <SectionHeader eyebrow="PATH // NMLA-04" id="path-title" eyebrowTone="primary">A path built one screen at a time.</SectionHeader>
+  </div>
+  <ol class="path__wrap path__list" role="list">
+    {rows.map((r) => (
+      <li class="path__row">
+        <div class="path__who">
+          <span class="t-body-small path__org">{r.org}</span>
+          {r.role && <span class="t-body-small path__role">{r.role}</span>}
+        </div>
+        <span class="t-mono-small path__years">{r.years}</span>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .path { padding-block: var(--space-12); display: flex; flex-direction: column; gap: var(--space-10); }
+  .path__wrap { width: 100%; max-width: var(--container-max); margin-inline: auto; padding-inline: 32px; }
+  .path__list { list-style: none; }
+  .path__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-6);
+    padding-block: 18px;
+    border-bottom: 1px solid var(--color-border-subtle);
+  }
+  .path__row:first-child { border-top: 1px solid var(--color-border-subtle); }
+  .path__who { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-5); }
+  .path__org, .path__role { line-height: 1.6; }
+  .path__org { font-weight: 600; color: var(--color-text-strong); }
+  .path__role, .path__years { color: var(--color-text-secondary); }
+  .path__years { white-space: nowrap; }
+
+  @media (max-width: 809.98px) {
+    .path { padding-block: var(--space-11); }
+    .path__who { flex-direction: column; align-items: flex-start; gap: 2px; }
+  }
+</style>

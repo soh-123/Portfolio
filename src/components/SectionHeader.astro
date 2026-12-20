@@ -1,0 +1,24 @@
+---
+/** Eyebrow ("WORK // NMLA-02") + section title. Used across Home and inner pages. */
+interface Props {
+  eyebrow: string;
+  id?: string;               // id for the heading (aria-labelledby target)
+  level?: "h1" | "h2";
+  align?: "start" | "center";
+  eyebrowTone?: "muted" | "primary";
+}
+const { eyebrow, id, level = "h2", align = "start", eyebrowTone = "primary" } = Astro.props;
+const Heading = level;
+---
+<div class:list={["section-header", `section-header--${align}`]}>
+  <p class:list={["t-mono-eyebrow", "section-header__eyebrow", `is-${eyebrowTone}`]}>{eyebrow}</p>
+  <Heading id={id} class="t-header-40 section-header__title"><slot /></Heading>
+</div>
+
+<style>
+  .section-header { display: flex; flex-direction: column; gap: var(--space-6); }
+  .section-header--center { align-items: center; text-align: center; }
+  .section-header__eyebrow.is-muted { color: var(--color-text-secondary); }
+  .section-header__eyebrow.is-primary { color: var(--color-text-primary); }
+  .section-header__title { color: var(--color-accent-burgundy); }
+</style>
