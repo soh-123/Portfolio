@@ -3,6 +3,7 @@ import "@fontsource-variable/playfair-display/wght-italic.css";
 import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import TextRing from "../components/TextRing.astro";
+import GlowButton from "../components/GlowButton.astro";
 import logo from "../assets/pages/logo-404.png";
 ---
 <BaseLayout noindex>
@@ -15,7 +16,7 @@ import logo from "../assets/pages/logo-404.png";
           <p class="t-body-large lost__body">The page you are looking for doesn't exist or has been moved.</p>
         </div>
         <div class="lost__actions">
-          <a href="/" class="lost__btn"><span class="lost__btn-label">Back to Home</span></a>
+          <GlowButton href="/" font="satoshi">Back to Home</GlowButton>
           <a href="/#work" class="lost__work">See my work →</a>
         </div>
       </div>
@@ -57,38 +58,6 @@ import logo from "../assets/pages/logo-404.png";
   @keyframes lost-up { from { opacity: 0; transform: translateY(80px); } }
 
   .lost__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
-
-  /* Framer "Medium" button: dark pill with a rotating light edge */
-  @property --lost-angle { syntax: "<angle>"; inherits: false; initial-value: 77deg; }
-  .lost__btn {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    padding: 12px 20px;
-    border-radius: 37px;
-    background: conic-gradient(from var(--lost-angle), rgb(30 21 21) 270deg, rgb(223 239 215) 360deg);
-    box-shadow: inset 0 -1px 0 0 rgb(47 43 67 / 0.1), 0 1px 3px 0 rgb(47 43 67 / 0.1);
-    color: rgb(255 255 255);
-    text-decoration: none;
-    overflow: hidden;
-    animation: lost-spin 6s linear infinite;
-  }
-  .lost__btn::before {
-    content: "";
-    position: absolute;
-    inset: 2px;
-    border-radius: 34px;
-    background: rgb(30 21 21);
-  }
-  .lost__btn-label {
-    position: relative;
-    font-family: Satoshi, var(--font-body);
-    font-size: 16px;
-    font-weight: 500;
-    letter-spacing: -0.16px;
-    line-height: 24px;
-  }
-  @keyframes lost-spin { to { --lost-angle: 437deg; } }
 
   .lost__work {
     font-family: Inter, var(--font-body);

@@ -1,2 +1,4 @@
 # Cloudflare Pages redirects (also understood by Netlify)
 /case-studies/*  /projects/:splat  301
+# Old Framer page (hidden card on /side-projects) → the case study with the same content
+/side-projects/100-days-of-vecotr  /projects/100-days-of-vector  301

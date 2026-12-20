@@ -41,6 +41,12 @@
   /* ── Borders ──────────────────────────────────────────── */
   --color-border-card: rgb(140 105 65 / 0.28);     /* Border / Card */
   --color-border-subtle: rgb(217 217 217);         /* Border / Subtle */
+  --color-timeline-line: rgb(140 105 65 / 0.4);     /* Framer #8c694166, same in dark */
+  /* Glow button (fixed colours in both themes, as in Framer) */
+  --color-glow-btn-top: rgb(39 27 27);
+  --color-glow-btn-bg: rgb(30 21 21);
+  --color-glow-btn-edge: rgb(223 239 215);
+  --color-glow-btn-text: rgb(255 255 255);
   --color-border-button: rgb(255 255 255 / 0.05);  /* Border / Button */
 
   /* ── Project card tints ───────────────────────────────── */
@@ -90,6 +96,8 @@
     0 1.6px 1.6px -0.67px rgb(0 0 0 / 0.08), 0 7px 7px -1px rgb(0 0 0 / 0.2);
   --shadow-photo: 0 1px 2px rgb(0 0 0 / 0.12), 0 4px 8px -2px rgb(0 0 0 / 0.12),
     0 16px 28px -6px rgb(0 0 0 / 0.14);
+  /* About photo: Framer shadow stack */
+  --shadow-about-photo: 0.8px 0.3px 0.85px -0.75px rgb(0 0 0 / 0.18), 2.18px 0.81px 2.32px -1.5px rgb(0 0 0 / 0.18), 4.78px 1.77px 5.1px -2.25px rgb(0 0 0 / 0.17), 10.62px 3.93px 11.33px -3px rgb(0 0 0 / 0.14), 27px 10px 28.79px -3.75px rgb(0 0 0 / 0.06);
 
   /* ── Focus ring (derived, for accessibility) ──────────── */
   --color-focus: var(--color-accent-burgundy);

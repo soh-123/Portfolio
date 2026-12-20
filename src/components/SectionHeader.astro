@@ -6,13 +6,15 @@ interface Props {
   level?: "h1" | "h2";
   align?: "start" | "center";
   eyebrowTone?: "muted" | "primary";
+  /** Title preset: 40 (Home sections) or 32 (About timeline) */
+  size?: 40 | 32;
 }
-const { eyebrow, id, level = "h2", align = "start", eyebrowTone = "primary" } = Astro.props;
+const { eyebrow, id, level = "h2", align = "start", eyebrowTone = "primary", size = 40 } = Astro.props;
 const Heading = level;
 ---
 <div class:list={["section-header", `section-header--${align}`]}>
   <p class:list={["t-mono-eyebrow", "section-header__eyebrow", `is-${eyebrowTone}`]}>{eyebrow}</p>
-  <Heading id={id} class="t-header-40 section-header__title"><slot /></Heading>
+  <Heading id={id} class={`t-header-${size} section-header__title`}><slot /></Heading>
 </div>
 
 <style>
