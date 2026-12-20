@@ -1,0 +1,17 @@
+.theme-toggle {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-round);
+  border: 1px solid var(--color-border-card);
+  color: var(--color-text-primary);
+  background: transparent;
+  transition: border-color var(--duration-fast) ease, color var(--duration-fast) ease;
+}
+.theme-toggle:hover { color: var(--color-text-strong); }
+.theme-toggle__icon--sun { display: none; }
+:root[data-theme="dark"] .theme-toggle__icon--sun { display: block; }
+:root[data-theme="dark"] .theme-toggle__icon--moon { display: none; }

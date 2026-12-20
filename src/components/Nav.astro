@@ -1,0 +1,87 @@
+---
+/** Site navigation (Framer component "Navigation 2"). Not sticky, transparent background. */
+import ThemeToggle from "./islands/ThemeToggle";
+
+const links = [
+  { label: "Work", href: "/#work" },
+  { label: "About", href: "/#about" },
+  { label: "Contact", href: "/#contact" },
+];
+---
+<header class="nav">
+  <nav class="nav__inner" aria-label="Main">
+    <a href="/" class="nav__brand">
+      <span class="nav__logo">
+        <img src="/logo.png" alt="" width="48" height="47" decoding="async" />
+      </span>
+      <span class="nav__name">Sohier Lotfy</span>
+    </a>
+
+    <div class="nav__right">
+      <ul class="nav__links" role="list">
+        {links.map((l) => (
+          <li><a href={l.href} class="nav__link">{l.label}</a></li>
+        ))}
+      </ul>
+      <ThemeToggle client:load />
+    </div>
+  </nav>
+</header>
+
+<style>
+  .nav { position: relative; z-index: 2; width: 100%; }
+  .nav__inner {
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding: 30px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-9);
+  }
+  .nav__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-5);
+    color: var(--color-text-strong);
+    font-size: 16px;
+    line-height: 1.2;
+    font-weight: 400;
+    transition: color var(--duration-fast) ease;
+  }
+  .nav__brand:hover { color: var(--color-accent-burgundy); }
+  .nav__logo {
+    position: relative;
+    width: 42px;
+    height: 41px;
+    flex: none;
+  }
+  /* Framer renders the 48×47 image centred over a 42×41 frame (slight bleed) */
+  .nav__logo img {
+    position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+    width: 48px; height: 47px; max-width: none; object-fit: cover;
+  }
+
+  .nav__right { display: flex; align-items: center; gap: var(--space-6); }
+  .nav__links { display: flex; align-items: center; gap: var(--space-6); padding: 0; list-style: none; }
+  .nav__link {
+    display: inline-block;
+    padding: var(--space-5);
+    font-size: 16px;
+    line-height: 1;
+    font-weight: 400;
+    color: var(--color-text-primary);
+  }
+
+  /* Phone (Framer "Phone" variant): logo only, smaller secondary-colour links */
+  @media (max-width: 809.98px) {
+    .nav__inner { padding: 30px 20px; gap: var(--space-4); }
+    .nav__name {
+      position: absolute; width: 1px; height: 1px; overflow: hidden;
+      clip: rect(0 0 0 0); white-space: nowrap;
+    }
+    .nav__right { gap: 14px; }
+    .nav__links { gap: 14px; }
+    .nav__link { font-size: 14px; color: var(--color-text-secondary); }
+  }
+</style>

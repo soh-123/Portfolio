@@ -1,0 +1,67 @@
+---
+/** Site footer (Framer component "Footer content" + page "Footer" wrapper). */
+const links = [
+  { label: "Email", href: "mailto:sohier.lotfy@hotmail.com", external: false },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/sohierlotfy/", external: true },
+  { label: "Instagram", href: "https://www.instagram.com/sohier.namlah/", external: true },
+];
+---
+<footer class="footer">
+  <div class="footer__inner">
+    <p class="footer__copy"><span aria-hidden="true" class="footer__mark">©</span><span class="sr-only">Copyright </span><span class="footer__text">2026  Sohier Lotfy . Built one step at a time</span></p>
+    <ul class="footer__links" role="list">
+      {links.map((l) => (
+        <li>
+          <a
+            href={l.href}
+            class="footer__link"
+            {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+          >
+            {l.label}{l.external && <span class="sr-only"> (opens in a new tab)</span>}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    display: flex;
+    justify-content: center;
+    padding: 40px var(--gutter) 24px;
+  }
+  .footer__inner {
+    width: 100%;
+    max-width: var(--container-footer);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-6);
+    padding-top: var(--space-8);
+    border-top: 1px solid var(--color-border-subtle);
+  }
+  .footer__copy {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: 15px;
+    color: var(--color-text-secondary);
+  }
+  .footer__text { white-space: pre-wrap; }
+  .footer__mark { font-size: 15px; line-height: 1; }
+  .footer__links { display: flex; align-items: center; gap: var(--space-8); padding: 0; list-style: none; }
+  .footer__link {
+    padding: 0 var(--space-1);
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    transition: color var(--duration-fast) ease;
+  }
+  .footer__link:hover { color: var(--color-accent-burgundy); }
+
+  @media (max-width: 809.98px) {
+    .footer__inner { flex-direction: column; align-items: flex-start; }
+    .footer__links { gap: var(--space-7); }
+  }
+</style>

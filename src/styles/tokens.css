@@ -1,0 +1,134 @@
+/*
+ * Design tokens — the single source of colour, type, spacing and radius.
+ * Colours mirror the Framer colour styles (name in the comment). Components
+ * must only reference these variables, never raw values.
+ *
+ * Theme: light is the default (same as the Framer ThemeToggle). Dark applies
+ * when <html data-theme="dark">, set by ThemeToggle + the inline script in
+ * BaseLayout (stored under the same localStorage key as Framer: "sl-theme").
+ */
+
+:root {
+  color-scheme: light;
+
+  /* ── Surfaces ─────────────────────────────────────────── */
+  --color-surface-page: rgb(248 246 242);          /* Surface / Page */
+  --color-surface-card: rgb(255 255 255);          /* Surface / Card */
+  --color-surface-pill: rgb(255 255 255 / 0.6);    /* Surface / Pill */
+  --color-surface-pill-on-dark: rgb(255 255 255 / 0.3); /* Surface / Pill on Dark */
+  --color-neutral-cream: rgb(249 248 245);         /* Neutral / Cream */
+
+  /* ── Text ─────────────────────────────────────────────── */
+  --color-text-strong: rgb(0 0 0);                 /* Text / Strong */
+  --color-text-primary: rgb(0 0 0 / 0.75);         /* Text / Primary */
+  /* Text / Secondary: Framer's token says rgb(112 92 94), but ThemeToggle
+     overrides it to rgba(0,0,0,.5) after load, so that is what visitors see. */
+  --color-text-secondary: rgb(0 0 0 / 0.5);
+  --color-text-muted: rgb(102 102 102);            /* Text / Muted */
+  --color-text-link: rgb(0 22 102);                /* Text / Link */
+
+  /* ── Brand & accents ──────────────────────────────────── */
+  --color-primary: rgb(19 38 27);                  /* Primary */
+  --color-accent-burgundy: rgb(140 31 45);         /* Accent / Burgundy */
+  --color-accent-rust: rgb(199 62 29);             /* Accent / Rust */
+  --color-accent-mustard: rgb(230 180 34);         /* Accent / Mustard */
+
+  /* ── Borders ──────────────────────────────────────────── */
+  --color-border-card: rgb(140 105 65 / 0.28);     /* Border / Card */
+  --color-border-subtle: rgb(217 217 217);         /* Border / Subtle */
+  --color-border-button: rgb(255 255 255 / 0.05);  /* Border / Button */
+
+  /* ── Project card tints ───────────────────────────────── */
+  --color-card-peach: rgb(252 239 221);            /* Card / Peach */
+  --color-card-lavender: rgb(243 242 251);         /* Card / Lavender */
+  --color-card-blush: rgb(252 236 227);            /* Card / Blush */
+  --color-card-periwinkle: rgb(230 235 255);       /* Card / Periwinkle */
+  --color-card-mint: rgb(218 237 236);             /* Card / Mint */
+  --color-card-amber: rgb(253 238 205);            /* Card / Amber (no dark value in Framer) */
+
+  /* ── Card glows (same in both themes) ─────────────────── */
+  --color-glow-orange: rgb(255 109 57);
+  --color-glow-mint: rgb(74 217 195);
+  --color-glow-violet: rgb(113 97 149);
+  --color-glow-amber: rgb(245 139 51);
+  --color-glow-blue: rgb(54 84 242);
+
+  /* ── Focus ring (derived, for accessibility) ──────────── */
+  --color-focus: var(--color-accent-burgundy);
+
+  /* ── Type families ────────────────────────────────────── */
+  --font-display: "Playfair Display Variable", "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-body: "Montserrat Variable", Montserrat, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Overpass Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* ── Spacing (4px base; values observed in Framer) ────── */
+  --space-1: 4px;
+  --space-2: 6px;
+  --space-3: 8px;
+  --space-4: 10px;
+  --space-5: 12px;
+  --space-6: 16px;
+  --space-7: 20px;
+  --space-8: 24px;
+  --space-9: 32px;
+  --space-10: 40px;
+  --space-11: 48px;
+  --space-12: 64px;
+  --space-13: 80px;
+  --space-14: 120px;
+
+  /* ── Radius ───────────────────────────────────────────── */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+  --radius-round: 50%;
+
+  /* ── Layout ───────────────────────────────────────────── */
+  --container-max: 1080px;     /* main content column */
+  --container-footer: 1016px;  /* footer content */
+  --gutter: 32px;              /* desktop side padding */
+
+  /* ── Motion ───────────────────────────────────────────── */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+}
+
+@media (max-width: 1199.98px) {
+  :root { --gutter: 24px; }
+}
+@media (max-width: 809.98px) {
+  :root { --gutter: 16px; }
+}
+
+/* ── Dark theme ─────────────────────────────────────────── */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-surface-page: rgb(26 23 22);
+  --color-surface-card: rgb(38 34 32);
+  --color-surface-pill: rgb(255 255 255 / 0.1);
+  --color-neutral-cream: rgb(249 248 245);
+
+  --color-text-strong: rgb(244 239 232);
+  --color-text-primary: rgb(250 244 236 / 0.88);
+  --color-text-secondary: rgb(250 244 236 / 0.62);
+  --color-text-muted: rgb(170 163 155);
+  --color-text-link: rgb(150 172 255);
+
+  --color-primary: rgb(220 236 226);
+  --color-accent-burgundy: rgb(236 128 140);
+  --color-accent-rust: rgb(244 130 98);
+
+  --color-border-card: rgb(255 236 214 / 0.14);
+  --color-border-subtle: rgb(255 255 255 / 0.12);
+  --color-border-button: rgb(255 236 214 / 0.28);
+
+  --color-card-peach: rgb(48 38 30);
+  --color-card-lavender: rgb(36 34 50);
+  --color-card-blush: rgb(50 35 31);
+  --color-card-periwinkle: rgb(30 35 58);
+  --color-card-mint: rgb(30 48 47);
+}

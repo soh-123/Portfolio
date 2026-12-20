@@ -1,0 +1,99 @@
+---
+/* Internal review page for phase 1. Excluded from the sitemap, noindex; delete before launch. */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import TextRing from "../components/TextRing.astro";
+import CopyEmail from "../components/islands/CopyEmail";
+import CopyEmailIcon from "../components/islands/CopyEmailIcon";
+
+const colors = [
+  ["Surfaces", ["surface-page", "surface-card", "surface-pill", "neutral-cream"]],
+  ["Text", ["text-strong", "text-primary", "text-secondary", "text-muted", "text-link"]],
+  ["Brand & accents", ["primary", "accent-burgundy", "accent-rust", "accent-mustard"]],
+  ["Borders", ["border-card", "border-subtle", "border-button"]],
+  ["Card tints", ["card-peach", "card-lavender", "card-blush", "card-periwinkle", "card-mint", "card-amber"]],
+  ["Glows", ["glow-orange", "glow-mint", "glow-violet", "glow-amber", "glow-blue"]],
+] as const;
+
+const type = [
+  ["t-header-48", "Header / 48"], ["t-header-44", "Header / 44"], ["t-header-40", "Header / 40"],
+  ["t-header-36", "Header / 36"], ["t-header-32", "Header / 32"], ["t-header-28", "Header / 28"],
+  ["t-header-24", "Header / 24"], ["t-header-20", "Header / 20"],
+  ["t-display-cta", "Display / CTA"], ["t-display-email", "Display / Email"],
+  ["t-body-intro", "Body / Intro"], ["t-body-large", "Body / Large"], ["t-body-default", "Body / Default"],
+  ["t-body-emphasis", "Body / Emphasis"], ["t-body-small", "Body / Small"], ["t-body-card", "Body / Card"],
+  ["t-card-title", "Card / Title"], ["t-label-meta", "Label / Meta"], ["t-label-tag", "Label / Tag"],
+  ["t-mono-label", "Mono / Label"], ["t-mono-eyebrow", "Mono / Eyebrow"], ["t-mono-caption", "Mono / Caption"], ["t-mono-small", "Mono / Small"],
+];
+const spaces = Array.from({ length: 14 }, (_, i) => `space-${i + 1}`);
+const radii = ["radius-sm", "radius-md", "radius-lg", "radius-xl", "radius-pill"];
+---
+<BaseLayout title="Styleguide · Sohier Lotfy" noindex>
+  <div class="sg container">
+    <h1 class="t-header-44">Design system</h1>
+
+    <section>
+      <h2 class="t-header-28">Colour tokens</h2>
+      <p class="t-body-card">Toggle the theme in the nav to check dark values.</p>
+      {colors.map(([group, names]) => (
+        <div class="sg__group">
+          <h3 class="t-mono-eyebrow">{group}</h3>
+          <ul class="sg__swatches" role="list">
+            {names.map((n) => (
+              <li><span class="sg__swatch" style={`background:var(--color-${n})`}></span><code class="t-mono-small">--color-{n}</code></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
+
+    <section>
+      <h2 class="t-header-28">Type scale</h2>
+      <ul class="sg__type" role="list">
+        {type.map(([cls, name]) => (
+          <li><span class="t-mono-caption sg__label">{name}</span><span class={cls}>The quick brown fox</span></li>
+        ))}
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="t-header-28">Spacing &amp; radius</h2>
+      <ul class="sg__spaces" role="list">
+        {spaces.map((s) => <li><span class="sg__bar" style={`width:var(--${s})`}></span><code class="t-mono-small">--{s}</code></li>)}
+      </ul>
+      <ul class="sg__radii" role="list">
+        {radii.map((r) => <li><span class="sg__radius" style={`border-radius:var(--${r})`}></span><code class="t-mono-small">--{r}</code></li>)}
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="t-header-28">Interactive pieces</h2>
+      <div class="sg__row">
+        <TextRing size={160} />
+        <CopyEmail client:visible />
+        <CopyEmailIcon client:visible>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        </CopyEmailIcon>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .sg { padding: var(--space-10) var(--gutter) var(--space-13); display: grid; gap: var(--space-12); }
+  .sg section { display: grid; gap: var(--space-6); }
+  .sg__group { display: grid; gap: var(--space-3); }
+  .sg__swatches { display: flex; flex-wrap: wrap; gap: var(--space-6); padding: 0; list-style: none; }
+  .sg__swatches li { display: grid; gap: var(--space-2); }
+  .sg__swatch { width: 120px; height: 64px; border-radius: var(--radius-sm); border: 1px solid var(--color-border-subtle); }
+  .sg__type { display: grid; gap: var(--space-6); padding: 0; list-style: none; }
+  .sg__type li { display: grid; grid-template-columns: 160px 1fr; align-items: baseline; gap: var(--space-6); }
+  .sg__label { color: var(--color-text-muted); }
+  .sg__spaces, .sg__radii { display: grid; gap: var(--space-3); padding: 0; list-style: none; }
+  .sg__radii { display: flex; flex-wrap: wrap; gap: var(--space-6); }
+  .sg__spaces li { display: flex; gap: var(--space-6); align-items: center; }
+  .sg__bar { height: 12px; background: var(--color-accent-burgundy); }
+  .sg__radius { display: block; width: 72px; height: 72px; background: var(--color-card-lavender); border: 1px solid var(--color-border-card); }
+  .sg__radii li { display: grid; gap: var(--space-2); }
+  .sg__row { display: flex; align-items: center; gap: var(--space-10); flex-wrap: wrap; color: var(--color-text-primary); }
+  @media (max-width: 809.98px) { .sg__type li { grid-template-columns: 1fr; gap: var(--space-1); } }
+</style>

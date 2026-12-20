@@ -1,0 +1,2 @@
+# Cloudflare Pages redirects (also understood by Netlify)
+/case-studies/*  /projects/:splat  301

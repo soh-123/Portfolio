@@ -1,0 +1,22 @@
+.copy-icon { position: relative; display: inline-flex; }
+.copy-icon__btn {
+  display: inline-flex;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+.copy-icon__btn:hover { transform: scale(1.1); }
+.copy-icon__btn:active { transform: scale(0.9); }
+.copy-icon__note {
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  margin-left: var(--space-4);
+  transform: translateY(-50%);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  white-space: nowrap;
+  color: var(--color-text-primary);
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+.copy-icon__note[data-visible="true"] { opacity: 1; }
