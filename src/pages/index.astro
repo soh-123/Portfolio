@@ -2,26 +2,10 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import HomeHero from "../components/home/HomeHero.astro";
 import RecentWork from "../components/home/RecentWork.astro";
-import PathTimeline from "../components/home/PathTimeline.astro";
-import AboutCard from "../components/home/AboutCard.astro";
 import LetsTalk from "../components/home/LetsTalk.astro";
 ---
 <BaseLayout>
-  <div class="home">
-    <HomeHero />
-    <RecentWork />
-    <div class="home__path"><PathTimeline /></div>
-    <div class="home__about"><AboutCard /></div>
-    <div class="home__talk"><LetsTalk /></div>
-  </div>
+  <HomeHero />
+  <RecentWork />
+  <LetsTalk />
 </BaseLayout>
-
-<style>
-  .home { display: flex; flex-direction: column; }
-  /* Framer puts About before Path on tablet and phone (visual order only). */
-  @media (max-width: 1199.98px) {
-    .home__about { order: 1; }
-    .home__path { order: 2; }
-    .home__talk { order: 3; }
-  }
-</style>

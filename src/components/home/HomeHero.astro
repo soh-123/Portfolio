@@ -5,9 +5,9 @@ import portrait from "../../assets/home/portrait.png";
 
 import { RESUME_URL as RESUME } from "../../data/links";
 
-// Where she is now: role or study, then the place as a chip
-const now = [
-  { label: "Currently designing", place: "Crealogix", href: "https://crealogix.com" },
+// Where she is now: role or study, then the place as a chip (a link when it has an href)
+const now: { label: string; place: string; href?: string }[] = [
+  { label: "Currently designing", place: "Nextra" },
   { label: "Master’s in HCI", place: "Georgia Tech", href: "https://www.gatech.edu" },
 ];
 ---
@@ -21,7 +21,9 @@ const now = [
         {now.map((n) => (
           <li class="hero__now-item">
             <span class="t-body-small hero__now-label">{n.label}</span>
-            <a class="t-body-small hero__chip" href={n.href} target="_blank" rel="noopener noreferrer">@ {n.place}<span class="sr-only"> (opens in a new tab)</span></a>
+            {n.href
+              ? <a class="t-body-small hero__chip" href={n.href} target="_blank" rel="noopener noreferrer">@ {n.place}<span class="sr-only"> (opens in a new tab)</span></a>
+              : <span class="t-body-small hero__chip">@ {n.place}</span>}
           </li>
         ))}
       </ul>
@@ -58,7 +60,7 @@ const now = [
   .hero__text .t-body-intro { text-wrap: wrap; }
   .hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-7); }
 
-  /* "Currently designing @ Crealogix   Master’s in HCI @ Georgia Tech" */
+  /* "Currently designing @ Nextra   Master’s in HCI @ Georgia Tech" */
   .hero__now { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-7); row-gap: var(--space-4); padding: 0; list-style: none; }
   .hero__now-item { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
   .hero__now-label { color: var(--color-text-secondary); }
@@ -72,7 +74,7 @@ const now = [
     white-space: nowrap;
     transition: background-color var(--duration-base) var(--ease-out);
   }
-  .hero__chip:hover { background: var(--color-surface-card); }
+  a.hero__chip:hover { background: var(--color-surface-card); }
 
   .hero__graphic { position: relative; width: 370px; height: 447px; }
   .hero__path { position: absolute; left: 73px; top: 118px; stroke: var(--color-accent-mustard); }

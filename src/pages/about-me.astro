@@ -3,40 +3,79 @@ import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SectionHeader from "../components/SectionHeader.astro";
 import GlowButton from "../components/GlowButton.astro";
+import LetsTalk from "../components/home/LetsTalk.astro";
 import { RESUME_URL } from "../data/links";
 import photo from "../assets/pages/about-photo.png";
 
-// Copied from Framer. `desc` is left out where Framer has none.
-const timeline = [
-  { date: "AUG 2026 — PRESENT", role: "Product Designer", org: "Crealogix" },
-  { date: "AUG 2024 — PRESENT", role: "Master’s in Computer Science, HCI", org: "Georgia Institute of Technology · Remote, part time", desc: "Specializing in Human Computer Interaction." },
-  { date: "AUG 2024 — PRESENT", role: "Freelancer UX Engineer", org: "Namlah Studio", desc: "Delivered 4+ UX and development projects spanning web platforms, academic tools, and UI enhancement concepts. Improved layout structure and visual hierarchy to increase accessibility and usability, using an end-to-end UX-to-code workflow in Figma, React, and modern web technologies." },
-  { date: "NOV 2023 — MAY 2024", role: "UX Engineer", org: "Digital Growth Venture", desc: "Designed conversational UI across 10+ screens with multi-turn dialogue flows and task automation. Built a reusable React component library integrated with LLM APIs, owned the task management module in Node.js, and engineered conversation state management and prompt engineering with the OpenAI API." },
-  { date: "AUG 2021 — FEB 2023", role: "UX Designer", org: "First Abu Dhabi Bank (FAB)", desc: "Led end-to-end Arabic UX localization for Payit Wallet across 50+ screens, ensuring cultural relevance, RTL accessibility, and parity with English. Designed the MoneyGram transfer flow and ran 12 remote usability sessions that drove a 10% increase in user retention." },
-  { date: "SEP 2020 — APR 2021", role: "UI Designer", org: "Easy Cash mobile wallet", desc: "Designed an end-to-end wallet experience across app, website, and vendor app. Created onboarding and KYC flows aligned with regulations, and built a design system with 50+ components." },
-  { date: "2019 — 2020", role: "Earlier work", org: "VR/3D medical simulations · Austin Macauley Publishers", desc: "Freelance Visual Designer, Digital Illustrator, and STEM Educator in Robotics & Coding." },
-  { date: "JUL 2018", role: "Embedded Systems Engineer Intern", desc: "Internship in embedded systems engineering." },
-  { date: "OCT 2012 — JUL 2017", role: "B.Sc. Electronic Engineering", org: "Faculty of Electronic Engineering, Egypt", desc: "Specialized in Computer & Communication." },
+// Experience, from LinkedIn (titles only)
+const path = [
+  { date: "JUL 2026 — PRESENT", role: "Product Designer", org: "Nextra" },
+  { date: "JAN 2026 — AUG 2026", role: "Freelance Product Designer", org: "Namlah Design" },
+  { date: "NOV 2023 — JUL 2024", role: "Design Engineer", org: "Digital Growth Ventures" },
+  { date: "AUG 2021 — FEB 2023", role: "Product Designer", org: "First Abu Dhabi Bank (FAB)" },
+  { date: "SEP 2020 — JUN 2021", role: "UI/UX Designer", org: "Easy Cash" },
+  { date: "JAN 2020 — OCT 2020", role: "Freelance Visual Designer", org: "Namlah Design" },
+  { date: "MAR 2019 — SEP 2020", role: "Freelance Graphic Designer", org: "Austin Macauley Publishers UAE" },
+  { date: "JUN 2018 — FEB 2019", role: "Research and Development Engineer", org: "STEM HUB" },
 ];
+
+// Education, from LinkedIn
+const education = [
+  { school: "Georgia Institute of Technology", degree: "Master of Science, Computer Science, specialization in Human-Computer Interaction", years: "2024 — 2027" },
+  { school: "42 Abu Dhabi", degree: "Piscine, Computer Science", years: "2025" },
+  { school: "IxDF – The Interaction Design Foundation", degree: "Bootcamp, Design and Visual Communications", years: "2022" },
+  { school: "Faculty of Electronic Engineering, Menoufia University", degree: "Bachelor’s degree, Communication and Computer Engineering", years: "2012 — 2017" },
+];
+
+const loves = ["Chess", "Reading", "Running"] as const;
 ---
-<BaseLayout>
-  <section class="intro" aria-labelledby="about-title">
-    <div class="intro__head">
-      <p class="t-mono-eyebrow intro__eyebrow">ABOUT // NMLA-01</p>
-      <h1 id="about-title" class="t-header-48 intro__title">The Art of the<span class="intro__break"><br /></span><em>Careful Observer.</em></h1>
-    </div>
-    <div class="intro__row">
-      <p class="t-body-large intro__text">Hi, I'm Sohier, a product designer with an engineering background who designs and ships. Fintech, banking, right-to-left and Arabic.<br /><br />{" I love wearing different hats when it comes to production: (Designer, Researcher, Pixel perfectionist, developer and debugger). "}<br /><br />My process blends engineering logic with visual intuition. I prototype early, test assumptions, and simplify relentlessly. I believe clarity is a form of kindness, design should reduce effort, not add to it.</p>
-      <div class="intro__photo">
-        <Image src={photo} alt="Sohier Lotfy smiling, wearing a black top" width={323} widths={[181, 323]} sizes="181px" class="intro__img" />
+<BaseLayout title="About">
+  <!-- Who am I -->
+  <section class="who" aria-labelledby="about-title">
+    <div class="wrap who__row">
+      <div class="who__text">
+        <SectionHeader eyebrow="WHO AM I? // NMLA-01" id="about-title" level="h1">The Art of the<br />Careful Observer.</SectionHeader>
+        <p class="t-body-intro who__intro">Hi, I’m Sohier. I navigate life like a Namla (ant): I turn vast, complex systems into clear, kind, and adventurous human experiences.</p>
       </div>
+      <div class="who__photo">
+        <Image src={photo} alt="Sohier Lotfy smiling, wearing a black top" width={323} widths={[240, 323, 480]} sizes="240px" class="who__img" />
+      </div>
+    </div>
+    <div class="wrap">
+      <p class="t-body-large who__story">My process blends engineering logic with visual intuition. I prototype early, test assumptions, and simplify relentlessly. I believe clarity is a form of kindness, design should reduce effort, not add to it.</p>
     </div>
   </section>
 
+  <!-- What I love to do -->
+  <section class="loves" aria-labelledby="loves-title">
+    <div class="wrap">
+      <SectionHeader eyebrow="OFF SCREEN // NMLA-02" id="loves-title" size={32}>What I love to do</SectionHeader>
+      <ul class="loves__list" role="list">
+        {loves.map((l) => (
+          <li class="loves__item">
+            <span class="loves__icon" aria-hidden="true">
+              {l === "Chess" && (
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h10" /><path d="M9 21c0-3 1-5 3-7-2 0-4-1-4-3 0-3 3-7 7-7 2 0 3 2 3 5v12" /><path d="M7 18h11" /><circle cx="13" cy="7.5" r=".6" fill="currentColor" /></svg>
+              )}
+              {l === "Reading" && (
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z" /><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z" /></svg>
+              )}
+              {l === "Running" && (
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z" /><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z" /><path d="M16 17h4" /><path d="M4 13h4" /></svg>
+              )}
+            </span>
+            <span class="t-body-emphasis loves__label">{l}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Path -->
   <section class="path" aria-labelledby="path-title">
-    <div class="path__head">
+    <div class="wrap path__head">
       <div class="path__titles">
-        <SectionHeader eyebrow="PATH // NMLA-02" id="path-title" size={32}>A path built one screen at a time.</SectionHeader>
+        <SectionHeader eyebrow="PATH // NMLA-03" id="path-title" size={32}>A path built one screen at a time.</SectionHeader>
       </div>
       <GlowButton href={RESUME_URL} external smallOnPhone>
         <svg slot="icon" class="path__dl" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -45,54 +84,70 @@ const timeline = [
         Download Resume
       </GlowButton>
     </div>
-    <ol class="path__list" role="list">
-      {timeline.map((t, i) => (
+    <ol class="wrap path__list" role="list">
+      {path.map((t, i) => (
         <li class="path__item">
           <p class="t-mono-small path__date">{t.date}</p>
           <div class:list={["path__rail", { "has-line": i > 0 }]} aria-hidden="true"><span class="path__dot"></span></div>
           <div class="path__content">
             <h3 class="t-header-20 path__role">{t.role}</h3>
-            {t.org && <p class="t-label-meta path__org">{t.org}</p>}
-            {t.desc && <p class="t-body-small path__desc">{t.desc}</p>}
+            <p class="t-label-meta path__org">{t.org}</p>
           </div>
         </li>
       ))}
     </ol>
   </section>
+
+  <!-- Education -->
+  <section class="edu" aria-labelledby="edu-title">
+    <div class="wrap">
+      <SectionHeader eyebrow="EDUCATION // NMLA-04" id="edu-title" size={32}>Always learning.</SectionHeader>
+    </div>
+    <ul class="wrap edu__list" role="list">
+      {education.map((e) => (
+        <li class="edu__row">
+          <div class="edu__who">
+            <span class="t-body-small edu__school">{e.school}</span>
+            <span class="t-body-small edu__degree">{e.degree}</span>
+          </div>
+          <span class="t-mono-small edu__years">{e.years}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- Contact (same section as Home) -->
+  <LetsTalk />
 </BaseLayout>
 
 <style>
-  /* Experience */
-  .intro {
+  .wrap { width: 100%; max-width: var(--container-max); margin-inline: auto; padding-inline: 32px; }
+
+  /* Who am I */
+  .who {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 32px;
-    padding: 64px 0 96px;
-    animation: intro-in 0.8s var(--ease-out) both;
+    gap: var(--space-9);
+    padding: 64px 0 var(--space-12);
+    animation: who-in 0.8s var(--ease-out) both;
   }
-  @keyframes intro-in { from { opacity: 0; } }
-  .intro__head, .intro__row { width: 100%; max-width: 1080px; padding: 0 32px; }
-  .intro__head { display: flex; flex-direction: column; gap: 10px; }
-  .intro__eyebrow { color: var(--color-text-primary); }
-  .intro__title { color: var(--color-accent-burgundy); }
-  /* Framer's preset renders this italic in Inter 400 */
-  /* Framer sets the line break at 44px, which makes line one taller on tablet and phone */
-  .intro__break { font-size: 44px; }
-  .intro__title em { font-family: var(--font-italic); font-weight: 400; font-style: italic; }
-  .intro__row { display: flex; align-items: center; gap: 40px; }
-  .intro__text { flex: 1 0 0; min-width: 0; color: var(--color-text-secondary); white-space: pre-wrap; }
-  .intro__photo {
+  @keyframes who-in { from { opacity: 0; } }
+  .who__row { display: flex; align-items: center; justify-content: space-between; gap: 48px; }
+  .who__text { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: var(--space-8); }
+  .who__intro { max-width: 620px; color: var(--color-text-primary); }
+  .who__story { max-width: 720px; color: var(--color-text-secondary); }
+  .who__photo {
     position: relative;
     flex: none;
-    width: 181px;
-    height: 168px;
+    width: 240px;
+    height: 223px;
+    margin-right: 24px;
     border-radius: 5px;
     overflow: clip;
     transform: rotate(8deg);
     box-shadow: var(--shadow-about-photo);
   }
-  .intro__photo::after {
+  .who__photo::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -100,26 +155,41 @@ const timeline = [
     border-radius: inherit;
     pointer-events: none;
   }
-  .intro__img { width: 100%; height: 100%; object-fit: cover; }
+  .who__img { width: 100%; height: 100%; object-fit: cover; }
 
-  /* Timeline */
-  .path {
-    position: relative;
-    z-index: 1;
+  /* What I love to do */
+  .loves { padding-block: var(--space-12); }
+  .loves__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-7); margin-top: var(--space-10); padding: 0; list-style: none; }
+  .loves__item {
     display: flex;
-    flex-direction: column;
     align-items: center;
-    gap: 40px;
-    padding: 64px 0;
+    gap: var(--space-6);
+    padding: var(--space-8);
+    background: var(--color-surface-card);
+    border: 1px solid var(--color-border-card);
+    border-radius: var(--radius-card);
   }
-  .path__head, .path__list { width: 100%; max-width: 1080px; padding: 0 32px; }
+  .loves__icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    flex: none;
+    border-radius: var(--radius-round);
+    background: var(--color-surface-pill);
+    border: 1px solid var(--color-border-card);
+    color: var(--color-accent-burgundy);
+  }
+  .loves__label { color: var(--color-text-strong); }
+
+  /* Path */
+  .path { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 40px; padding: 64px 0; }
   .path__head { display: flex; align-items: flex-end; gap: 32px; overflow: clip; }
   .path__titles { flex: 1 0 0; min-width: 0; }
   .path__dl { flex: none; }
-
-  .path__list { display: flex; flex-direction: column; list-style: none; }
+  .path__list { display: flex; flex-direction: column; padding-block: 0; list-style: none; }
   .path__item { display: flex; align-items: flex-start; gap: 32px; }
-  .path__date { flex: none; width: 180px; color: var(--color-accent-burgundy); }
+  .path__date { flex: none; width: 180px; padding-top: 2px; color: var(--color-accent-burgundy); }
   .path__rail { flex: none; align-self: stretch; display: flex; flex-direction: column; align-items: center; width: 14px; }
   .path__dot {
     flex: none;
@@ -130,22 +200,46 @@ const timeline = [
     background: var(--color-surface-page);
   }
   .path__rail.has-line::after { content: ""; flex: 1 0 0; width: 1px; background: var(--color-timeline-line); }
-  .path__content { flex: 1 0 0; min-width: 0; display: flex; flex-direction: column; gap: 6px; padding-bottom: 40px; }
+  .path__content { flex: 1 0 0; min-width: 0; display: flex; flex-direction: column; gap: 6px; padding-bottom: 32px; }
   .path__role { color: var(--color-text-primary); }
   .path__org { color: var(--color-accent-burgundy); }
-  .path__desc { color: var(--color-text-primary); }
 
+  /* Education */
+  .edu { display: flex; flex-direction: column; gap: var(--space-10); padding-block: var(--space-12); }
+  .edu__list { padding-block: 0; list-style: none; }
+  .edu__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-6);
+    padding-block: 18px;
+    border-bottom: 1px solid var(--color-border-subtle);
+  }
+  .edu__row:first-child { border-top: 1px solid var(--color-border-subtle); }
+  .edu__who { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .edu__school, .edu__degree { line-height: 1.6; }
+  .edu__school { font-weight: 600; color: var(--color-text-strong); }
+  .edu__degree, .edu__years { color: var(--color-text-secondary); }
+  .edu__years { white-space: nowrap; }
+
+  @media (max-width: 1199.98px) {
+    .loves__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
+    .loves__item { padding: var(--space-7); }
+  }
   @media (max-width: 809.98px) {
-    .intro__row { flex-direction: column; gap: 32px; }
-    .intro__text { flex: none; order: 1; width: 95%; }
-    .intro__photo { order: 0; }
-
+    .wrap { padding-inline: var(--space-8); }
+    .who { padding-top: 40px; }
+    .who__row { flex-direction: column-reverse; align-items: flex-start; gap: 40px; }
+    .who__photo { width: 181px; height: 168px; margin: 8px 0 0 8px; }
+    .loves__list { grid-template-columns: minmax(0, 1fr); }
     .path { padding: 48px 0; }
     .path__head { flex-direction: column; align-items: flex-start; gap: 24px; }
     .path__titles { flex: none; width: 100%; }
     .path__item { flex-direction: column; gap: 8px; }
     .path__date { width: 100%; }
     .path__rail { display: none; }
-    .path__content { flex: none; width: 100%; padding: 0 0 32px 16px; box-shadow: inset 1px 0 0 var(--color-timeline-line); }
+    .path__content { flex: none; width: 100%; padding: 0 0 24px 16px; box-shadow: inset 1px 0 0 var(--color-timeline-line); }
+    .edu { padding-block: var(--space-11); }
+    .edu__row { align-items: flex-start; }
   }
 </style>
