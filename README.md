@@ -1,6 +1,6 @@
 # sohierlotfy.com
 
-Personal portfolio, rebuilt from Framer as a static Astro site. React is used only for interactive islands.
+Personal portfolio, rebuilt from Framer as a static Astro site. Interactive bits (theme toggle, copy email) are small vanilla scripts; the React integration stays installed for any future island.
 
 ## Run
 
@@ -19,7 +19,7 @@ pnpm preview    # serves dist/
 | `src/styles/typography.css` | One class per Framer text style (`.t-header-48`, `.t-body-default`, `.t-mono-eyebrow`…), responsive at 1200 / 810px. |
 | `src/layouts/BaseLayout.astro` | `<head>`, fonts, pre-paint theme script, Nav + Footer. |
 | `src/components/` | Astro components (zero JS). `TextRing.astro` is CSS-only. |
-| `src/components/islands/` | React islands: `ThemeToggle`, `CopyEmail`, `CopyEmailIcon` (was the `withCopyEmail` override). |
+| `src/components/ThemeToggle.astro`, `CopyEmail.astro`, `CopyEmailIcon.astro` | Interactive components with small scripts (`CopyEmailIcon` was the `withCopyEmail` override). Shared logic in `src/scripts/`. |
 | `src/content/projects/` | One MDX file per case study (from phase 3). |
 | `public/_redirects` | Cloudflare Pages redirects (`/case-studies/*` → `/projects/*`). |
 
