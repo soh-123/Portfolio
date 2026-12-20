@@ -59,6 +59,11 @@
   --gradient-payit: linear-gradient(180deg, rgb(62 26 122), rgb(118 66 196));
   --gradient-recurring: linear-gradient(180deg, rgb(27 68 64), rgb(20 132 122));
 
+  /* ── Case study showcase + image panels (per project; same in both themes, as in Framer) ── */
+  --showcase-payit: linear-gradient(160deg, rgb(74 30 140), rgb(124 72 204));
+  --showcase-payit-border: rgb(124 72 204);
+  --panel-payit: rgb(241 236 250);
+
   /* ── Photo frames & captions (About gallery) ──────────── */
   --color-photo-frame: rgb(255 255 255);
   --color-caption-bg: rgb(38 38 38 / 0.92);
@@ -99,7 +104,8 @@
   --radius-md: 12px;
   --radius-lg: 20px;
   --radius-xl: 32px;
-  --radius-card: 24px;     /* project cards */
+  --radius-card: 24px;     /* project cards, showcase */
+  --radius-glance: 16px;   /* At a glance card */
   --radius-portrait: 60px; /* hero portrait */
   --radius-pill: 999px;
   --radius-round: 50%;

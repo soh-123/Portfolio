@@ -30,3 +30,16 @@ Light is the default. `ThemeToggle` sets `<html data-theme="dark">` and stores t
 ## Breakpoints (same as Framer)
 
 Desktop ≥ 1200px · Tablet 810–1199px · Phone < 810px
+
+## Adding a project
+
+1. Put images in `src/assets/projects/<slug>/`.
+2. Add `src/content/projects/<slug>.mdx`. The file name is the URL (`/projects/<slug>`).
+   - `card` + `order` → card on `/projects`. Add `home` to show it on Home too.
+   - Add `intro` (plus `showcase`, `meta`, `glance`, `next`) and an MDX body to get a case study page.
+     Without `intro` the project is a card only.
+3. In the body, wrap each titled block in `<CaseSection title="…">` and use
+   `<ImageRow panel="…" images={[…]} />` for screen panels. `####` = subheading.
+   See `payit.mdx` for a full example. The schema lives in `src/content.config.ts`.
+4. Per-project colours (showcase gradient, panel tint) go in `src/styles/tokens.css`
+   as `--showcase-<theme>`, `--showcase-<theme>-border`, `--panel-<theme>`.

@@ -1,0 +1,26 @@
+---
+/** A titled block of the case study body. `loose` = Framer's wider 33px rhythm. */
+interface Props { title: string; loose?: boolean }
+const { title, loose = false } = Astro.props;
+---
+<section class:list={["case-section", { "is-loose": loose }]}>
+  <h2 class="t-header-32 case-section__title">{title}</h2>
+  <slot />
+</section>
+
+<style>
+  .case-section {
+    width: 100%;
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding: 0 32px 48px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+  .case-section.is-loose { gap: 33px; }
+  .case-section__title { max-width: 710px; }
+  @media (max-width: 809.98px) {
+    .case-section { padding-inline: var(--space-8); }
+  }
+</style>

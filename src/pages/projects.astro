@@ -1,0 +1,36 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SectionHeader from "../components/SectionHeader.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+
+const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+---
+<BaseLayout title="Projects">
+  <section id="case-studies" class="projects" aria-labelledby="projects-title">
+    <div class="projects__inner">
+      <SectionHeader eyebrow="WORK // NMLA-02" id="projects-title" level="h1">Projects</SectionHeader>
+      <div class="projects__grid">
+        {projects.map((p) => <ProjectCard project={p} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .projects { padding: var(--space-12) 32px; }
+  .projects__inner {
+    max-width: var(--container-footer);
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-9);
+  }
+  .projects__grid { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: var(--space-7); }
+
+  @media (max-width: 809.98px) {
+    .projects { padding: var(--space-11) var(--space-8); }
+    .projects__inner { gap: var(--space-8); }
+    .projects__grid { grid-template-columns: 1fr; grid-auto-rows: auto; gap: var(--space-6); }
+  }
+</style>

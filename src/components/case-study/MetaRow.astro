@@ -1,0 +1,31 @@
+---
+/** Role / Industry / Tools row under the showcase. */
+interface Props { role: string; industry: string; tools: string }
+const { role, industry, tools } = Astro.props;
+const items = [["Role", role], ["Industry", industry], ["Tools", tools]];
+---
+<dl class="meta-row">
+  {items.map(([label, value]) => (
+    <div class="meta-row__item">
+      <dt class="t-mono-eyebrow">{label}</dt>
+      <dd class="t-body-small meta-row__value">{value}</dd>
+    </div>
+  ))}
+</dl>
+
+<style>
+  .meta-row {
+    width: 100%;
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding: 0 32px 32px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-8);
+  }
+  .meta-row__item { display: flex; flex-direction: column; gap: var(--space-3); }
+  .meta-row__value { color: var(--color-text-secondary); }
+  @media (max-width: 809.98px) {
+    .meta-row { padding: 0 var(--space-8); }
+  }
+</style>

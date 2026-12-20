@@ -1,0 +1,48 @@
+---
+/** Gradient panel of phone screens at the top of a case study. */
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  theme: string; // uses --showcase-<theme> and --showcase-<theme>-border
+  images: { image: ImageMetadata; alt: string }[];
+}
+const { theme, images } = Astro.props;
+---
+<div class="showcase-wrap">
+  <div class="showcase" style={`--sc-bg: var(--showcase-${theme}); --sc-border: var(--showcase-${theme}-border)`}>
+    {images.map((f, i) => (
+      <Image src={f.image} alt={f.alt} width={520} widths={[260, 520]} sizes="(max-width: 809.98px) 30vw, 260px" class="showcase__img" loading={i === 0 ? "eager" : "lazy"} />
+    ))}
+  </div>
+</div>
+
+<style>
+  .showcase-wrap { width: 100%; max-width: var(--container-max); margin-inline: auto; padding: 0 32px 48px; }
+  .showcase {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 28px;
+    padding: 48px 32px 0;
+    border-radius: var(--radius-card);
+    background: var(--sc-bg);
+    overflow: hidden;
+  }
+  /* Framer draws the border inside, over the content */
+  .showcase::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 3px solid var(--sc-border);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  .showcase__img { flex: 1; min-width: 0; max-width: 260px; height: auto; border-radius: 20px 20px 0 0; }
+
+  @media (max-width: 809.98px) {
+    .showcase-wrap { padding-inline: 0; }
+    .showcase { height: 227px; gap: var(--space-5); padding: 28px 16px 0; }
+  }
+</style>

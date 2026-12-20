@@ -9,18 +9,25 @@ import type { CollectionEntry } from "astro:content";
 interface Props {
   project: CollectionEntry<"projects">;
   full?: boolean;
+  /** Apply the Home-only image overrides from `home` */
+  onHome?: boolean;
   class?: string;
   style?: string;
 }
-const { project, full = false, class: className, style } = Astro.props;
-const { card } = project.data;
+const { project, full = false, onHome = false, class: className, style } = Astro.props;
+const { card, home } = project.data;
+const o = onHome ? home : undefined;
+const fit = o?.imageFit ?? card.imageFit;
+const corners = o?.imageCorners ?? card.imageCorners;
+const r = o?.imageRadius ?? card.imageRadius;
+const radius = corners === "top" ? `${r}px ${r}px 0 0` : `${r}px`;
+const position = card.imagePosition === "top-left" ? "0% 0%" : "50% 0%";
 const onDark = ["abstract", "payit", "recurring"].includes(card.background);
-const radius = card.imageCorners === "top" ? `${card.imageRadius}px ${card.imageRadius}px 0 0` : `${card.imageRadius}px`;
 ---
 <a
   href={`/projects/${project.id}`}
   class:list={["project-card", { "project-card--full": full, "is-on-dark": onDark }, className]}
-  style={`--card-bg: var(--${onDark ? "gradient" : "color-card"}-${card.background}); --card-glow: var(--color-glow-${card.glow}); --img-radius: ${radius}; --img-fit: ${card.imageFit}; ${style ?? ""}`}
+  style={`--card-bg: var(--${onDark ? "gradient" : "color-card"}-${card.background}); --card-glow: var(--color-glow-${card.glow}); --img-radius: ${radius}; --img-fit: ${fit}; --img-pos: ${position}; ${style ?? ""}`}
 >
   <span class="project-card__glow" aria-hidden="true"></span>
   <div class="project-card__content">
@@ -30,16 +37,25 @@ const radius = card.imageCorners === "top" ? `${card.imageRadius}px ${card.image
       <p class="t-body-card project-card__summary">{card.summary}</p>
     </div>
   </div>
-  <div class="project-card__media">
-    <Image
-      src={card.image}
-      alt={card.alt}
-      width={full ? 1040 : 920}
-      widths={full ? [520, 1040] : [460, 920]}
-      sizes={full ? "(max-width: 809.98px) 100vw, 520px" : "(max-width: 809.98px) 100vw, 460px"}
-      class="project-card__img"
-    />
-  </div>
+  {card.image && (
+    <div class="project-card__media">
+      <Image
+        src={card.image}
+        alt={card.alt ?? ""}
+        width={full ? 1040 : 920}
+        widths={full ? [520, 1040] : [460, 920]}
+        sizes={full ? "(max-width: 809.98px) 100vw, 520px" : "(max-width: 809.98px) 100vw, 460px"}
+        class="project-card__img"
+      />
+    </div>
+  )}
+  {card.gallery && (
+    <div class="project-card__media project-card__gallery">
+      {card.gallery.map((g) => (
+        <Image src={g.image} alt={g.alt} width={360} widths={[180, 360]} sizes="180px" class="project-card__tile" style={`--tile-rotate: ${g.rotate}deg`} />
+      ))}
+    </div>
+  )}
 </a>
 
 <style>
@@ -104,8 +120,27 @@ const radius = card.imageCorners === "top" ? `${card.imageRadius}px ${card.image
     width: 100%;
     height: 100%;
     object-fit: var(--img-fit);
-    object-position: 50% 0%;
+    object-position: var(--img-pos);
     border-radius: var(--img-radius);
+  }
+
+  /* Row of tilted illustrations, sitting on the bottom edge */
+  .project-card__gallery {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: var(--space-6);
+    padding-top: var(--space-8);
+  }
+  .project-card__tile {
+    flex: 1;
+    min-width: 0;
+    max-width: 180px;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: var(--radius-card);
+    transform: rotate(var(--tile-rotate));
   }
 
   /* ── Full-width variant ─────────────────────────────── */
@@ -117,10 +152,11 @@ const radius = card.imageCorners === "top" ? `${card.imageRadius}px ${card.image
   }
   .project-card--full .project-card__glow { width: 380px; right: -110px; top: -40px; }
   .project-card--full .project-card__content { flex: 0 0 46%; }
-  .project-card--full .project-card__img { object-position: 0% 0%; }
+
 
   @media (max-width: 809.98px) {
-    .project-card { padding-inline: 24px; }
+    .project-card { padding: 24px 24px 0; }
+    .project-card__media { flex: none; height: 220px; }
     .project-card--full { flex-direction: column; height: auto; gap: var(--space-7); padding: 28px 24px 0; }
     .project-card--full .project-card__content { flex: none; }
   }

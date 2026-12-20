@@ -1,0 +1,20 @@
+---
+import { getCollection, render } from "astro:content";
+import CaseStudyLayout from "../../layouts/CaseStudyLayout.astro";
+import CaseSection from "../../components/case-study/CaseSection.astro";
+import ImageRow from "../../components/case-study/ImageRow.astro";
+import P from "../../components/case-study/P.astro";
+import H4 from "../../components/case-study/H4.astro";
+
+export async function getStaticPaths() {
+  // Only projects with a written case study get a page
+  const projects = await getCollection("projects", (p) => Boolean(p.data.intro));
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+---
+<CaseStudyLayout project={project}>
+  <Content components={{ CaseSection, ImageRow, p: P, h4: H4 }} />
+</CaseStudyLayout>

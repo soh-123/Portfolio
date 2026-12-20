@@ -1,0 +1,33 @@
+---
+/** Bottom-of-case-study nav: back to work + next case study. */
+interface Props { title: string; href: string }
+const { title, href } = Astro.props;
+---
+<div class="next-wrap">
+  <nav class="next" aria-label="Case studies">
+    <a class="t-mono-label next__back" href="/#work">← Back to work</a>
+    <a class="next__link" href={href}>
+      <span class="t-mono-eyebrow">NEXT CASE STUDY</span>
+      <span class="t-header-28 next__title">{title}</span>
+    </a>
+  </nav>
+</div>
+
+<style>
+  .next-wrap { width: 100%; max-width: var(--container-max); margin-inline: auto; padding: 72px 32px 0; }
+  .next {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 40px 0 8px;
+    box-shadow: inset 0 1px 0 var(--color-border-subtle); /* inside border, like Framer */
+  }
+  .next__back { padding-block: var(--space-3); transition: color var(--duration-base) var(--ease-out); }
+  .next__back:hover { color: var(--color-accent-burgundy); }
+  .next__link { display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-2); padding-block: var(--space-3); }
+  .next__title { color: var(--color-accent-burgundy); }
+  @media (max-width: 809.98px) {
+    .next-wrap { padding: 48px var(--space-8) 0; }
+  }
+</style>

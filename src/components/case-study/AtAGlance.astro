@@ -1,0 +1,44 @@
+---
+/** "At a glance" summary card: Problem / What I did / Outcome. */
+interface Props { problem: string; did: string; outcome: string }
+const { problem, did, outcome } = Astro.props;
+const rows = [["Problem", problem], ["What I did", did], ["Outcome", outcome]];
+---
+<div class="glance-wrap">
+  <section class="glance" aria-labelledby="glance-title">
+    <h2 id="glance-title" class="t-mono-eyebrow">AT A GLANCE</h2>
+    <dl class="glance__list">
+      {rows.map(([label, text]) => (
+        <div class="glance__row">
+          <dt class="t-mono-eyebrow glance__label">{label}</dt>
+          <dd class="t-body-small">{text}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+</div>
+
+<style>
+  .glance-wrap { width: 100%; max-width: var(--container-max); margin-inline: auto; padding: 0 32px 56px; }
+  .glance {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-7);
+    padding: 28px 32px;
+    background: var(--color-surface-card);
+    /* inside border, like Framer (no layout shift) */
+    box-shadow: inset 0 0 0 1px var(--color-border-card);
+    border-radius: var(--radius-glance);
+  }
+  .glance__list { display: contents; }
+  .glance__row { display: flex; align-items: flex-start; gap: var(--space-8); }
+  .glance__label { flex: none; width: 140px; color: var(--color-accent-burgundy); }
+  .glance__row dd { flex: 1; }
+
+  @media (max-width: 809.98px) {
+    .glance-wrap { padding: 0 var(--space-8) var(--space-10); }
+    .glance { padding: var(--space-8); }
+    .glance__row { flex-direction: column; gap: var(--space-1); }
+    .glance__label { width: 100%; }
+  }
+</style>
