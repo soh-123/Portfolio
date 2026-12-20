@@ -6,12 +6,12 @@ const rows = [[problemLabel, problem], ["What I did", did], ["Outcome", outcome]
 ---
 <div class="glance-wrap">
   <section class="glance" aria-labelledby="glance-title">
-    <h2 id="glance-title" class="t-mono-eyebrow">AT A GLANCE</h2>
+    <h2 id="glance-title" class="t-label">At a glance</h2>
     <dl class="glance__list">
       {rows.map(([label, text]) => (
         <div class="glance__row">
-          <dt class="t-mono-eyebrow glance__label">{label}</dt>
-          <dd class="t-body-small">{text}</dd>
+          <dt class="t-label glance__label">{label}</dt>
+          <dd class="t-body">{text}</dd>
         </div>
       ))}
     </dl>
@@ -32,7 +32,7 @@ const rows = [[problemLabel, problem], ["What I did", did], ["Outcome", outcome]
   }
   .glance__list { display: contents; }
   .glance__row { display: flex; align-items: flex-start; gap: var(--space-8); }
-  .glance__label { flex: none; width: 140px; color: var(--color-accent-burgundy); }
+  .glance__label { flex: none; width: 140px; }
   .glance__row dd { flex: 1; }
 
   @media (max-width: 809.98px) {

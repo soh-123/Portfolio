@@ -9,14 +9,14 @@ import photo from "../assets/pages/about-photo.png";
 
 // Experience, from LinkedIn (titles only)
 const path = [
-  { date: "JUL 2026 — PRESENT", role: "Product Designer", org: "Nextra" },
-  { date: "JAN 2026 — AUG 2026", role: "Freelance Product Designer", org: "Namlah Design" },
-  { date: "NOV 2023 — JUL 2024", role: "Design Engineer", org: "Digital Growth Ventures" },
-  { date: "AUG 2021 — FEB 2023", role: "Product Designer", org: "First Abu Dhabi Bank (FAB)" },
-  { date: "SEP 2020 — JUN 2021", role: "UI/UX Designer", org: "Easy Cash" },
-  { date: "JAN 2020 — OCT 2020", role: "Freelance Visual Designer", org: "Namlah Design" },
-  { date: "MAR 2019 — SEP 2020", role: "Freelance Graphic Designer", org: "Austin Macauley Publishers UAE" },
-  { date: "JUN 2018 — FEB 2019", role: "Research and Development Engineer", org: "STEM HUB" },
+  { date: "Jul 2026 — Present", role: "Product Designer", org: "Nextra" },
+  { date: "Jan 2026 — Aug 2026", role: "Freelance Product Designer", org: "Namlah Design" },
+  { date: "Nov 2023 — Jul 2024", role: "Design Engineer", org: "Digital Growth Ventures" },
+  { date: "Aug 2021 — Feb 2023", role: "Product Designer", org: "First Abu Dhabi Bank (FAB)" },
+  { date: "Sep 2020 — Jun 2021", role: "UI/UX Designer", org: "Easy Cash" },
+  { date: "Jan 2020 — Oct 2020", role: "Freelance Visual Designer", org: "Namlah Design" },
+  { date: "Mar 2019 — Sep 2020", role: "Freelance Graphic Designer", org: "Austin Macauley Publishers UAE" },
+  { date: "Jun 2018 — Feb 2019", role: "Research and Development Engineer", org: "STEM HUB" },
 ];
 
 // Education, from LinkedIn
@@ -32,13 +32,13 @@ const loves = ["Chess", "Reading", "Running"] as const;
   <section class="who" aria-labelledby="about-title">
     <div class="wrap who__row">
       <div class="who__text">
-        <SectionHeader eyebrow="WHO AM I? // NMLA-01" id="about-title" level="h1">The Art of the<br />Careful Observer.</SectionHeader>
-        <p class="t-body-intro who__intro">Hi, I’m Sohier. I navigate life like a Namla (ant): I turn vast, complex systems into clear, kind, and adventurous human experiences.</p>
+        <SectionHeader eyebrow="Who am I? // NMLA-01" id="about-title" level="h1" variant="hero">The Art of the<br />Careful Observer.</SectionHeader>
+        <p class="t-body who__intro">Hi, I’m Sohier. I navigate life like a Namla (ant): I turn vast, complex systems into clear, kind, and adventurous human experiences.</p>
         <!-- Same label + chip style as the Home hero's "Currently designing @ Nextra" -->
         <div class="who__loves">
-          <span class="t-body-small who__loves-label">What I love to do</span>
+          <span class="t-meta who__loves-label">What I love to do</span>
           <ul class="who__chips" role="list">
-            {loves.map((l) => <li class="t-body-small who__chip">{l}</li>)}
+            {loves.map((l) => <li class="t-meta who__chip">{l}</li>)}
           </ul>
         </div>
       </div>
@@ -47,7 +47,7 @@ const loves = ["Chess", "Reading", "Running"] as const;
       </div>
     </div>
     <div class="wrap">
-      <p class="t-body-large who__story">My process blends engineering logic with visual intuition. I prototype early, test assumptions, and simplify relentlessly. I believe clarity is a form of kindness, design should reduce effort, not add to it.</p>
+      <p class="t-body who__story">My process blends engineering logic with visual intuition. I prototype early, test assumptions, and simplify relentlessly. I believe clarity is a form of kindness, design should reduce effort, not add to it.</p>
     </div>
   </section>
 
@@ -55,7 +55,7 @@ const loves = ["Chess", "Reading", "Running"] as const;
   <section class="path" aria-labelledby="path-title">
     <div class="wrap path__head">
       <div class="path__titles">
-        <SectionHeader eyebrow="PATH // NMLA-02" id="path-title" size={32}>A path built one screen at a time.</SectionHeader>
+        <SectionHeader eyebrow="Path // NMLA-02" id="path-title">A path built one screen at a time.</SectionHeader>
       </div>
       <GlowButton href={RESUME_URL} external smallOnPhone>
         <svg slot="icon" class="path__dl" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -67,11 +67,11 @@ const loves = ["Chess", "Reading", "Running"] as const;
     <ol class="wrap path__list" role="list">
       {path.map((t, i) => (
         <li class="path__item">
-          <p class="t-mono-small path__date">{t.date}</p>
+          <p class="t-label path__date">{t.date}</p>
           <div class:list={["path__rail", { "has-line": i > 0 }]} aria-hidden="true"><span class="path__dot"></span></div>
           <div class="path__content">
-            <h3 class="t-header-20 path__role">{t.role}</h3>
-            <p class="t-label-meta path__org">{t.org}</p>
+            <h3 class="t-title path__role">{t.role}</h3>
+            <p class="t-meta path__org">{t.org}</p>
           </div>
         </li>
       ))}
@@ -81,16 +81,16 @@ const loves = ["Chess", "Reading", "Running"] as const;
   <!-- Education -->
   <section class="edu" aria-labelledby="edu-title">
     <div class="wrap">
-      <SectionHeader eyebrow="EDUCATION // NMLA-03" id="edu-title" size={32}>Always learning.</SectionHeader>
+      <SectionHeader eyebrow="Education // NMLA-03" id="edu-title">Always learning.</SectionHeader>
     </div>
     <ul class="wrap edu__list" role="list">
       {education.map((e) => (
         <li class="edu__row">
           <div class="edu__who">
-            <span class="t-body-small edu__school">{e.school}</span>
-            <span class="t-body-small edu__degree">{e.degree}</span>
+            <span class="t-title edu__school">{e.school}</span>
+            <span class="t-meta edu__degree">{e.degree}</span>
           </div>
-          <span class="t-mono-small edu__years">{e.years}</span>
+          <span class="t-label edu__years">{e.years}</span>
         </li>
       ))}
     </ul>
@@ -114,19 +114,18 @@ const loves = ["Chess", "Reading", "Running"] as const;
   @keyframes who-in { from { opacity: 0; } }
   .who__row { display: flex; align-items: center; justify-content: space-between; gap: 48px; }
   .who__text { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: var(--space-8); }
-  .who__intro { max-width: 620px; color: var(--color-text-primary); }
+  .who__intro { max-width: var(--measure-short); }
   .who__loves { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
-  .who__loves-label { color: var(--color-text-secondary); }
-  .who__chips { display: flex; flex-wrap: wrap; gap: var(--space-3); padding: 0; list-style: none; }
+    .who__chips { display: flex; flex-wrap: wrap; gap: var(--space-3); padding: 0; list-style: none; }
   .who__chip {
     padding: 2px 10px;
     border-radius: var(--radius-sm);
     background: var(--color-surface-pill);
     border: 1px solid var(--color-border-card);
-    color: var(--color-text-strong);
+    color: var(--color-text);
     white-space: nowrap;
   }
-  .who__story { max-width: 720px; color: var(--color-text-secondary); }
+  .who__story { max-width: var(--measure-short); }
   .who__photo {
     position: relative;
     flex: none;
@@ -155,7 +154,7 @@ const loves = ["Chess", "Reading", "Running"] as const;
   .path__dl { flex: none; }
   .path__list { display: flex; flex-direction: column; padding-block: 0; list-style: none; }
   .path__item { display: flex; align-items: flex-start; gap: 32px; }
-  .path__date { flex: none; width: 180px; padding-top: 2px; color: var(--color-accent-burgundy); }
+  .path__date { flex: none; width: 180px; padding-top: 2px; }
   .path__rail { flex: none; align-self: stretch; display: flex; flex-direction: column; align-items: center; width: 14px; }
   .path__dot {
     flex: none;
@@ -167,8 +166,6 @@ const loves = ["Chess", "Reading", "Running"] as const;
   }
   .path__rail.has-line::after { content: ""; flex: 1 0 0; width: 1px; background: var(--color-timeline-line); }
   .path__content { flex: 1 0 0; min-width: 0; display: flex; flex-direction: column; gap: 6px; padding-bottom: 32px; }
-  .path__role { color: var(--color-text-primary); }
-  .path__org { color: var(--color-accent-burgundy); }
 
   /* Education */
   .edu { display: flex; flex-direction: column; gap: var(--space-10); padding-block: var(--space-12); }
@@ -183,9 +180,6 @@ const loves = ["Chess", "Reading", "Running"] as const;
   }
   .edu__row:first-child { border-top: 1px solid var(--color-border-subtle); }
   .edu__who { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-  .edu__school, .edu__degree { line-height: 1.6; }
-  .edu__school { font-weight: 600; color: var(--color-text-strong); }
-  .edu__degree, .edu__years { color: var(--color-text-secondary); }
   .edu__years { white-space: nowrap; }
 
   @media (max-width: 809.98px) {

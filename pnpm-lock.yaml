@@ -14,7 +14,25 @@ dependencies:
   '@astrojs/sitemap':
     specifier: ^3.7.8
     version: 3.7.8
+  '@fontsource-variable/fraunces':
+    specifier: ^5.3.2
+    version: 5.3.2
   '@fontsource-variable/playfair-display':
+    specifier: ^5.3.1
+    version: 5.3.1
+  '@fontsource/aref-ruqaa':
+    specifier: ^5.3.1
+    version: 5.3.1
+  '@fontsource/caveat':
+    specifier: ^5.3.1
+    version: 5.3.1
+  '@fontsource/geist-mono':
+    specifier: ^5.3.1
+    version: 5.3.1
+  '@fontsource/ibm-plex-sans-arabic':
+    specifier: ^5.3.1
+    version: 5.3.1
+  '@fontsource/instrument-serif':
     specifier: ^5.3.1
     version: 5.3.1
   '@fontsource/overpass-mono':
@@ -601,8 +619,32 @@ packages:
     dependencies:
       tslib: 2.9.1
 
+  /@fontsource-variable/fraunces@5.3.2:
+    resolution: {integrity: sha512-OGyiJOTaae2Wf6PO26LGuXTAgZTV11gb0vqs+F6xpmk5OkUvnCArlIT//2yV78XgYGvrgDPUJzC4Gq9jdso7DQ==}
+    dev: false
+
   /@fontsource-variable/playfair-display@5.3.1:
     resolution: {integrity: sha512-mdMgIReoDsChVlJ+HMEVLtSV0TdeMA0mCQxmMuBZhPQvJ2Cz92swOUx7L+f7tgZBj+iJF51auwTsAoItvL+ehw==}
+    dev: false
+
+  /@fontsource/aref-ruqaa@5.3.1:
+    resolution: {integrity: sha512-TMjomTwydG9iY1dUiU5fIeLC2s0Fp0gHA5bqOw0YFqiamRVF0ehJCfWCb51m3DPx3O1pYtZ22pA5JO7pR80Y6g==}
+    dev: false
+
+  /@fontsource/caveat@5.3.1:
+    resolution: {integrity: sha512-iLWolDy4/kxYfQBOOfiTDNqTCKuGon5sU29GDXPyYJbR3FZABOpjQf+FTnEFhv7yCIY6klQZ1ex6oBi3umnSsQ==}
+    dev: false
+
+  /@fontsource/geist-mono@5.3.1:
+    resolution: {integrity: sha512-Zln23k+Zpo++dJfjTYZ0rJ9fBmWoNBP2b2F60kkeViwTzx1J0EmpEvSMpP4IBrpxJvNTnp3AVCCjgZA4hffS5g==}
+    dev: false
+
+  /@fontsource/ibm-plex-sans-arabic@5.3.1:
+    resolution: {integrity: sha512-MGCFBnmbHH3AAsJCVVQE6MteuXGHhTub4RiRkgWog/Gqso7U1tGVQfH7Y6QgxKaF5am/b3i4g1wMvA/OpKuafw==}
+    dev: false
+
+  /@fontsource/instrument-serif@5.3.1:
+    resolution: {integrity: sha512-Z1xRLMeqGfl774ebhwMG7LeOjheQVb/y8vonL7stYirkT/tKA506JJr2Pa0gwHBaiYMMf6CN+cw9bpPhBKdhHQ==}
     dev: false
 
   /@fontsource/overpass-mono@5.3.1:

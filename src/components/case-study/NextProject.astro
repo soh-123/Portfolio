@@ -5,10 +5,10 @@ const { title, href } = Astro.props;
 ---
 <div class="next-wrap">
   <nav class="next" aria-label="Case studies">
-    <a class="t-mono-label next__back" href="/#work">← Back to work</a>
+    <a class="t-label next__back" href="/#work">← Back to work</a>
     <a class="next__link" href={href}>
-      <span class="t-mono-eyebrow">NEXT CASE STUDY</span>
-      <span class="t-header-28 next__title">{title}</span>
+      <span class="t-label">Next case study</span>
+      <span class="t-title next__title">{title}</span>
     </a>
   </nav>
 </div>
@@ -26,7 +26,7 @@ const { title, href } = Astro.props;
   .next__back { padding-block: var(--space-3); transition: color var(--duration-base) var(--ease-out); }
   .next__back:hover { color: var(--color-accent-burgundy); }
   .next__link { display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-2); padding-block: var(--space-3); }
-  .next__title { color: var(--color-accent-burgundy); }
+  .next__title { color: var(--color-text); }
   @media (max-width: 809.98px) {
     .next-wrap { padding: 48px var(--space-8) 0; }
   }

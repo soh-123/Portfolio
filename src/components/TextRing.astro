@@ -39,9 +39,8 @@ const d = `M ${vb / 2},${vb / 2} m -${r},0 a ${r},${r} 0 1,1 ${2 * r},0 a ${r},$
   .text-ring { width: var(--ring-size); height: var(--ring-size); }
   .text-ring__svg { width: 100%; height: 100%; overflow: visible; }
   .text-ring text {
-    fill: var(--color-text-strong);
+    fill: var(--color-text-soft);
     font-family: var(--font-mono);
-    text-transform: uppercase;
   }
   .is-spinning { animation: ring-spin var(--ring-duration) linear infinite; }
   @keyframes ring-spin { to { transform: rotate(360deg); } }

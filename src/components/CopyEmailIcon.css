@@ -12,9 +12,10 @@
   margin-left: var(--space-4);
   transform: translateY(-50%);
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
   white-space: nowrap;
-  color: var(--color-text-primary);
+  color: var(--color-text-soft);
   opacity: 0;
   transition: opacity 0.2s;
   pointer-events: none;

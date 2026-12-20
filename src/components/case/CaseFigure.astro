@@ -1,0 +1,48 @@
+---
+/**
+ * Figure: one or more images + a caption that starts with a type tag
+ * ("Before", "After", "User flow", "Phase 1") then a short description.
+ * `note` adds a margin note beside the caption, its arrow pointing at the image.
+ */
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import MarginNote from "../MarginNote.astro";
+
+interface Props {
+  images: { src: ImageMetadata; alt: string }[];
+  tag: string;
+  caption: string;
+  panel?: string;   // tinted panel behind phone screens: --panel-<panel>
+  note?: string;
+}
+const { images, tag, caption, panel, note } = Astro.props;
+const cap = (img: ImageMetadata, max: number) => Math.min(max, img.width);
+---
+<figure class:list={["cfig", { "is-panel": panel }]} style={panel ? `--panel: var(--panel-${panel})` : undefined}>
+  <div class="cfig__media">
+    {images.map((f) => (
+      <Image src={f.src} alt={f.alt} width={cap(f.src, 600)} widths={[300, cap(f.src, 600)]} sizes="(max-width: 809.98px) 70vw, 220px" class="cfig__img" />
+    ))}
+  </div>
+  <figcaption class="cfig__caption">
+    <p class="t-meta"><span class="cfig__tag">{tag}</span> {caption}</p>
+    {note && <MarginNote arrow="up" class="cfig__note">{note}</MarginNote>}
+  </figcaption>
+</figure>
+
+<style>
+  .cfig { display: flex; flex-direction: column; gap: var(--space-5); }
+  .cfig__media { display: flex; justify-content: center; align-items: flex-start; gap: var(--space-8); }
+  .cfig__img { flex: 1; min-width: 0; max-width: 220px; height: auto; border-radius: var(--radius-md); }
+  .is-panel .cfig__media { padding: var(--space-9) var(--space-8); background: var(--panel); border-radius: var(--radius-card); }
+  .cfig__caption { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-6); }
+  .cfig__caption p { max-width: var(--measure-short); }
+  .cfig__tag { color: var(--color-text); font-weight: var(--weight-medium); }
+  .cfig__tag::after { content: " ·"; color: var(--color-text-soft); font-weight: var(--weight-regular); }
+  :global(.cfig__note) { flex: none; margin-top: calc(-1 * var(--space-3)); transform: rotate(-3deg); }
+  @media (max-width: 809.98px) {
+    .cfig__media { flex-direction: column; align-items: center; gap: var(--space-6); }
+    .cfig__img { width: 100%; max-width: 230px; }
+    .cfig__caption { flex-direction: column; gap: var(--space-3); }
+  }
+</style>

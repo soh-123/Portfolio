@@ -34,10 +34,10 @@ const onDark = ["abstract", "payit", "recurring"].includes(card.background);
 >
   <span class="project-card__glow" aria-hidden="true"></span>
   <div class="project-card__content">
-    <p class="t-label-tag project-card__tag">{card.tag}</p>
+    <p class="t-meta project-card__tag">{card.tag}</p>
     <div class="project-card__text">
-      <Title class="t-card-title project-card__title">{card.title}</Title>
-      <p class="t-body-card project-card__summary">{card.summary}</p>
+      <Title class="t-title project-card__title">{card.title}</Title>
+      <p class="t-body project-card__summary">{card.summary}</p>
     </div>
   </div>
   {card.image && (
@@ -109,7 +109,7 @@ const onDark = ["abstract", "payit", "recurring"].includes(card.background);
     background: var(--color-surface-pill);
     color: var(--color-text-primary);
   }
-  .project-card__title { color: var(--color-text-primary); }
+  .project-card__title { color: var(--color-text); }
 
   /* Gradient cards keep cream text in both themes */
   .is-on-dark .project-card__tag { background: var(--color-surface-pill-on-dark); color: var(--color-neutral-cream); }

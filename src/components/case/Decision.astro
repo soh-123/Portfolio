@@ -1,0 +1,29 @@
+---
+/** Decision block: Options / Chose / Because. */
+interface Props { options: string; chose: string; because: string }
+const { options, chose, because } = Astro.props;
+const rows = [["Options", options], ["Chose", chose], ["Because", because]];
+---
+<dl class="decision">
+  {rows.map(([label, value]) => (
+    <div class="decision__row">
+      <dt class="t-label">{label}</dt>
+      <dd class="t-body decision__value">{value}</dd>
+    </div>
+  ))}
+</dl>
+
+<style>
+  .decision {
+    display: grid;
+    gap: var(--space-5);
+    max-width: var(--measure-long);
+    padding: var(--space-7) 0 var(--space-7) var(--space-7);
+    box-shadow: inset 2px 0 0 var(--color-border-card);
+  }
+  .decision__row { display: grid; grid-template-columns: 90px 1fr; gap: var(--space-6); align-items: baseline; }
+  .decision__row:nth-child(2) .decision__value { color: var(--color-text); }
+  @media (max-width: 809.98px) {
+    .decision__row { grid-template-columns: 1fr; gap: var(--space-1); }
+  }
+</style>

@@ -10,7 +10,7 @@ const grid = onHome.filter((p) => !p.data.home!.featured).sort((a, b) => a.data.
 ---
 <section id="work" class="work" aria-labelledby="work-title">
   <div class="work__inner">
-    <SectionHeader eyebrow="WORK // NMLA-02" id="work-title">Recent Work</SectionHeader>
+    <SectionHeader eyebrow="Work // NMLA-02" id="work-title">Recent Work</SectionHeader>
     {featured && <ProjectCard project={featured} full onHome />}
     <div class="work__grid">
       {grid.map((p) => <ProjectCard project={p} onHome style={`--mobile-order: ${p.data.home!.mobileOrder}`} class="work__card" />)}

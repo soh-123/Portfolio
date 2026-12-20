@@ -20,11 +20,11 @@ const style = [width && `--rich-w: ${width}`, (wt ?? width) && `--rich-wt: ${wt 
 
 <style>
   /* flex column like Framer, so an empty paragraph's spacing doesn't collapse */
-  .rich { display: flex; flex-direction: column; }
+  .rich { display: flex; flex-direction: column; max-width: var(--measure-long); }
   .rich > :global(* + *) { margin-top: var(--space-7); }
   .rich.is-secondary, .rich.is-secondary :global(:is(p, ul, li)) { color: var(--color-text-secondary); }
   .rich.is-muted, .rich.is-muted :global(:is(p, ul, li)) { color: var(--color-text-muted); }
-  .rich.is-emphasis :global(p) { font-weight: 600; line-height: 1.6; }
+  .rich.is-emphasis :global(p) { font-weight: var(--weight-medium); color: var(--color-text); }
   .rich.has-width { width: var(--rich-w); max-width: 100%; margin-inline: auto; }
   @media (min-width: 810px) and (max-width: 1199.98px) {
     .rich.has-wt { width: var(--rich-wt); max-width: 100%; }

@@ -15,7 +15,9 @@ card:
   imageRadius: 16
 home: { order: 1, mobileOrder: 4 }
 
-intro: "payit Junior adds a family layer to the payit wallet. Parents link their children’s accounts, give them a prepaid card, pay pocket money and set limits, while kids learn to manage money through tasks and savings goals."
+template: chapters
+breadcrumb: ["First Abu Dhabi Bank (FAB)", "Family wallet", "payit app"]
+statement: One wallet, two very different users.
 showcase:
   theme: payit
   images:
@@ -25,14 +27,21 @@ showcase:
       alt: payit Junior child home screen
     - image: ../../assets/projects/payit/child-wallet-parent-view.png
       alt: A child’s wallet as the parent sees it
-meta:
-  - { label: Role, value: "UX Designer, First Abu Dhabi Bank (FAB)" }
-  - { label: Industry, value: Fintech · Family banking }
-  - { label: Tools, value: Figma }
-glance:
-  problem: "One wallet, two very different users. Parents need control and visibility over their children’s money; kids need enough freedom to actually build money habits."
-  did: "Designed both sides of the family wallet: parent and child onboarding, two-way family linking, virtual and physical cards with limits, money requests, tasks with rewards and savings Buckits, plus every state that connects them."
-  outcome: "Designed under a tight pre-launch timeline and handed over to development, then supported the team through the post-launch maintenance phase."
+nutshell:
+  - { label: Ownership, value: "UX Designer at First Abu Dhabi Bank (FAB), both sides of the family wallet" }
+  - { label: Scope, value: "Parent and child onboarding, two-way family linking, virtual and physical cards with limits, money requests, tasks with rewards and savings Buckits" }
+  - { label: Timeline, value: Tight pre-launch timeline }
+  - { label: Status, value: "Handed over to development, then supported through post-launch maintenance" }
+chapters:
+  - { id: situation, label: Situation }
+  - { id: task, label: Task }
+  - id: action
+    label: Action
+    children:
+      - { id: both-sides, label: Linking and control }
+      - { id: learning, label: Learning money }
+  - { id: result, label: Result }
+  - { id: reflection, label: Reflection }
 next:
   title: Study Continuity Tool →
   href: /projects/thread
@@ -46,54 +55,107 @@ import tasks from "../../assets/projects/payit/tasks.png";
 import createBuckit from "../../assets/projects/payit/create-buckit.png";
 import whatToDo from "../../assets/projects/payit/what-to-do-today.png";
 
-<CaseSection title="The challenge" loose>
+<Chapter id="situation" label="Situation" title="Every action in a family wallet has two sides.">
 
-Every action in a family wallet has two sides. A child asking for money is a notification for a parent. A parent changing a card limit changes what a child can do at the till. So the parent app and the child app had to be designed as one system, not two.
+payit Junior adds a family layer to the payit wallet. Parents link their children’s accounts, give them a prepaid card, pay pocket money and set limits, while kids learn to manage money through tasks and savings goals.
+
+A child asking for money is a notification for a parent. A parent changing a card limit changes what a child can do at the till.
+
+<FactPairs pairs={[
+  { label: "Parents need", value: "Control and visibility over their children’s money" },
+  { label: "Kids need", value: "Enough freedom to actually build money habits" },
+]} />
 
 The kids’ app was a deliberate subset of payit: merchant payments, bill payments, tasks, Buckits, spend analysis, cash out, money requests, promo codes and split bills, with limits built in, like a monthly spending cap and capped cash withdrawals.
 
-<ImageRow panel="payit" images={[
+<CaseFigure panel="payit" tag="Parent and child" caption="The parent home and the child home." images={[
   { src: parentHome, alt: "payit Junior parent home screen" },
   { src: childHome, alt: "payit Junior child home screen" },
 ]} />
 
-</CaseSection>
+</Chapter>
 
-<CaseSection title="Two sides of every action">
+<Chapter id="task" label="Task" title="Design the parent app and the child app as one system, not two.">
 
-#### Linking a family, from either side
+Design both sides of the family wallet: parent and child onboarding, two-way family linking, virtual and physical cards with limits, money requests, tasks with rewards and savings Buckits, plus every state that connects them.
+
+</Chapter>
+
+<Chapter id="action" label="Action" title="Two sides of every action.">
+
+<SubChapter id="both-sides" title="Linking, control and the states between them">
+
+<DesignMove n="01" title="Linking a family, from either side">
 
 A parent can invite a child, or a child can invite a parent. Both end in the same moment: a clear request the other person confirms or ignores, with what they’re agreeing to spelled out before they tap.
 
-#### Control without micromanaging
+<CaseFigure panel="payit" tag="Family linking" caption="The request to join the family." note="either side can start" images={[
+  { src: familyRequest, alt: "Request to join the family screen" },
+]} />
+
+</DesignMove>
+
+<DesignMove n="02" title="Control without micromanaging">
 
 From the parent’s side, each child gets their own wallet view: add money, see requests, tasks and Buckits, and open card settings to change limits, block or unblock, replace or terminate the card. If a card is terminated, the child’s balance goes back to the parent’s wallet.
 
-<ImageRow panel="payit" images={[
-  { src: familyRequest, alt: "Request to join the family screen" },
+<CaseFigure panel="payit" tag="Parent app" caption="A child’s wallet as the parent sees it." note="one view per child" images={[
   { src: childWallet, alt: "A child’s wallet as the parent sees it" },
 ]} />
 
-#### States, not just screens
+</DesignMove>
+
+<DesignMove n="03" title="States, not just screens">
 
 Most of the work lived in the rules between screens: what happens when a request is pending, accepted or declined, when a card is requested, active, blocked or replaced, and who gets notified at each step. I noted those rules next to the screens, for example, a pending request stays visible but isn’t tappable until it’s accepted.
 
-</CaseSection>
+</DesignMove>
 
-<CaseSection title="Learning money, not just spending it">
+</SubChapter>
 
-Two features turn the wallet into a place to practise. Tasks let parents set chores with a reward, paid to the child’s wallet, into a Buckit, or toward a game subscription. Buckits let kids set money aside for a goal, give it a name and a size, and invite others to contribute.
+<SubChapter id="learning" title="Learning money, not just spending it">
 
-<ImageRow panel="payit" images={[
+Two features turn the wallet into a place to practise.
+
+<DesignMove n="04" title="Tasks with a reward">
+
+Tasks let parents set chores with a reward, paid to the child’s wallet, into a Buckit, or toward a game subscription.
+
+<Decision
+  options="A longer task setup with a start date, an “active task” switch and a notification setting, or the first, shorter version"
+  chose="The first version, without the start date, the switch and the notification setting"
+  because="Review feedback pushed the setup back, so a parent could create a chore and its reward in a few taps"
+/>
+
+<CaseFigure panel="payit" tag="Child app" caption="Tasks." images={[
   { src: tasks, alt: "Tasks screen" },
+]} />
+
+</DesignMove>
+
+<DesignMove n="05" title="Buckits for saving">
+
+Buckits let kids set money aside for a goal, give it a name and a size, and invite others to contribute.
+
+<CaseFigure panel="payit" tag="Child app" caption="Creating a Buckit, and “What do you want to do today?”" images={[
   { src: createBuckit, alt: "Create a Buckit screen" },
   { src: whatToDo, alt: "“What do you want to do today?” screen" },
 ]} />
 
-</CaseSection>
+</DesignMove>
 
-<CaseSection title="Reflections">
+</SubChapter>
 
-Designing for a parent and a child at once meant thinking in pairs: every screen on one side needed its counterpart on the other, and the hardest decisions sat in the gap between them, like what a child sees while a request is still pending, or how a new card limit shows up on their side. The Tasks flow is a good example of keeping it simple. Review feedback pushed the setup back towards the first version, dropping the start date, the “active task” switch and the notification setting, so a parent could create a chore and its reward in a few taps. If I did it again, I’d map the shared states between both apps first, before drawing any screens.
+</Chapter>
 
-</CaseSection>
+<Chapter id="result" label="Result" title="Designed under a tight pre-launch timeline and handed over to development.">
+
+I then supported the team through the post-launch maintenance phase.
+
+</Chapter>
+
+<Chapter id="reflection" label="Reflection" title="If I did it again, I’d map the shared states between both apps first, before drawing any screens.">
+
+Designing for a parent and a child at once meant thinking in pairs: every screen on one side needed its counterpart on the other, and the hardest decisions sat in the gap between them, like what a child sees while a request is still pending, or how a new card limit shows up on their side.
+
+</Chapter>

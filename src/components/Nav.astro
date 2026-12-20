@@ -43,10 +43,11 @@ const links = [
     display: inline-flex;
     align-items: center;
     gap: var(--space-5);
-    color: var(--color-text-strong);
-    font-size: 16px;
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: var(--text-nav);
     line-height: 1.2;
-    font-weight: 400;
+    font-weight: var(--weight-regular);
     transition: color var(--duration-fast) ease;
   }
   .nav__brand:hover { color: var(--color-accent-burgundy); }
@@ -67,10 +68,10 @@ const links = [
   .nav__link {
     display: inline-block;
     padding: var(--space-5);
-    font-size: 16px;
+    font-size: var(--text-nav);
     line-height: 1;
-    font-weight: 400;
-    color: var(--color-text-primary);
+    font-weight: var(--weight-regular);
+    color: var(--color-text);
   }
 
   /* Phone (Framer "Phone" variant): logo only, smaller secondary-colour links */
@@ -82,6 +83,6 @@ const links = [
     }
     .nav__right { gap: 14px; }
     .nav__links { gap: 14px; }
-    .nav__link { font-size: 14px; color: var(--color-text-secondary); }
+    .nav__link { color: var(--color-text-soft); }
   }
 </style>

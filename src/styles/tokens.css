@@ -19,12 +19,14 @@
   --color-neutral-cream: rgb(249 248 245);         /* Neutral / Cream */
 
   /* ── Text ─────────────────────────────────────────────── */
-  --color-text-strong: rgb(0 0 0);                 /* Text / Strong */
-  --color-text-primary: rgb(0 0 0 / 0.75);         /* Text / Primary */
-  /* Text / Secondary: Framer's token says rgb(112 92 94), but ThemeToggle
-     overrides it to rgba(0,0,0,.5) after load, so that is what visitors see. */
-  --color-text-secondary: rgb(0 0 0 / 0.5);
-  --color-text-muted: rgb(102 102 102);            /* Text / Muted */
+  /* Two text colours: ink for headlines and titles, soft for body and meta.
+     The older names below alias them so every component uses one of the two. */
+  --color-text: rgb(20 20 20);
+  --color-text-soft: rgb(0 0 0 / 0.62);
+  --color-text-strong: var(--color-text);
+  --color-text-primary: var(--color-text);
+  --color-text-secondary: var(--color-text-soft);
+  --color-text-muted: var(--color-text-soft);
   --color-text-link: rgb(0 22 102);                /* Text / Link */
 
   /* ── Brand & accents ──────────────────────────────────── */
@@ -111,14 +113,55 @@
   /* About photo: Framer shadow stack */
   --shadow-about-photo: 0.8px 0.3px 0.85px -0.75px rgb(0 0 0 / 0.18), 2.18px 0.81px 2.32px -1.5px rgb(0 0 0 / 0.18), 4.78px 1.77px 5.1px -2.25px rgb(0 0 0 / 0.17), 10.62px 3.93px 11.33px -3px rgb(0 0 0 / 0.14), 27px 10px 28.79px -3.75px rgb(0 0 0 / 0.06);
 
+  /* ── Margin notes (amber; dark enough to pass 4.5:1 on the light page) ── */
+  --color-note: rgb(161 98 7);
+
   /* ── Focus ring (derived, for accessibility) ──────────── */
   --color-focus: var(--color-accent-burgundy);
 
   /* ── Type families ────────────────────────────────────── */
-  --font-display: "Playfair Display Variable", "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-display-fraunces: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --font-display-instrument: "Instrument Serif", Georgia, "Times New Roman", serif;
+  /* Display font switch. Option B: change this one line to var(--font-display-instrument) */
+  --font-display: var(--font-display-fraunces);
+  --font-display-settings: "SOFT" 100, "WONK" 0;  /* Fraunces axes; other fonts ignore them */
   --font-body: Montserrat, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-italic: Inter, system-ui, sans-serif;
-  --font-mono: "Overpass Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-arabic: "IBM Plex Sans Arabic", var(--font-body);
+  /* Handwritten margin notes only (MarginNote): Caveat 500, Arabic Aref Ruqaa */
+  --font-note: "Caveat", "Segoe Print", cursive;
+  --font-note-arabic: "Aref Ruqaa", var(--font-arabic);
+
+  /* ── Type scale (desktop; mobile values below) ────────── */
+  --text-hero: 28px;       /* display, hero line */
+  --text-h2: 22px;         /* display, case study section titles */
+  --text-title: 17px;      /* Montserrat 500, project and card titles */
+  --text-body: 16px;       /* Montserrat 400 */
+  --text-body-long: 17px;  /* Montserrat 400, case study paragraphs */
+  --text-label: 13px;      /* Geist Mono, section labels and captions */
+  --text-meta: 12.5px;     /* Montserrat 400, role, year, captions, footer */
+  --text-nav: 15px;        /* Montserrat 400, nav and logo name */
+  --text-note: 18px;       /* Caveat, margin notes */
+
+  --leading-hero: 1.15;
+  --leading-h2: 1.2;
+  --leading-title: 1.35;
+  --leading-body: 1.6;
+  --leading-body-long: 1.7;
+  --leading-label: 1.4;
+  --leading-meta: 1.5;
+
+  --tracking-hero: -0.01em;
+  --tracking-label: 0.02em;
+
+  --weight-display-hero: 300;
+  --weight-display: 400;
+  --weight-regular: 400;
+  --weight-medium: 500;
+
+  /* ── Measures ─────────────────────────────────────────── */
+  --measure-long: 640px;   /* case study paragraphs */
+  --measure-short: 460px;  /* intro and short text */
 
   /* ── Spacing (4px base; values observed in Framer) ────── */
   --space-1: 4px;
@@ -165,7 +208,15 @@
   :root { --gutter: 24px; }
 }
 @media (max-width: 809.98px) {
-  :root { --gutter: 16px; }
+  :root {
+    --gutter: 16px;
+    --text-hero: 24px;
+    --text-h2: 20px;
+    --text-title: 16px;
+    --text-body-long: 16px;
+    --text-label: 12px;
+    --text-note: 16px;
+  }
 }
 
 /* ── Dark theme ─────────────────────────────────────────── */
@@ -178,11 +229,10 @@
   --color-surface-pill: rgb(200 220 255 / 0.08);
   --color-neutral-cream: rgb(249 248 245);
 
-  --color-text-strong: rgb(238 242 250);
-  --color-text-primary: rgb(232 238 250 / 0.88);
-  --color-text-secondary: rgb(232 238 250 / 0.64);
-  --color-text-muted: rgb(160 172 196);
+  --color-text: rgb(238 242 250);
+  --color-text-soft: rgb(232 238 250 / 0.68);
   --color-text-link: rgb(150 180 255);
+  --color-note: rgb(252 211 77);
 
   --color-primary: rgb(220 236 226);
   /* Framer keeps white text on the light-blue tag in dark mode (2.2:1); dark text passes */

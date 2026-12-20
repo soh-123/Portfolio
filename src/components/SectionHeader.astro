@@ -1,26 +1,35 @@
 ---
-/** Eyebrow ("WORK // NMLA-02") + section title. Used across Home and inner pages. */
+/**
+ * Section heading.
+ * label (default): one caption line, "Work // NMLA-02 — Recent work", in --text-label.
+ * hero: the eyebrow caption above a display hero line (page openings only).
+ */
 interface Props {
   eyebrow: string;
   id?: string;               // id for the heading (aria-labelledby target)
   level?: "h1" | "h2";
   align?: "start" | "center";
-  eyebrowTone?: "muted" | "primary";
-  /** Title preset: 40 (Home sections) or 32 (About timeline) */
-  size?: 40 | 32;
+  variant?: "label" | "hero";
 }
-const { eyebrow, id, level = "h2", align = "start", eyebrowTone = "primary", size = 40 } = Astro.props;
+const { eyebrow, id, level = "h2", align = "start", variant = "label" } = Astro.props;
 const Heading = level;
 ---
-<div class:list={["section-header", `section-header--${align}`]}>
-  <p class:list={["t-mono-eyebrow", "section-header__eyebrow", `is-${eyebrowTone}`]}>{eyebrow}</p>
-  <Heading id={id} class={`t-header-${size} section-header__title`}><slot /></Heading>
-</div>
+{variant === "label" ? (
+  <div class:list={["section-header", "section-header--label", `section-header--${align}`]}>
+    <p class="t-label">{eyebrow}</p>
+    <span class="t-label" aria-hidden="true">—</span>
+    <Heading id={id} class="t-label section-header__caption"><slot /></Heading>
+  </div>
+) : (
+  <div class:list={["section-header", "section-header--hero", `section-header--${align}`]}>
+    <p class="t-label">{eyebrow}</p>
+    <Heading id={id} class="t-hero section-header__title"><slot /></Heading>
+  </div>
+)}
 
 <style>
-  .section-header { display: flex; flex-direction: column; gap: var(--space-6); }
-  .section-header--center { align-items: center; text-align: center; }
-  .section-header__eyebrow.is-muted { color: var(--color-text-secondary); }
-  .section-header__eyebrow.is-primary { color: var(--color-text-primary); }
-  .section-header__title { color: var(--color-accent-burgundy); }
+  .section-header--label { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--space-3); row-gap: 0; }
+  .section-header--hero { display: flex; flex-direction: column; gap: var(--space-6); }
+  .section-header--center { justify-content: center; align-items: center; text-align: center; }
+  .section-header__title { max-width: var(--measure-short); }
 </style>

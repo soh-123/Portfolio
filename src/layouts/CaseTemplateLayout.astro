@@ -1,0 +1,82 @@
+---
+/**
+ * Chaptered case study template:
+ * header (hero image, breadcrumb, statement) → In a nutshell → chapters with a
+ * sticky chapter nav → next project. Content: one MDX file per project
+ * (template: chapters), using the components in src/components/case/.
+ */
+import type { CollectionEntry } from "astro:content";
+import BaseLayout from "./BaseLayout.astro";
+import Showcase from "../components/case-study/Showcase.astro";
+import Nutshell from "../components/case/Nutshell.astro";
+import ChapterNav from "../components/case/ChapterNav.astro";
+import NextProject from "../components/case-study/NextProject.astro";
+
+interface Props { project: CollectionEntry<"projects"> }
+const { project } = Astro.props;
+const d = project.data;
+const ogImage = d.card.image?.src;
+---
+<BaseLayout title={d.seoTitle ?? d.title} description={d.description} image={ogImage}>
+  <article class="ct">
+    <header class="ct__header">
+      <div class="ct__heading">
+        {d.breadcrumb && (
+          <p class="t-meta ct__crumbs">
+            {d.breadcrumb.map((b, i) => <>{i > 0 && <span class="ct__dot" aria-hidden="true"> · </span>}<span>{b}</span></>)}
+          </p>
+        )}
+        <h1 class="t-hero ct__statement">{d.statement ?? d.title}</h1>
+      </div>
+      {d.showcase && <div class="ct__hero"><Showcase {...d.showcase} /></div>}
+      {d.nutshell && d.nutshell.length > 0 && <Nutshell items={d.nutshell} />}
+    </header>
+
+    <div class="ct__main">
+      {d.chapters && <ChapterNav chapters={d.chapters} />}
+      <div class="ct__chapters"><slot /></div>
+    </div>
+
+    {d.next && <NextProject {...d.next} />}
+  </article>
+</BaseLayout>
+
+<style>
+  .ct { padding-bottom: var(--space-10); }
+  .ct__header {
+    width: 100%;
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding: var(--space-10) 32px var(--space-13);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-10);
+  }
+  .ct__hero :global(.showcase-wrap) { padding: 0; }
+  .ct__hero :global(.showcase__phone) { max-width: 200px; }
+  .ct__heading { display: flex; flex-direction: column; gap: var(--space-5); }
+  .ct__crumbs { display: flex; flex-wrap: wrap; }
+  .ct__dot { white-space: pre; }
+  .ct__statement { max-width: var(--measure-short); }
+
+  .ct__main {
+    width: 100%;
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding: 0 32px;
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr);
+    column-gap: var(--space-12);
+  }
+  .ct__chapters { display: flex; flex-direction: column; gap: 96px; min-width: 0; }
+
+  @media (max-width: 1199.98px) {
+    .ct__main { column-gap: var(--space-10); }
+  }
+  @media (max-width: 809.98px) {
+    .ct__header { padding: var(--space-8) var(--space-8) var(--space-11); gap: var(--space-9); }
+    .ct__hero { margin-inline: calc(-1 * var(--space-8)); }
+    .ct__main { grid-template-columns: 1fr; padding: 0 var(--space-8); row-gap: var(--space-9); }
+    .ct__chapters { gap: 72px; }
+  }
+</style>

@@ -4,7 +4,7 @@ interface Props { title: string; loose?: boolean; nested?: boolean; ptop?: numbe
 const { title, loose = false, nested = false, ptop } = Astro.props;
 ---
 <section class:list={["case-section", { "is-loose": loose, "is-nested": nested, "has-ptop": ptop }]} style={ptop ? `--ptop: ${ptop}px` : undefined}>
-  <h2 class="t-header-32 case-section__title">{title}</h2>
+  <h2 class="t-h2 case-section__title">{title}</h2>
   <slot />
 </section>
 
@@ -19,7 +19,8 @@ const { title, loose = false, nested = false, ptop } = Astro.props;
     gap: var(--space-6);
   }
   .case-section.is-loose { gap: 33px; }
-  .case-section__title { max-width: 710px; }
+  .case-section__title { max-width: var(--measure-long); }
+  .case-section > :global(p) { max-width: var(--measure-long); }
   /* inside <Split>: the column already has the page padding */
   .case-section.is-nested { max-width: none; margin: 0; padding: 0 0 48px; }
   @media (max-width: 809.98px) {

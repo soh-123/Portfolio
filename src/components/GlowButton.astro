@@ -7,17 +7,15 @@
 interface Props {
   href: string;
   external?: boolean;
-  /** Label font: Montserrat (default) or Satoshi (404 page) */
-  font?: "body" | "satoshi";
   /** Phone uses Framer's "Small" variant (8px vertical padding) */
   smallOnPhone?: boolean;
   class?: string;
 }
-const { href, external = false, font = "body", smallOnPhone = false, class: className } = Astro.props;
+const { href, external = false, smallOnPhone = false, class: className } = Astro.props;
 ---
 <a
   href={href}
-  class:list={["glow-btn", `glow-btn--${font}`, { "glow-btn--small-phone": smallOnPhone }, className]}
+  class:list={["glow-btn", { "glow-btn--small-phone": smallOnPhone }, className]}
   {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
 >
   <slot name="icon" />
@@ -53,13 +51,12 @@ const { href, external = false, font = "body", smallOnPhone = false, class: clas
   .glow-btn:hover { padding-inline: 24px; }
   .glow-btn > :global(*:not(.sr-only)) { position: relative; }
   .glow-btn__label {
-    font-size: 16px;
-    font-weight: 500;
-    letter-spacing: -0.16px;
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    font-weight: var(--weight-medium);
     line-height: 24px;
     white-space: nowrap;
   }
-  .glow-btn--satoshi .glow-btn__label { font-family: Satoshi, var(--font-body); }
   @keyframes glow-spin { to { --glow-angle: 437deg; } }
 
   @media (max-width: 809.98px) {

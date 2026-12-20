@@ -1,5 +1,4 @@
 ---
-import "@fontsource-variable/playfair-display/wght-italic.css";
 import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import TextRing from "../components/TextRing.astro";
@@ -11,13 +10,13 @@ import logo from "../assets/pages/logo-404.png";
     <div class="lost__content">
       <div class="lost__text">
         <div class="lost__titles">
-          <p class="t-mono-eyebrow lost__eyebrow">ERROR 404 // OFF THE TRAIL</p>
-          <h1 id="lost-title" class="t-display-cta">Looks like this<br /><span class="lost__accent">trail</span> ends here.</h1>
-          <p class="t-body-large lost__body">The page you are looking for doesn't exist or has been moved.</p>
+          <p class="t-label lost__eyebrow">Error 404 // Off the trail</p>
+          <h1 id="lost-title" class="t-hero">Looks like this<br /><span class="lost__accent">trail</span> ends here.</h1>
+          <p class="t-body lost__body">The page you are looking for doesn't exist or has been moved.</p>
         </div>
         <div class="lost__actions">
-          <GlowButton href="/" font="satoshi">Back to Home</GlowButton>
-          <a href="/#work" class="lost__work">See my work →</a>
+          <GlowButton href="/">Back to Home</GlowButton>
+          <a href="/#work" class="t-body lost__work">See my work →</a>
         </div>
       </div>
       <div class="lost__badge" aria-hidden="true">
@@ -47,24 +46,18 @@ import logo from "../assets/pages/logo-404.png";
   .lost__text { display: flex; flex-direction: column; gap: 32px; flex: 1 0 0; min-width: 0; }
   .lost__titles { display: flex; flex-direction: column; gap: 20px; }
   /* +20px: Framer has an empty heading line here */
-  .lost__eyebrow { color: var(--color-text-primary); margin-bottom: 20px; }
+  .lost__eyebrow { margin-bottom: 20px; }
   .lost__accent {
-    font-family: var(--font-display);
-    font-style: italic;
-    font-weight: 700;
     color: var(--color-accent-burgundy);
   }
-  .lost__body { max-width: 520px; color: var(--color-text-secondary); animation: lost-up 0.9s var(--ease-out) both; }
+  .lost__body { max-width: var(--measure-short); animation: lost-up 0.9s var(--ease-out) both; }
   @keyframes lost-up { from { opacity: 0; transform: translateY(80px); } }
 
   .lost__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
 
   .lost__work {
-    font-family: Inter, var(--font-body);
-    font-size: 20px;
-    font-weight: 600;
-    line-height: 1.25;
-    color: var(--color-accent-burgundy);
+    font-weight: var(--weight-medium);
+    color: var(--color-text);
     text-decoration: none;
   }
   .lost__work:hover { text-decoration: underline; text-underline-offset: 4px; }
@@ -76,13 +69,11 @@ import logo from "../assets/pages/logo-404.png";
   @media (min-width: 810px) and (max-width: 1199.98px) {
     .lost { min-height: 77.8704vh; padding: 96px 32px; }
     .lost__badge { width: 180px; height: 180px; }
-    .lost__work { font-size: 18px; }
   }
   @media (max-width: 809.98px) {
     .lost { padding: 80px 24px; }
     .lost__content { flex-direction: column; align-items: flex-start; gap: 40px; }
     .lost__text { flex: none; width: 100%; }
     .lost__badge { width: 150px; height: 150px; }
-    .lost__work { font-size: 17px; }
   }
 </style>

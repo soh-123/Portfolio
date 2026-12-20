@@ -3,7 +3,7 @@
 interface Props {
   href: string;
   external?: boolean;
-  size?: "card" | "small";   // Body/Card (16px) or Body/Small (18px) label
+  size?: "card" | "small";   // kept for callers; both use the body size
   variant?: "pill" | "plain";
   class?: string;
 }
@@ -11,7 +11,7 @@ const { href, external = false, size = "card", variant = "pill", class: classNam
 ---
 <a
   href={href}
-  class:list={["pill-link", `pill-link--${variant}`, size === "card" ? "t-body-card" : "t-body-small", className]}
+  class:list={["pill-link", `pill-link--${variant}`, "t-body", className]}
   {...(external ? { target: "_blank", rel: "noopener" } : {})}
 >
   <slot />{external && <span class="sr-only"> (opens in a new tab)</span>}
@@ -21,7 +21,7 @@ const { href, external = false, size = "card", variant = "pill", class: classNam
   .pill-link {
     display: inline-flex;
     align-items: center;
-    color: var(--color-text-strong);
+    color: var(--color-text);
     border-radius: var(--radius-pill);
     padding: var(--space-5) 22px;
     transition: background-color var(--duration-base) var(--ease-out), color var(--duration-base) var(--ease-out);

@@ -1,0 +1,16 @@
+---
+/** Numbered design move: "01" label, short heading, text, image(s). */
+interface Props { n: string; title: string }
+const { n, title } = Astro.props;
+---
+<div class="move">
+  <p class="t-label">{n}</p>
+  <h4 class="t-title move__title">{title}</h4>
+  <div class="move__body"><slot /></div>
+</div>
+
+<style>
+  .move { display: flex; flex-direction: column; gap: var(--space-3); }
+  .move__body { display: flex; flex-direction: column; gap: var(--space-8); margin-top: var(--space-3); }
+  .move__body > :global(p) { max-width: var(--measure-long); }
+</style>

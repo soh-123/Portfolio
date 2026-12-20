@@ -1,0 +1,49 @@
+---
+/**
+ * Handwritten margin note (2–5 words). Only for: the "In a nutshell" title,
+ * at most two notes beside images per case study, and the footer sign-off.
+ * Never for body text, buttons, navigation or headings.
+ * `arrow` adds a thin hand-drawn arrow pointing that way.
+ */
+interface Props {
+  arrow?: "up" | "down" | "left" | "right";
+  as?: "span" | "p";
+  lang?: string;
+  class?: string;
+}
+const { arrow, as: Tag = "span", lang, class: className } = Astro.props;
+// One loose stroke + head, drawn pointing right; rotated for the other directions
+const turn = { right: 0, down: 90, left: 180, up: -90 }[arrow ?? "right"];
+---
+<Tag class:list={["margin-note", arrow && `has-arrow arrow-${arrow}`, className]} lang={lang}>
+  {arrow && (arrow === "left" || arrow === "up") && (
+    <svg class="margin-note__arrow" width="34" height="20" viewBox="0 0 34 20" fill="none" aria-hidden="true" style={`rotate: ${turn}deg`}>
+      <path d="M2 14c7-7 16-9 27-6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+      <path d="M24 3.5l5.5 4.6-6 3.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  )}
+  <span class="margin-note__text"><slot /></span>
+  {arrow && (arrow === "right" || arrow === "down") && (
+    <svg class="margin-note__arrow" width="34" height="20" viewBox="0 0 34 20" fill="none" aria-hidden="true" style={`rotate: ${turn}deg`}>
+      <path d="M2 14c7-7 16-9 27-6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+      <path d="M24 3.5l5.5 4.6-6 3.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  )}
+</Tag>
+
+<style>
+  .margin-note {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-family: var(--font-note);
+    font-size: var(--text-note);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: 0;
+    color: var(--color-note);
+  }
+  .margin-note:lang(ar) { font-family: var(--font-note-arabic); }
+  .margin-note.arrow-up, .margin-note.arrow-down { flex-direction: column; align-items: flex-start; }
+  .margin-note__arrow { flex: none; }
+</style>

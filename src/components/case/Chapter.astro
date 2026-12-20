@@ -1,0 +1,18 @@
+---
+/** A chapter: short label (matches the chapter nav) + a sentence-long heading. */
+interface Props { id: string; label: string; title: string }
+const { id, label, title } = Astro.props;
+---
+<section class="chapter" id={id} data-chapter={id} aria-labelledby={`${id}-title`}>
+  <p class="t-label">{label}</p>
+  <h2 id={`${id}-title`} class="t-h2 chapter__title">{title}</h2>
+  <div class="chapter__body"><slot /></div>
+</section>
+
+<style>
+  .chapter { display: flex; flex-direction: column; gap: var(--space-5); scroll-margin-top: var(--space-9); }
+  .chapter__title { max-width: var(--measure-long); text-wrap: balance; }
+  .chapter__body { display: flex; flex-direction: column; gap: var(--space-8); margin-top: var(--space-5); }
+  .chapter__body > :global(p) { max-width: var(--measure-long); }
+  @media (max-width: 809.98px) { .chapter { scroll-margin-top: 72px; } }
+</style>

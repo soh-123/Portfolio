@@ -19,10 +19,10 @@ const ogImage = d.card.image?.src;
   <article class:list={["case", { "is-narrow-text": d.narrowPhoneText }]}>
     <header class="case__header">
       <div class="case__header-inner">
-        <h1 class:list={["t-header-48 case__title", { "is-wide": d.wideTitle }]}>{d.title}</h1>
+        <h1 class:list={["t-hero case__title", { "is-wide": d.wideTitle }]}>{d.title}</h1>
         {d.intro && (
           <div class:list={["case__intro", { "is-phone-large": d.introPhoneLarge }]}>
-            {d.intro.split(/\n\n/).map((para) => <p class="t-body-intro">{para}</p>)}
+            {d.intro.split(/\n\n/).map((para) => <p class="t-body-long">{para}</p>)}
           </div>
         )}
       </div>
@@ -49,11 +49,8 @@ const ogImage = d.card.image?.src;
   }
   .case__title { max-width: 660px; }
   .case__title.is-wide { max-width: none; }
-  .case__intro p { color: var(--color-text-secondary); }
+  .case__intro { max-width: var(--measure-long); }
   .case__intro p + p { margin-top: var(--space-7); }
-  @media (max-width: 809.98px) {
-    .case__intro.is-phone-large p { font-size: 18px; line-height: 1.55; }
-  }
   .case__body { padding-block: 40px; }
 
   @media (max-width: 809.98px) {

@@ -8,8 +8,8 @@ const external = (href: string) => /^https?:/.test(href);
 <dl class:list={["meta", stacked ? "meta--stacked" : "meta--row"]}>
   {items.map((it) => (
     <div class="meta__item">
-      <dt class="t-mono-eyebrow">{it.label}</dt>
-      <dd class="t-body-small meta__value">
+      <dt class="t-label">{it.label}</dt>
+      <dd class="t-meta meta__value">
         {it.href
           ? <a href={it.href} class="meta__link" {...(external(it.href) ? { target: "_blank", rel: "noopener" } : {})}>{it.value}</a>
           : it.value}
@@ -29,7 +29,6 @@ const external = (href: string) => /^https?:/.test(href);
   .meta--row .meta__item { flex: 1 1 0; min-width: 0; }
   .meta--stacked { flex-direction: column; }
   .meta__item { display: flex; flex-direction: column; gap: var(--space-3); }
-  .meta__value { color: var(--color-text-secondary); }
   .meta__link { color: var(--color-accent-burgundy); }
   .meta__link:hover { text-decoration: underline; }
   @media (max-width: 809.98px) {

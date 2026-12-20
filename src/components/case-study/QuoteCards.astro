@@ -8,8 +8,8 @@ const { quotes } = Astro.props;
 <ul class="quotes" role="list">
   {quotes.map((q) => (
     <li class={`quote quote--${q.theme}`} style={`--rot: ${q.rotate}deg`}>
-      <blockquote class="t-body-default quote__text">{q.text}</blockquote>
-      <p class="t-body-default quote__cite">{q.cite}</p>
+      <blockquote class="t-body-long quote__text">{q.text}</blockquote>
+      <p class="t-body-long quote__cite">{q.cite}</p>
     </li>
   ))}
 </ul>

@@ -1,7 +1,8 @@
 /* Framer used fixed light colours (#1f1b1a / #f0ede6 / #e2dcd2); mapped to tokens so it works in dark mode. */
 .copy-email {
   font-family: var(--font-mono);
-  font-size: 16px;
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
   line-height: 1;
   white-space: nowrap;
   padding: 14px 28px;
