@@ -1,0 +1,49 @@
+---
+/**
+ * Animated project cover. One stage per project, telling the case study in ~10s.
+ * mode="hover": project cards. Still frame until the card is hovered or focused;
+ *   on touch screens it plays while the card is mostly in view.
+ * mode="loop": top of the case study, always playing.
+ * Reduced motion: always the still frame.
+ */
+import AbstractMotion from "./AbstractMotion.astro";
+import PayitMotion from "./PayitMotion.astro";
+import RecurringMotion from "./RecurringMotion.astro";
+import ThreadMotion from "./ThreadMotion.astro";
+
+interface Props { name: "abstract" | "payit" | "recurring" | "thread"; mode?: "hover" | "loop"; label: string }
+const { name, mode = "hover", label } = Astro.props;
+---
+<div class="mo" data-mode={mode} role="img" aria-label={label}>
+  {name === "abstract" && <AbstractMotion />}
+  {name === "payit" && <PayitMotion />}
+  {name === "recurring" && <RecurringMotion />}
+  {name === "thread" && <ThreadMotion />}
+</div>
+
+<script>
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const touch = matchMedia("(hover: none)");
+  const io = new IntersectionObserver(
+    (entries) => entries.forEach((e) => e.target.classList.toggle("is-playing", e.isIntersecting)),
+    { threshold: 0.6 },
+  );
+  document.querySelectorAll<HTMLElement>(".mo").forEach((mo) => {
+    if (reduce.matches) return;
+    if (mo.dataset.mode === "loop") { mo.classList.add("is-playing"); return; }
+    if (touch.matches) { io.observe(mo); return; }
+    const host = mo.closest("a, .pcard") ?? mo;
+    const on = () => mo.classList.add("is-playing");
+    const off = () => mo.classList.remove("is-playing");
+    host.addEventListener("mouseenter", on);
+    host.addEventListener("mouseleave", off);
+    host.addEventListener("focusin", on);
+    host.addEventListener("focusout", off);
+  });
+</script>
+
+<style>
+  .mo { position: absolute; inset: 0; overflow: hidden; container-type: size; }
+  .mo:not(.is-playing) :global(*) { animation: none !important; }
+  @media (prefers-reduced-motion: reduce) { .mo :global(*) { animation: none !important; } }
+</style>

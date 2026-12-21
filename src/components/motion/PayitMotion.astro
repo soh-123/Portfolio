@@ -1,0 +1,110 @@
+---
+/**
+ * PayIt cover: one screen mirrors from English to Arabic and back.
+ * Text and arrows move to the other side; arrows flip; amounts and the card number
+ * move with the layout but keep reading left to right, and are highlighted while in Arabic.
+ * Starts just before the first flip, so hovering shows movement at once.
+ * Still frame (no animation): English.
+ */
+const rows = [
+  { en: "Monthly limit", ar: "الحد الشهري", amt: "AED 2,000.00" },
+  { en: "Daily limit", ar: "الحد اليومي", amt: "AED 500.00" },
+];
+---
+<div class="pm">
+  <p class="pm__cap">
+    <span class="pm__c1">English, left to right</span>
+    <span class="pm__c2" lang="ar" dir="rtl">العربية، من اليمين إلى اليسار</span>
+    <span class="pm__c3">Numbers keep reading left to right</span>
+  </p>
+
+  <div class="pm__phone">
+    <div class="pm__row pm__head">
+      <span class="pm__arrow pm__toR">←</span>
+      <span class="pm__en pm__title-en">Virtual card</span>
+      <span class="pm__ar pm__title-ar" lang="ar" dir="rtl">البطاقة الافتراضية</span>
+    </div>
+
+    <div class="pm__card">
+      <span class="pm__shine" aria-hidden="true"></span>
+      <div class="pm__row"><span class="pm__toR pm__brand">payit</span></div>
+      <div class="pm__row"><span class="pm__toR pm__num pm__ltr">•••• 4417</span></div>
+    </div>
+
+    {rows.map((r) => (
+      <div class="pm__row pm__line">
+        <span class="pm__en">{r.en}</span>
+        <span class="pm__ar pm__end" lang="ar" dir="rtl">{r.ar}</span>
+        <span class="pm__toL pm__amt pm__ltr">{r.amt}</span>
+      </div>
+    ))}
+    <div class="pm__row pm__line">
+      <span class="pm__en">Block card</span>
+      <span class="pm__ar pm__end" lang="ar" dir="rtl">حظر البطاقة</span>
+      <span class="pm__toL pm__arrow pm__chev">→</span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .pm { --t: 9s; position: absolute; inset: 0; background: var(--showcase-payit); color: #fff; font-family: var(--font-body); }
+  .pm * { animation-duration: var(--t); animation-iteration-count: infinite; animation-timing-function: cubic-bezier(.65, 0, .35, 1); animation-delay: -2.9s; }
+
+  .pm__cap { position: absolute; left: 0; right: 0; top: 7cqh; height: 4cqh; text-align: center; font-size: 2.9cqh; color: rgb(255 255 255 / .82); }
+  .pm__cap span { position: absolute; inset: 0; opacity: 0; }
+  .pm__c1 { animation-name: pm-c1; }
+  .pm__cap .pm__c1 { opacity: 1; }
+  .pm__c2 { font-family: var(--font-arabic); animation-name: pm-c2; }
+  .pm__c3 { animation-name: pm-c3; }
+
+  .pm__phone {
+    position: absolute; left: 50%; top: 16cqh; translate: -50% 0; width: 64cqh; height: 90cqh;
+    padding: 4.4cqh 4cqh; border-radius: 5cqh 5cqh 0 0; background: rgb(250 248 255); color: rgb(30 20 50);
+    display: flex; flex-direction: column; gap: 3.2cqh; font-size: 3cqh;
+  }
+  .pm__row { position: relative; height: 4.2cqh; }
+  .pm__row > span { position: absolute; top: 50%; translate: 0 -50%; white-space: nowrap; }
+  .pm__head { font-weight: 600; font-size: 3.3cqh; }
+  .pm__title-en { left: 4.4cqh; }
+  .pm__title-ar { right: 4.4cqh; }
+  .pm__arrow { color: rgb(124 72 204); font-weight: 600; }
+  .pm__ar { font-family: var(--font-arabic); opacity: 0; animation-name: pm-ar; }
+  .pm__en { left: 0; animation-name: pm-en; }
+  .pm__end { right: 0; }
+
+  .pm__card {
+    display: flex; flex-direction: column; justify-content: space-between;
+    aspect-ratio: 1.9; padding: 3cqh; border-radius: 2.6cqh;
+    background: linear-gradient(135deg, rgb(92 40 170), rgb(150 100 230)); color: #fff;
+    position: relative; overflow: hidden;
+  }
+  /* A light sweep across the card, so the screen never looks frozen */
+  .pm__shine {
+    position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / .28) 50%, transparent 65%);
+    translate: -100% 0; animation-name: pm-shine; animation-duration: 3s; animation-timing-function: ease-in-out; animation-delay: 0s;
+  }
+  @keyframes pm-shine { 0% { translate: -100% 0; } 45%, 100% { translate: 100% 0; } }
+  .pm__card .pm__row { margin: 0 3cqh; }
+  .pm__brand { font-weight: 600; }
+  .pm__num { font-family: var(--font-mono); font-size: 2.5cqh; letter-spacing: .08em; }
+  .pm__amt { font-family: var(--font-mono); font-size: 2.6cqh; color: rgb(90 80 110); }
+  .pm__ltr { padding: .3cqh 1cqh; margin: 0 -1cqh; border-radius: 1cqh; direction: ltr; animation-name: pm-toR, pm-mark !important; }
+  .pm__amt.pm__ltr { animation-name: pm-toL, pm-mark !important; }
+
+  /* Mirroring: start on one edge, end on the other (left + translate so width doesn't matter) */
+  .pm__toR { left: 0; animation-name: pm-toR; }
+  .pm__row > .pm__toL { left: 100%; translate: -100% -50%; animation-name: pm-toL; }
+  .pm__head .pm__arrow { animation-name: pm-toR, pm-flip; }
+  .pm__row > .pm__chev { animation-name: pm-toL, pm-flip; }
+
+  @keyframes pm-toR { 0%, 36% { left: 0; translate: 0 -50%; } 48%, 76% { left: 100%; translate: -100% -50%; } 88%, 100% { left: 0; translate: 0 -50%; } }
+  @keyframes pm-toL { 0%, 36% { left: 100%; translate: -100% -50%; } 48%, 76% { left: 0; translate: 0 -50%; } 88%, 100% { left: 100%; translate: -100% -50%; } }
+  @keyframes pm-flip { 0%, 40% { scale: 1 1; } 44%, 80% { scale: -1 1; } 84%, 100% { scale: 1 1; } }
+  @keyframes pm-en { 0%, 37% { opacity: 1; } 42%, 81% { opacity: 0; } 87%, 100% { opacity: 1; } }
+  @keyframes pm-ar { 0%, 42% { opacity: 0; } 48%, 76% { opacity: 1; } 81%, 100% { opacity: 0; } }
+  @keyframes pm-mark { 0%, 57% { background: transparent; } 61%, 72% { background: rgb(124 72 204 / .2); } 76%, 100% { background: transparent; } }
+  @keyframes pm-c1 { 0%, 36% { opacity: 1; } 41%, 83% { opacity: 0; } 88%, 100% { opacity: 1; } }
+  @keyframes pm-c2 { 0%, 42% { opacity: 0; } 47%, 56% { opacity: 1; } 60%, 100% { opacity: 0; } }
+  @keyframes pm-c3 { 0%, 58% { opacity: 0; } 62%, 74% { opacity: 1; } 78%, 100% { opacity: 0; } }
+</style>

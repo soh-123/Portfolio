@@ -7,9 +7,10 @@ card:
   summary: "A solo-built tool that turns “where was I?” into “right, here”, helping busy learners resume interrupted study sessions without losing their train of thought."
   roles: ["Product design", "Full-stack build", "AI feature"]
   image: ../../assets/projects/thread/card.png
-  alt: "Study Continuity Tool cards: a resumed study session, a note and a key idea"
+  alt: "Animation: study thoughts sorting themselves, an interruption, then a card showing where the learner left off"
   background: peach
   glow: orange
+  motion: thread
 home: { order: 3, mobileOrder: 1 }
 seoTitle: Thread-Study continuity tool
 description: "Thread is a study continuity tool that helps adult learners pick up exactly where they left off.\n"
@@ -18,11 +19,11 @@ template: chapters
 breadcrumb: ["CS6460, Georgia Tech", "Study continuity tool", "MERN app"]
 statement: Turning “where was I?” into “oh right, here.”
 showcase:
-  kind: image
-  border: orange
-  images:
-    - image: ../../assets/projects/thread/showcase.svg
-      alt: "An illustration showing scattered study session notes on the left, a gap representing an interruption in the middle, and a clean resumption dashboard card on the right, all connected by a single continuous orange thread."
+  kind: motion
+  motion: thread
+  aspect: 1.796
+  label: "Animation: a learner types three thoughts and each one is sorted automatically as a note, a question or a next step. After a two-day interruption, an orange thread connects them to a card showing the last step, the open question and the next move."
+  images: []
 impact:
   groups:
     - label: Ownership

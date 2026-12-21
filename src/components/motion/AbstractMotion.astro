@@ -1,0 +1,105 @@
+---
+/**
+ * Abstract cover: foundations → components → the page, then the theme flips.
+ * Everything changes colour except Book a call: the colour role stays, only its value changes.
+ * Still frame (no animation): the dark page.
+ */
+const swatches = ["#18B4E8", "#F8B800", "#1A1A1A", "#2F4050", "#C8D4DB", "#EEF2F4"];
+---
+<div class="ab">
+  <div class="ab__page">
+    <span class="ab__bar"><i></i><i></i><i></i></span>
+    <span class="ab__badge">Open edX certified partner, Europe</span>
+    <p class="ab__hl"><span>Empowering organisations</span><span>to make continuous learning</span><span>a strategic asset</span></p>
+  </div>
+
+  <div class="ab__sw">{swatches.map((c, i) => <i style={`background:${c}; animation-delay:${i * 0.12}s`}></i>)}</div>
+  <div class="ab__type"><span class="ab__ag">Ag</span><span class="ab__bars">{[4, 8, 16, 24, 32].map((h, i) => <b style={`height:${h / 3.2}cqh; animation-delay:${0.9 + i * 0.1}s`}></b>)}</span></div>
+
+  <div class="ab__btns">
+    <span class="ab__cta">Book a call</span>
+    <span class="ab__ghost">See what we build</span>
+  </div>
+  <p class="ab__state"><span>Default</span><span>Hover</span><span>Focus</span></p>
+
+  <p class="ab__cap"><span>Foundations from scratch</span><span>Components in every state</span><span>Six pages, light and dark</span></p>
+</div>
+
+<style>
+  .ab {
+    --t: 10s; --night: #0F2333; --sky: #18B4E8; --amber: #F8B800; --arctic: #EEF2F4; --ink: #1A2B38;
+    position: absolute; inset: 0; background: var(--night); color: #E6F1F7;
+    font-family: var(--font-body); animation: ab-bg var(--t) infinite;
+  }
+  .ab * { animation-duration: var(--t); animation-iteration-count: infinite; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+
+  /* Page: the still frame */
+  .ab__page {
+    position: absolute; left: 50%; top: 7cqh; width: 124cqh; height: 80cqh; translate: -50% 0;
+    border-radius: 3cqh; background: #13293A; box-shadow: inset 0 0 0 .3cqh rgb(200 212 219 / .14);
+    display: flex; flex-direction: column; align-items: center; animation-name: ab-page, ab-page-bg;
+  }
+  .ab__bar { align-self: stretch; display: flex; gap: 1.2cqh; padding: 2.4cqh 3cqh; }
+  .ab__bar i { width: 1.6cqh; height: 1.6cqh; border-radius: 50%; background: rgb(200 212 219 / .3); }
+  .ab__badge {
+    margin-top: 5cqh; padding: 1cqh 2.4cqh; border-radius: 9cqh; border: .3cqh solid rgb(24 180 232 / .55);
+    color: var(--sky); font-size: 2.3cqh; font-weight: 600; letter-spacing: .02em;
+  }
+  .ab__hl { margin-top: 3.4cqh; display: flex; flex-direction: column; align-items: center; font-size: 5.6cqh; font-weight: 600; line-height: 1.12; letter-spacing: -.02em; text-align: center; animation-name: ab-ink; }
+  .ab__hl span { animation-name: ab-line; }
+  .ab__hl span:nth-child(2) { animation-delay: .12s; }
+  .ab__hl span:nth-child(3) { animation-delay: .24s; }
+
+  /* Act 1: foundations */
+  .ab__sw { position: absolute; left: 50%; top: 24cqh; translate: -50% 0; display: flex; gap: 2cqh; }
+  .ab__sw i { width: 11cqh; height: 11cqh; border-radius: 2.2cqh; box-shadow: inset 0 0 0 .3cqh rgb(255 255 255 / .12); opacity: 0; animation-name: ab-sw; }
+  .ab__type { position: absolute; left: 50%; top: 44cqh; translate: -50% 0; display: flex; align-items: flex-end; gap: 6cqh; opacity: 0; animation-name: ab-type; }
+  .ab__ag { font-size: 17cqh; font-weight: 600; line-height: .8; letter-spacing: -.03em; }
+  .ab__bars { display: flex; align-items: flex-end; gap: 1.6cqh; height: 11cqh; }
+  .ab__bars b { width: 3cqh; border-radius: .6cqh; background: var(--sky); transform-origin: bottom; animation-name: ab-bar; }
+
+  /* Act 2 → 3: the same buttons, then placed in the page */
+  .ab__btns { position: absolute; left: 50%; top: 66cqh; translate: -50% 0; display: flex; gap: 2.4cqh; animation-name: ab-btns; }
+  .ab__btns span { height: 7.4cqh; padding: 0 3.6cqh; border-radius: 4cqh; display: flex; align-items: center; font-size: 2.8cqh; font-weight: 600; white-space: nowrap; }
+  .ab__cta { background: var(--amber); color: #1A1A1A; animation-name: ab-cta; }
+  .ab__ghost { background: rgb(200 212 219 / .14); color: #E6F1F7; box-shadow: inset 0 0 0 .3cqh rgb(200 212 219 / .3); animation-name: ab-ghost; }
+  .ab__state { position: absolute; left: 50%; top: 62cqh; translate: -50% 0; height: 4cqh; width: 30cqh; font-size: 2.6cqh; text-align: center; color: rgb(230 241 247 / .7); }
+  .ab__state span { position: absolute; inset: 0; opacity: 0; }
+  .ab__state span:nth-child(1) { animation-name: ab-s1; }
+  .ab__state span:nth-child(2) { animation-name: ab-s2; }
+  .ab__state span:nth-child(3) { animation-name: ab-s3; }
+
+  .ab__cap { position: absolute; left: 4cqh; bottom: 3.6cqh; height: 3cqh; width: 60cqh; font-size: 2.6cqh; font-weight: 500; color: rgb(230 241 247 / .75); }
+  .ab__cap span { position: absolute; inset: 0; opacity: 0; }
+  .ab__cap span:nth-child(1) { animation-name: ab-c1; }
+  .ab__cap span:nth-child(2) { animation-name: ab-c2; }
+  .ab__cap span:nth-child(3) { opacity: 1; animation-name: ab-c3, ab-cap-ink; }
+
+  @keyframes ab-bg { 0%, 80% { background: var(--night); } 85%, 100% { background: #D6E4EC; } }
+  @keyframes ab-page { 0%, 57% { opacity: 0; scale: .96; } 62%, 96% { opacity: 1; scale: 1; } 100% { opacity: 0; } }
+  @keyframes ab-page-bg { 0%, 80% { background: #13293A; } 85%, 100% { background: var(--arctic); } }
+  @keyframes ab-ink { 0%, 80% { color: #E6F1F7; } 85%, 100% { color: var(--ink); } }
+  @keyframes ab-line { 0%, 60% { opacity: 0; translate: 0 1.4cqh; } 65%, 100% { opacity: 1; translate: 0 0; } }
+  @keyframes ab-sw { 0% { opacity: 0; scale: .5; } 4%, 27% { opacity: 1; scale: 1; } 32%, 100% { opacity: 0; scale: .8; translate: 0 -3cqh; } }
+  @keyframes ab-type { 0%, 8% { opacity: 0; } 12%, 27% { opacity: 1; } 32%, 100% { opacity: 0; } }
+  @keyframes ab-bar { 0%, 9% { scale: 1 0; } 14%, 100% { scale: 1 1; } }
+  @keyframes ab-btns { 0%, 32% { opacity: 0; translate: -50% -14cqh; scale: 1.3; } 37%, 56% { opacity: 1; translate: -50% -18cqh; scale: 1.3; } 63%, 96% { opacity: 1; translate: -50% 0; scale: 1; } 100% { opacity: 0; translate: -50% 0; } }
+  @keyframes ab-cta {
+    0%, 42% { background: var(--amber); box-shadow: none; }
+    44%, 47% { background: #D49F00; box-shadow: none; }
+    49% { background: var(--amber); box-shadow: none; }
+    50%, 55% { background: var(--amber); box-shadow: 0 0 0 .5cqh var(--night), 0 0 0 1.1cqh var(--sky); }
+    58%, 100% { background: var(--amber); box-shadow: none; }
+  }
+  @keyframes ab-ghost {
+    0%, 80% { background: rgb(200 212 219 / .14); color: #E6F1F7; box-shadow: inset 0 0 0 .3cqh rgb(200 212 219 / .3); }
+    85%, 100% { background: #C8D4DB; color: #1A1A1A; box-shadow: none; }
+  }
+  @keyframes ab-s1 { 0%, 36% { opacity: 0; } 38%, 42% { opacity: 1; } 44%, 100% { opacity: 0; } }
+  @keyframes ab-s2 { 0%, 43% { opacity: 0; } 44%, 47% { opacity: 1; } 49%, 100% { opacity: 0; } }
+  @keyframes ab-s3 { 0%, 49% { opacity: 0; } 50%, 54% { opacity: 1; } 57%, 100% { opacity: 0; } }
+  @keyframes ab-c1 { 0%, 2% { opacity: 0; } 5%, 29% { opacity: 1; } 33%, 100% { opacity: 0; } }
+  @keyframes ab-c2 { 0%, 33% { opacity: 0; } 37%, 56% { opacity: 1; } 60%, 100% { opacity: 0; } }
+  @keyframes ab-c3 { 0%, 60% { opacity: 0; } 64%, 96% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes ab-cap-ink { 0%, 80% { color: rgb(230 241 247 / .75); } 85%, 100% { color: rgb(26 43 56 / .75); } }
+</style>

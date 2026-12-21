@@ -1,0 +1,138 @@
+---
+/**
+ * Recurring Order cover, one phone, three screens:
+ * 1. Set the cycle once (the charge rule sits under the day picker)
+ * 2. Each order places itself; the next date moves on
+ * 3. An item is missing: the customer chooses to continue without it
+ * Still frame (no animation): screen 2 with both past orders.
+ */
+const days = ["M", "T", "W", "T", "F", "S", "S"];
+---
+<div class="ro">
+  <p class="ro__cap">
+    <span class="ro__c1">Set the cycle once</span>
+    <span class="ro__c2">Each order places itself</span>
+    <span class="ro__c3">A missing item? The customer decides</span>
+  </p>
+
+  <div class="ro__phone">
+    <section class="ro__scr ro__a">
+      <p class="ro__title">New recurring order</p>
+      <p class="ro__lab">Repeat every</p>
+      <div class="ro__seg"><span class="is-on">Weeks</span><span>Months</span></div>
+      <p class="ro__step"><span>−</span><b>2 weeks</b><span>+</span></p>
+      <p class="ro__lab">On</p>
+      <div class="ro__days">{days.map((d, i) => <span class:list={{ "ro__mon": i === 0 }}>{d}</span>)}</div>
+      <p class="ro__rule">You’re charged on the day you pick, every cycle.</p>
+      <span class="ro__btn ro__start">Start recurring order</span>
+    </section>
+
+    <section class="ro__scr ro__b">
+      <p class="ro__title">Recurring order</p>
+      <p class="ro__lab">Next order</p>
+      <p class="ro__next"><span class="ro__n1">Mon 7 Dec</span><span class="ro__n2">Mon 21 Dec</span><span class="ro__n3">Mon 4 Jan</span></p>
+      <p class="ro__sub">Every 2 weeks on Monday</p>
+      <p class="ro__lab ro__hist">History</p>
+      <p class="ro__row ro__r2"><span>Mon 21 Dec</span><em>Placed</em></p>
+      <p class="ro__row ro__r1"><span>Mon 7 Dec</span><em>Placed</em></p>
+    </section>
+
+    <section class="ro__scr ro__c">
+      <p class="ro__title">Order for Mon 4 Jan</p>
+      <p class="ro__item"><span>Flat white</span><span>×2</span></p>
+      <p class="ro__item ro__gone"><span>Croissant</span><span class="ro__na">Not available</span></p>
+      <p class="ro__item"><span>Oat milk 1L</span><span>×1</span></p>
+      <p class="ro__toast">Order updated</p>
+      <div class="ro__sheet">
+        <p class="ro__sheet-t">1 item isn’t available</p>
+        <span class="ro__btn ro__go">Continue without it</span>
+        <span class="ro__btn ro__out">Cancel this order</span>
+      </div>
+    </section>
+  </div>
+</div>
+
+<style>
+  .ro { --t: 11s; --teal: rgb(20 132 122); --deep: rgb(16 46 43); position: absolute; inset: 0; background: var(--showcase-recurring); color: #fff; font-family: var(--font-body); }
+  .ro * { animation-duration: var(--t); animation-iteration-count: infinite; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  .ro__cap { position: absolute; left: 0; right: 0; top: 7cqh; height: 4cqh; text-align: center; font-size: 2.9cqh; color: rgb(255 255 255 / .85); }
+  .ro__cap span { position: absolute; inset: 0; opacity: 0; }
+  .ro__cap .ro__c2 { opacity: 1; animation-name: ro-c2; }
+  .ro__c1 { animation-name: ro-c1; }
+  .ro__c3 { animation-name: ro-c3; }
+
+  .ro__phone {
+    position: absolute; left: 50%; top: 16cqh; translate: -50% 0; width: 64cqh; height: 90cqh; overflow: hidden;
+    border-radius: 5cqh 5cqh 0 0; background: rgb(247 251 250); color: var(--deep); font-size: 2.8cqh;
+  }
+  .ro__scr { position: absolute; inset: 0; padding: 4.4cqh 4.4cqh; display: flex; flex-direction: column; gap: 2cqh; opacity: 0; }
+  .ro__b { opacity: 1; animation-name: ro-b; }
+  .ro__a { animation-name: ro-a; }
+  .ro__c { animation-name: ro-c; }
+  .ro__title { font-size: 3.4cqh; font-weight: 600; }
+  .ro__lab { font-size: 2.4cqh; color: rgb(16 46 43 / .6); margin-top: .6cqh; }
+
+  /* 1 · set the cycle */
+  .ro__seg { display: flex; padding: .6cqh; border-radius: 2cqh; background: rgb(16 46 43 / .07); }
+  .ro__seg span { flex: 1; text-align: center; padding: 1.2cqh 0; border-radius: 1.6cqh; font-weight: 500; }
+  .ro__seg .is-on { background: #fff; box-shadow: 0 .2cqh .8cqh rgb(16 46 43 / .12); }
+  .ro__step { display: flex; justify-content: space-between; align-items: center; padding: 1.2cqh 2cqh; border-radius: 2cqh; box-shadow: inset 0 0 0 .25cqh rgb(16 46 43 / .15); }
+  .ro__step span { color: var(--teal); font-weight: 600; }
+  .ro__days { display: flex; justify-content: space-between; }
+  .ro__days span { width: 6.4cqh; height: 6.4cqh; border-radius: 50%; display: grid; place-items: center; font-weight: 500; box-shadow: inset 0 0 0 .25cqh rgb(16 46 43 / .15); }
+  .ro__days .ro__mon { animation-name: ro-mon; }
+  .ro__rule { padding: 1.6cqh 2cqh; border-radius: 1.6cqh; background: rgb(20 132 122 / .1); color: var(--teal); font-size: 2.5cqh; font-weight: 500; opacity: 0; animation-name: ro-rule; }
+  .ro__btn { display: block; text-align: center; padding: 1.8cqh 0; border-radius: 3cqh; font-weight: 600; }
+  .ro__start { margin-top: auto; margin-bottom: 18cqh; background: var(--teal); color: #fff; animation-name: ro-press1; }
+
+  /* 2 · orders place themselves */
+  .ro__next { position: relative; height: 6cqh; font-size: 5cqh; font-weight: 600; letter-spacing: -.02em; }
+  .ro__next span { position: absolute; left: 0; top: 0; opacity: 0; }
+  .ro__next .ro__n2 { opacity: 1; }
+  .ro__n1 { animation-name: ro-n1; }
+  .ro__next .ro__n2 { animation-name: ro-n2; }
+  .ro__n3 { animation-name: ro-n3; }
+  .ro__sub { font-size: 2.5cqh; color: rgb(16 46 43 / .7); }
+  .ro__hist { margin-top: 3cqh; }
+  .ro__row { display: flex; justify-content: space-between; align-items: center; padding: 1.6cqh 0; border-bottom: .2cqh solid rgb(16 46 43 / .1); }
+  .ro__row em { font-style: normal; font-size: 2.3cqh; font-weight: 600; color: var(--teal); padding: .6cqh 1.6cqh; border-radius: 2cqh; background: rgb(20 132 122 / .12); }
+  .ro__r1 { animation-name: ro-r1; }
+  .ro__r2 { overflow: hidden; animation-name: ro-r2; }
+
+  /* 3 · a missing item */
+  .ro__item { display: flex; justify-content: space-between; padding: 1.8cqh 0; border-bottom: .2cqh solid rgb(16 46 43 / .1); }
+  .ro__gone { overflow: hidden; animation-name: ro-gone; }
+  .ro__na { font-size: 2.3cqh; font-weight: 600; color: rgb(180 70 40); opacity: 0; animation-name: ro-na; }
+  .ro__toast { align-self: center; margin-top: 3cqh; padding: 1.4cqh 3cqh; border-radius: 3cqh; background: var(--deep); color: #fff; font-size: 2.5cqh; font-weight: 500; opacity: 0; animation-name: ro-toast; }
+  .ro__sheet {
+    position: absolute; left: 0; right: 0; top: 34cqh; padding: 4cqh 4.4cqh 8cqh; display: flex; flex-direction: column; gap: 1.8cqh;
+    border-radius: 4cqh 4cqh 0 0; background: #fff; box-shadow: 0 -1cqh 4cqh rgb(16 46 43 / .18); translate: 0 70cqh; animation-name: ro-sheet;
+  }
+  .ro__sheet-t { font-size: 3.1cqh; font-weight: 600; margin-bottom: 1cqh; }
+  .ro__go { background: var(--teal); color: #fff; animation-name: ro-press2; }
+  .ro__out { box-shadow: inset 0 0 0 .25cqh rgb(16 46 43 / .2); color: var(--deep); }
+
+  @keyframes ro-c1 { 0%, 1% { opacity: 0; } 4%, 29% { opacity: 1; } 32%, 100% { opacity: 0; } }
+  @keyframes ro-c2 { 0%, 32% { opacity: 0; } 35%, 58% { opacity: 1; } 61%, 100% { opacity: 0; } }
+  @keyframes ro-c3 { 0%, 61% { opacity: 0; } 64%, 96% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes ro-a { 0% { opacity: 0; } 3%, 29% { opacity: 1; translate: 0 0; } 32%, 100% { opacity: 0; translate: -8cqh 0; } }
+  @keyframes ro-b { 0%, 29% { opacity: 0; translate: 8cqh 0; } 32%, 58% { opacity: 1; translate: 0 0; } 61%, 100% { opacity: 0; translate: -8cqh 0; } }
+  @keyframes ro-c { 0%, 58% { opacity: 0; translate: 8cqh 0; } 61%, 96% { opacity: 1; translate: 0 0; } 100% { opacity: 0; } }
+  @keyframes ro-mon { 0%, 9% { background: transparent; color: var(--deep); } 11%, 100% { background: var(--teal); color: #fff; box-shadow: none; } }
+  @keyframes ro-rule { 0%, 14% { opacity: 0; translate: 0 1cqh; } 17%, 100% { opacity: 1; translate: 0 0; } }
+  @keyframes ro-press1 { 0%, 23% { scale: 1; } 25% { scale: .95; } 27%, 100% { scale: 1; } }
+  @keyframes ro-n1 { 0%, 32% { opacity: 1; } 39%, 100% { opacity: 0; translate: 0 -2cqh; } }
+  @keyframes ro-n2 { 0%, 39% { opacity: 0; translate: 0 2cqh; } 41%, 47% { opacity: 1; translate: 0 0; } 49%, 100% { opacity: 0; translate: 0 -2cqh; } }
+  @keyframes ro-n3 { 0%, 49% { opacity: 0; translate: 0 2cqh; } 51%, 100% { opacity: 1; translate: 0 0; } }
+  @keyframes ro-r1 { 0%, 38% { opacity: 0; translate: 0 -2cqh; } 40%, 100% { opacity: 1; translate: 0 0; } }
+  @keyframes ro-r2 { 0%, 47% { opacity: 0; max-height: 0; padding-block: 0; border-width: 0; } 50%, 100% { opacity: 1; max-height: 8cqh; padding-block: 1.6cqh; } }
+  @keyframes ro-na { 0%, 66% { opacity: 0; } 68%, 100% { opacity: 1; } }
+  @keyframes ro-gone {
+    0%, 66% { color: var(--deep); max-height: 8cqh; }
+    68%, 84% { color: rgb(16 46 43 / .4); max-height: 8cqh; padding-block: 1.8cqh; opacity: 1; }
+    88%, 100% { max-height: 0; padding-block: 0; opacity: 0; border-width: 0; }
+  }
+  @keyframes ro-sheet { 0%, 70% { translate: 0 70cqh; } 74%, 82% { translate: 0 0; } 86%, 100% { translate: 0 70cqh; } }
+  @keyframes ro-press2 { 0%, 79% { scale: 1; filter: none; } 80% { scale: .95; filter: brightness(.85); } 82%, 100% { scale: 1; filter: none; } }
+  @keyframes ro-toast { 0%, 88% { opacity: 0; translate: 0 1.5cqh; } 90%, 96% { opacity: 1; translate: 0 0; } 99%, 100% { opacity: 0; } }
+</style>

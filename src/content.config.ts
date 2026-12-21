@@ -46,6 +46,8 @@ const projects = defineCollection({
         imagePosition: z.enum(["top", "top-left"]).default("top"),
         imageCorners: corners.default("all"),
         imageRadius: z.number().default(8),
+        /** Animated cover (src/components/motion): plays on hover, still frame otherwise. Replaces `image`. */
+        motion: z.enum(["abstract", "payit", "recurring", "thread"]).optional(),
       }),
 
       /** Present = shown on Home. Image overrides apply to the Home card only. */
@@ -71,7 +73,11 @@ const projects = defineCollection({
       showcase: z
         .object({
           /** phones: gradient panel of screens · image: one wide image · tiles: square illustrations */
-          kind: z.enum(["phones", "image", "tiles", "rtl-cards"]).default("phones"),
+          kind: z.enum(["phones", "image", "tiles", "rtl-cards", "motion"]).default("phones"),
+          /** motion: which animated cover to loop at the top of the case study */
+          motion: z.enum(["abstract", "payit", "recurring", "thread"]).optional(),
+          /** motion: screen-reader description of the animation */
+          label: z.string().optional(),
           /** phones: --showcase-<theme>(-border) · tiles: --color-card-<theme> */
           theme: z.string().optional(),
           /** image: inside border colour, --color-glow-<border> */

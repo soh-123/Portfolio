@@ -8,6 +8,7 @@
 import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 import Trail from "./trail/Trail.astro";
+import CoverMotion from "./motion/CoverMotion.astro";
 
 interface Props {
   project: CollectionEntry<"projects">;
@@ -31,7 +32,8 @@ const position = card.imagePosition === "top-left" ? "0% 0%" : "50% 0%";
   <div class="pcard__left">
     <p class="pcard__domain">{card.tag}</p>
     <div class:list={["pcard__media", { "is-gallery": card.gallery }]}>
-      {card.image && (
+      {card.motion && <CoverMotion name={card.motion} mode="hover" label={card.alt ?? ""} />}
+      {!card.motion && card.image && (
         <Image src={card.image} alt={card.alt ?? ""} width={1040} widths={[520, 1040]} sizes="(max-width: 767.98px) 100vw, 480px" class="pcard__img" />
       )}
       {card.gallery && card.gallery.map((g) => (

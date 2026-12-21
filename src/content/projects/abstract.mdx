@@ -4,40 +4,42 @@ order: 2
 card:
   tag: EdTech · Website & Design System
   title: Open edX Partner Website
-  summary: "A launched website and design system for Abstract Technology, an Open edX partner in Europe: six pages, light and dark themes, one set of documented components."
-  roles: ["Website design", "Design system", "Light & dark themes"]
-  image: ../../assets/projects/abstract/card.png
-  alt: Open edX partner website homepage for Abstract Technology on a desktop screen
+  summary: "Freelance: a design system built from scratch for Abstract Technology, an Open edX partner in Europe, then the website designed from it."
+  roles: ["Design system", "Website design", "Developer handoff"]
+  image: ../../assets/projects/abstract/cover.jpg
+  alt: "Animation: design system foundations become components, then the Abstract page in dark and light themes"
   background: abstract
   glow: sky
-  imagePosition: top-left
-home: { featured: true, order: 0, mobileOrder: 0, imageCorners: top, imageRadius: 12 }
-seoTitle: Abstract-Open edX partner website
-description: Website and design system for Abstract Technology, an Open edX partner in Europe.
+  imageCorners: top
+  imageRadius: 16
+  motion: abstract
+home: { featured: true, order: 0, mobileOrder: 0, imageCorners: top, imageRadius: 16 }
+seoTitle: "Abstract: a design system from scratch, then the website"
+description: "Freelance project for Abstract Technology, an Open edX partner in Europe: a design system built from scratch, then the website designed from it."
 
 template: chapters
-breadcrumb: ["Abstract Technology", "Open edX partner website", "Desktop and mobile"]
-statement: One set of components carries six pages, two themes and two screen sizes.
+breadcrumb: ["Freelance", "Abstract Technology", "Website and design system"]
+statement: A design system from scratch, then the website built from it.
 showcase:
-  kind: image
-  border: sky
-  aspect: 1.45
-  images:
-    - image: ../../assets/projects/abstract/showcase.png
-      alt: Abstract Technology website homepage
+  kind: motion
+  motion: abstract
+  aspect: 1.796
+  label: "Animation: the colour, type and spacing foundations appear, become buttons in each state, then the page is built from them and switches from dark to light. Book a call stays amber in both themes."
+  images: []
 impact:
   groups:
     - label: Ownership
       bullets:
-        - "**The website and its design system**: a landing page plus About, Pricing, Events, Blog and Contact."
-        - "**Light and dark, desktop and mobile**, all from one set of components."
+        - "**The design system, from a blank file**: colour, type, spacing, radius and components."
+        - "**The website designed from it**: six pages, light and dark, desktop and mobile."
     - label: Interaction & systems
       bullets:
-        - "**A page in the buyer’s order**: what you build, can we trust you, how hard is it to move."
-        - "**Color by role**: six roles with 50–900 scales, one type scale and 4/8 spacing."
+        - "**Colour by role**: Amber reserved for one action, Book a call."
+        - "**Reusable sections** that carry the client’s content across every page."
     - label: Collaboration
       bullets:
-        - "**Built for handoff**: every core component has spacing and anatomy specs for developers."
+        - "**Components the developers built from**, each with spacing and anatomy specs."
+        - "**Content organised the way the client wanted** it, page by page."
   outcome:
     - { label: Status, value: "Live", href: "https://abstract-technology.de/home" }
     - { label: Platform, value: "Website, light and dark" }
@@ -49,9 +51,9 @@ chapters:
   - id: action
     label: Action
     children:
-      - { id: landing, label: The landing page }
-      - { id: one-action, label: One action }
       - { id: foundations, label: Foundations }
+      - { id: components, label: Components }
+      - { id: content, label: Content }
       - { id: handoff, label: Handoff }
   - { id: result, label: Result }
   - { id: reflection, label: Reflection }
@@ -60,117 +62,132 @@ next:
   href: /projects/payit
 ---
 
-import whatWeBuild from "../../assets/projects/abstract/what-we-build.png";
-import colorScales from "../../assets/projects/abstract/color-scales.png";
-import typeScale from "../../assets/projects/abstract/type-scale.png";
-import spacingScale from "../../assets/projects/abstract/spacing-scale.png";
-import buttonVariants from "../../assets/projects/abstract/button-variants.png";
-import componentSpec from "../../assets/projects/abstract/component-spec.png";
+import heroDark from "../../assets/projects/abstract/hero-dark.jpg";
+import heroLight from "../../assets/projects/abstract/hero-light.jpg";
+import colors from "../../assets/projects/abstract/colors.png";
+import typography from "../../assets/projects/abstract/typography.png";
 
-<Chapter id="situation" nav="Situation" question="What was the problem?" title="A technical service, sold to people who aren’t technical.">
+<Chapter id="situation" nav="Situation" question="What was the problem?" title="A new website, and nothing to build it from.">
 
-Abstract Technology builds and hosts Open edX learning platforms for universities and companies across Europe.
+Abstract Technology builds and hosts Open edX learning platforms for universities and companies across Europe. They hired me as a freelancer for a new website.
 
-Their buyers are heads of digital learning and L&D teams. Before they book a call, they need answers to three questions.
+There was no design system to start from: no colour palette, no type choices, no components. Everything the website needed had to be decided first.
 
-<StepSequence label="What a buyer asks, in order" steps={["What exactly do you build?", "Can we trust you with our data?", "How painful is it to move?"]} />
+<InfoCards cards={[
+  { label: "01 · First", title: "The design system", text: "Colours, fonts, spacing, radius and components, decided and built from a blank file." },
+  { label: "02 · Then", title: "The website", text: "Six pages designed from those components, in light and dark, desktop and mobile." },
+  { label: "Throughout", title: "Content and handoff", text: "Organising the site’s content the way the client wanted, and specs the developers could build from." },
+]} />
 
 </Chapter>
 
-<Chapter id="task" nav="Task" question="What did I need to do?" title="Design the website and the design system behind it.">
+<Chapter id="task" nav="Task" question="What did I need to do?" title="Build the system first, then the pages.">
 
-I designed the landing page and five supporting pages. Instead of designing each page on its own, I set up the foundations first and built every page from them.
+The client asked for two things in order: create the design system for the website, then design the website with it.
+
+<StepSequence label="How the work was ordered" steps={["Foundations", "Components", "Sections", "Six pages", "Developers"]} />
 
 <FactPairs pairs={[
-  { label: "Pages", value: "Landing, About, Pricing, Events, Blog and Contact" },
-  { label: "Themes", value: "Light and dark" },
-  { label: "Screens", value: "Desktop and mobile" },
+  { label: "Role", value: "Freelance designer: design system and website" },
+  { label: "Pages", value: "Landing, About, Pricing, Events, Blog post and Contact" },
+  { label: "Themes and screens", value: "Light and dark · desktop and mobile" },
+  { label: "Tools", value: "Figma" },
 ]} />
 
 </Chapter>
 
-<Chapter id="action" nav="Action" question="How did I approach it?" title="Answer the buyer’s questions, then make every page agree.">
+<Chapter id="action" nav="Action" question="How did I approach it?" title="Decide the foundations, build the parts, then fill the pages.">
 
-<SubChapter id="landing" nav="The landing page" question="How is the landing page structured?" title="Each part of the page answers one question.">
+<SubChapter id="foundations" nav="Foundations" question="What did I decide first?" title="Colour, type, spacing and radius, from scratch.">
 
-Each part of the landing page answers one of the three questions, in the order a buyer asks.
+<DesignMove n="01" title="Colour by role">
 
-<DesignMove n="01" title="What do you build?">
+Six colours, each named by the job it does: Sky Blue for primary actions and links, Amber for the main call to action, Near Black for text, Slate as the anchor for dark surfaces, Ice for borders and Arctic White for backgrounds. Each one has a full scale from 50 to 950, plus Steel for borders and a neutral scale for surfaces.
 
-Three service cards, “Three things. Done properly.”: the Open edX platform, analytics and AI, and migration and support. Each has one short promise and one link.
+Naming colours by role is what made two themes possible: the role stays the same, only the shade changes.
 
-<CaseFigure wide tag="Landing page" caption="The “What we build” section, with three service cards." images={[
-  { src: whatWeBuild, alt: "The “What we build” section of the landing page, with three service cards" },
+<CaseFigure wide frame tag="Colour" caption="The six colour roles and their scales, 50 to 950." images={[
+  { src: colors, alt: "Abstract colour palette: Sky Blue, Amber, Near Black, Slate, Ice and Arctic White, each with a scale from 50 to 950" },
 ]} />
 
 </DesignMove>
 
-<DesignMove n="02" title="Can we trust you?">
-
-The Open edX certified partner badge sits in the hero. It is followed by GDPR-compliant EU hosting, “your code, your data, your infrastructure”, and testimonials from institutions.
-
-</DesignMove>
-
-<DesignMove n="03" title="How hard is it to move?">
-
-The migration card names Moodle, Canvas and Blackboard directly. An FAQ and a four-step “From brief to go-live” process close the page.
-
-</DesignMove>
-
-</SubChapter>
-
-<SubChapter id="one-action" nav="One action" question="What should stand out?" title="One action, one color.">
-
-<DesignMove n="04" title="Amber only for Book a call">
+<DesignMove n="02" title="One action, one colour">
 
 Amber is used for one thing only: Book a call. Everything else uses Sky Blue or neutral Slate, so wherever a visitor is on the page, the next step is the most visible thing on screen.
 
 </DesignMove>
 
-The same call to action closes the page for people who read everything first.
+<DesignMove n="03" title="Two families, one type scale">
+
+Clash Display for headlines, Montserrat for everything else. Both share one scale, from Display 2xl (72px) down to Text xs (12px), in four weights, so a heading and a label can switch family without changing the size logic.
+
+<CaseFigure wide frame tag="Type" caption="Clash Display and Montserrat on one shared scale." images={[
+  { src: typography, alt: "Type scale with Clash Display and Montserrat from Display 2xl to Text xs, in regular, medium, semibold and bold" },
+]} />
+
+</DesignMove>
+
+<DesignMove n="04" title="Spacing and radius">
+
+Two short rules that every component follows.
+
+<InfoCards cols={2} cards={[
+  { label: "Spacing", title: "Multiples of 4, prefer 8", text: "From 4px up to 128px. Every padding and gap in the components comes from this list." },
+  { label: "Radius", title: "Five steps", text: "0, 4, 10, 20 and 30px, from sharp edges to the fully rounded buttons." },
+]} />
+
+</DesignMove>
 
 </SubChapter>
 
-<SubChapter id="foundations" nav="Foundations" question="What holds six pages together?" title="Foundations first, then every page.">
+<SubChapter id="components" nav="Components" question="What did the developers build?" title="Components with every state, in both themes.">
 
-<DesignMove n="05" title="Color by role">
+<DesignMove n="05" title="Buttons first">
 
-Six roles, each with a full 50–900 scale: Sky Blue for primary actions and links, Amber for the main call to action, Slate for text and dark surfaces, Steel and Ice for borders, and a neutral scale for backgrounds.
+The button set the pattern for everything else: one component with all its options, and every state in light and dark.
 
-Naming colors by role keeps both themes consistent: the role stays the same, only the value changes.
+<ChipRow label="Button options" items={["Default", "CTA", "Secondary", "3 sizes", "Text only", "Icon left", "Icon right", "Both icons", "Icon only", "Hover", "Disabled"]} />
 
-<CaseFigure wide tag="Color" caption="Color scales for each role, from 50 to 900." images={[
-  { src: colorScales, alt: "Color scales for each color role, from 50 to 900" },
+</DesignMove>
+
+<DesignMove n="06" title="Then the rest of the site">
+
+The same approach for the parts every page uses. These are the components the developers built the site from.
+
+<ChipRow label="Core components" items={["Navigation", "Links", "Service cards", "Event cards", "Category pills", "Testimonials", "Form fields", "Footer"]} />
+
+</DesignMove>
+
+</SubChapter>
+
+<SubChapter id="content" nav="Content" question="How is the content organised?" title="The client’s content, arranged in reusable sections.">
+
+<DesignMove n="07" title="Sections, not one-off layouts">
+
+I organised the website and its content the way the client wanted it. Rather than designing each page from scratch, I built a small set of sections from the components, and arranged each page from them.
+
+<ChipRow label="Reusable sections" items={["Hero", "Text and image", "Content with pills", "What we build", "Video", "Events", "Testimonials", "Need a solution?"]} />
+
+</DesignMove>
+
+<DesignMove n="08" title="Six pages from the same parts">
+
+<InfoCards cards={[
+  { label: "Main", title: "Landing page", text: "What Abstract builds, why to trust them, events and testimonials, ending on Book a call." },
+  { label: "Company", title: "About · Pricing · Events", text: "The same sections, carrying different content." },
+  { label: "Reading and contact", title: "Blog post · Contact", text: "Long-form reading and a form, built from the same type scale and fields." },
 ]} />
 
 </DesignMove>
 
-<DesignMove n="06" title="Two families, one type scale">
+<DesignMove n="09" title="Light and dark from one set">
 
-Clash Display for headlines and Montserrat for everything else. Both run from Display 2xl down to Text xs in four weights, so a heading and a label can switch family without changing the size logic.
+Because colours are named by role, every page exists in both themes without redesigning anything.
 
-<CaseFigure wide tag="Type" caption="The shared type scale, Clash Display and Montserrat." images={[
-  { src: typeScale, alt: "Type scale with Clash Display and Montserrat" },
-]} />
-
-</DesignMove>
-
-<DesignMove n="07" title="Spacing in fours, preferring eight">
-
-Multiples of 4, preferring 8, from 4 to 128px. Every padding and gap in the components comes from this list.
-
-<CaseFigure wide tag="Spacing" caption="The spacing scale, 4 to 128px." images={[
-  { src: spacingScale, alt: "Spacing scale from 4 to 128px" },
-]} />
-
-</DesignMove>
-
-<DesignMove n="08" title="Components with every state">
-
-Buttons come in default, CTA and secondary styles, three sizes, four icon positions and an icon-only version. Each has hover and disabled states in light and dark, and navigation, service cards, event cards, category pills and testimonials follow the same pattern.
-
-<CaseFigure wide tag="Components" caption="Button styles, sizes and icon positions." images={[
-  { src: buttonVariants, alt: "Button variants: styles, sizes and icon positions" },
+<CaseFigure wide tag="Light and dark" caption="The landing page hero in both themes, from the same components." images={[
+  { src: heroDark, alt: "Abstract website hero in the dark theme with Book a call in amber" },
+  { src: heroLight, alt: "Abstract website hero in the light theme with Book a call in amber" },
 ]} />
 
 </DesignMove>
@@ -179,15 +196,11 @@ Buttons come in default, CTA and secondary styles, three sizes, four icon positi
 
 <SubChapter id="handoff" nav="Handoff" question="How do developers build it?" title="Every core component comes with its own spec.">
 
-A design system only helps if developers can build from it without guessing.
+A design system only helps if developers can build from it without guessing, so every core component has two views.
 
-<FactPairs pairs={[
-  { label: "Spacing view", value: "Marks every padding, gap and width, and which sizes are fixed or hug their content" },
-  { label: "Anatomy view", value: "Numbers each part, with its font, size, line height and component properties" },
-]} />
-
-<CaseFigure wide frame tag="Spec" caption="A component spec, with spacing and anatomy." images={[
-  { src: componentSpec, alt: "Component spec showing spacing and anatomy" },
+<InfoCards cols={2} cards={[
+  { label: "Spacing view", title: "Every measurement", text: "Every padding, gap and width marked, and which sizes are fixed or hug their content." },
+  { label: "Anatomy view", title: "Every part", text: "Each part numbered, with its font, size, line height and component properties." },
 ]} />
 
 This is the part of the work closest to my engineering background: writing the instructions, not only drawing the screen.
@@ -198,15 +211,15 @@ This is the part of the work closest to my engineering background: writing the i
 
 <Chapter id="result" nav="Result" question="Where did it land?" title="Launched and live at abstract-technology.de.">
 
-Every core component ships with spacing and anatomy specs, so developers build from the spec instead of guessing from the mockup. See it at [abstract-technology.de](https://abstract-technology.de/home).
+The design system and the six pages went to the developers, who built the site from the components and their specs. The website is live at [abstract-technology.de](https://abstract-technology.de/home).
 
 </Chapter>
 
-<Chapter id="reflection" nav="Reflection" question="What did I learn?" title="Most of the work was making many screens agree.">
+<Chapter id="reflection" nav="Reflection" question="What did this project show?" title="Building the system first made the pages faster.">
 
 <LearningCards cards={[
-  { title: "Make screens agree", text: "This project was less about inventing new screens and more about making many screens agree with each other." },
-  { title: "Foundations first", text: "Setting up the foundations first is what made six pages, two themes and two screen sizes manageable in two months." },
+  { title: "System before screens", text: "Once colour, type and spacing were decided, each new page was an arrangement of existing sections, not a new design." },
+  { title: "Two themes for one effort", text: "Naming colours by role meant the dark theme came from the same components as the light one." },
 ]} />
 
 </Chapter>
