@@ -1,17 +1,82 @@
-.theme-toggle {
-  width: 36px;
-  height: 36px;
+/* Light/dark switch: pill track, sun left, moon right, knob springs across */
+.theme-switch {
+  --track-w: 46px;
+  --track-h: 26px;
+  --knob: 20px;
+  --inset: 2px;
+  position: relative;
   flex: none;
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--radius-round);
-  border: 1px solid var(--color-border-card);
-  color: var(--color-text-primary);
-  background: transparent;
-  transition: border-color var(--duration-fast) ease, color var(--duration-fast) ease;
+  padding: 0;
+  border-radius: var(--radius-pill);
+  color: var(--color-text);
+  cursor: pointer;
 }
-.theme-toggle:hover { color: var(--color-text-strong); }
-.theme-toggle__icon--sun { display: none; }
-:root[data-theme="dark"] .theme-toggle__icon--sun { display: block; }
-:root[data-theme="dark"] .theme-toggle__icon--moon { display: none; }
+/* 44px tap target without changing the drawn size */
+.theme-switch::after { content: ""; position: absolute; inset: -9px -2px; }
+
+.theme-switch__track {
+  position: relative;
+  display: block;
+  width: var(--track-w);
+  height: var(--track-h);
+  border-radius: inherit;
+  border: 1px solid var(--color-border-card);
+  background: var(--color-surface-pill);
+  transition: border-color var(--duration-fast) ease, background-color var(--duration-base) var(--ease-out);
+}
+.theme-switch:hover .theme-switch__track { border-color: var(--color-text-soft); }
+
+/* Faint marks at each end: show where the knob will go */
+.theme-switch__mark {
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  translate: 0 -50%;
+  color: var(--color-text-soft);
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+.theme-switch__mark--sun { left: 6px; }
+.theme-switch__mark--moon { right: 6px; }
+
+.theme-switch__knob {
+  position: absolute;
+  top: calc(50% - var(--knob) / 2);
+  left: var(--inset);
+  width: var(--knob);
+  height: var(--knob);
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-round);
+  background: var(--color-text);
+  color: var(--color-surface-page);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.18);
+  transition: transform var(--duration-spring) var(--ease-spring);
+}
+.theme-switch__icon {
+  grid-area: 1 / 1;
+  width: 12px;
+  height: 12px;
+  transition: opacity var(--duration-base) var(--ease-out), rotate var(--duration-spring) var(--ease-spring), scale var(--duration-spring) var(--ease-spring);
+}
+.theme-switch__icon--moon { opacity: 0; rotate: -90deg; scale: 0.5; }
+
+/* Light: knob on the sun (left), moon mark visible on the right */
+.theme-switch__mark--sun { opacity: 0; }
+
+/* Dark: knob slides to the moon, its icon turns from sun to moon */
+:root[data-theme="dark"] .theme-switch__knob { transform: translateX(calc(var(--track-w) - var(--knob) - var(--inset) * 2 - 2px)); }
+:root[data-theme="dark"] .theme-switch__icon--sun { opacity: 0; rotate: 90deg; scale: 0.5; }
+:root[data-theme="dark"] .theme-switch__icon--moon { opacity: 1; rotate: 0deg; scale: 1; }
+:root[data-theme="dark"] .theme-switch__mark--sun { opacity: 1; }
+:root[data-theme="dark"] .theme-switch__mark--moon { opacity: 0; }
+
+.theme-switch:active .theme-switch__knob { scale: 0.92; }
+
+/* Page cross-fade (view transitions) */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.35s; animation-timing-function: var(--ease-out); }
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-switch__knob, .theme-switch__icon, .theme-switch__mark { transition: none; }
+}
