@@ -1,0 +1,30 @@
+---
+/** Small cards with an optional mono label, a title and one or two sentences (2–4 per row). */
+interface Props { cards: { label?: string; title: string; text: string }[]; cols?: 2 | 3 }
+const { cards, cols = 3 } = Astro.props;
+---
+<ul class:list={["info", `info--${cols}`]} role="list">
+  {cards.map((c) => (
+    <li class="info__card">
+      {c.label && <p class="t-label info__label">{c.label}</p>}
+      <p class="t-title">{c.title}</p>
+      <p class="t-body info__text">{c.text}</p>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .info { list-style: none; padding: 0; display: grid; gap: var(--space-5); }
+  .info--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .info--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .info__card {
+    display: flex; flex-direction: column; gap: var(--space-3);
+    padding: var(--space-7);
+    background: var(--color-surface-card);
+    box-shadow: inset 0 0 0 1px var(--color-border-card);
+    border-radius: var(--radius-md);
+  }
+  .info__label { color: var(--color-accent-violet, var(--color-text-soft)); }
+  .info__text { color: var(--color-text-soft); }
+  @media (max-width: 809.98px) { .info--3, .info--2 { grid-template-columns: minmax(0, 1fr); } }
+</style>

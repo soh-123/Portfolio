@@ -11,6 +11,9 @@ import FactPairs from "../../components/case/FactPairs.astro";
 import PairedCards from "../../components/case/PairedCards.astro";
 import StepSequence from "../../components/case/StepSequence.astro";
 import LearningCards from "../../components/case/LearningCards.astro";
+import InfoCards from "../../components/case/InfoCards.astro";
+import ChipRow from "../../components/case/ChipRow.astro";
+import MixedText from "../../components/case/MixedText.astro";
 import CaseSection from "../../components/case-study/CaseSection.astro";
 import ImageRow from "../../components/case-study/ImageRow.astro";
 import P from "../../components/case-study/P.astro";
@@ -42,7 +45,7 @@ const Layout = project.data.template === "chapters" ? CaseTemplateLayout : CaseS
     components={{
       p: P, h4: H4, ul: UL, a: A,
       CaseSection, ImageRow, Rich, Gap, Figure, MediaRow, Group, Grid, Split, QuoteCards, Gallery,
-      Chapter, SubChapter, Decision, DecisionBlock: Decision, DesignMove, CaseFigure, FactPairs, PairedCards, StepSequence, LearningCards,
+      Chapter, SubChapter, Decision, DecisionBlock: Decision, DesignMove, CaseFigure, FactPairs, PairedCards, StepSequence, LearningCards, InfoCards, ChipRow, MixedText,
     }}
   />
 </Layout>

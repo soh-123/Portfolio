@@ -71,7 +71,7 @@ const projects = defineCollection({
       showcase: z
         .object({
           /** phones: gradient panel of screens · image: one wide image · tiles: square illustrations */
-          kind: z.enum(["phones", "image", "tiles"]).default("phones"),
+          kind: z.enum(["phones", "image", "tiles", "rtl-cards"]).default("phones"),
           /** phones: --showcase-<theme>(-border) · tiles: --color-card-<theme> */
           theme: z.string().optional(),
           /** image: inside border colour, --color-glow-<border> */

@@ -1,0 +1,79 @@
+---
+/**
+ * PayIt hero (rebuilt from the Framer frame): the virtual card screen in English,
+ * left to right, beside the same screen in Arabic, mirrored right to left.
+ * Amounts and the card number keep reading left to right inside the Arabic screen.
+ */
+const en = { lang: "en", dir: "ltr", label: "English · left to right", back: "←", title: "Virtual card", rows: [["Monthly limit", "AED 2,000.00"], ["Daily limit", "AED 500.00"]], block: "Block card", go: "→" };
+const ar = { lang: "ar", dir: "rtl", label: "العربية · من اليمين إلى اليسار", back: "→", title: "البطاقة الافتراضية", rows: [["الحد الشهري", "AED 2,000.00"], ["الحد اليومي", "AED 500.00"]], block: "حظر البطاقة", go: "←" };
+---
+<div class="rtlh" role="img" aria-label="The payit virtual card screen in English, left to right, and the same screen in Arabic, mirrored right to left">
+  {[en, ar].map((s, i) => (
+    <>
+      {i === 1 && <span class="rtlh__swap" aria-hidden="true">⇄</span>}
+      <div class="rtlh__col" aria-hidden="true">
+        <p class="rtlh__label" lang={s.lang} dir={s.dir}>{s.label}</p>
+        <div class="rtlh__phone" lang={s.lang} dir={s.dir}>
+          <p class="rtlh__head"><span>{s.back}</span> {s.title}</p>
+          <div class="rtlh__card">
+            <span class="rtlh__brand">payit</span>
+            <bdi dir="ltr" class="rtlh__num">•••• 4417</bdi>
+          </div>
+          {s.rows.map(([k, v]) => (
+            <p class="rtlh__row"><span>{k}</span><bdi dir="ltr" class="rtlh__amt">{v}</bdi></p>
+          ))}
+          <p class="rtlh__row"><span>{s.block}</span><span class="rtlh__go">{s.go}</span></p>
+        </div>
+      </div>
+    </>
+  ))}
+</div>
+
+<style>
+  .rtlh {
+    position: relative;
+    display: flex; justify-content: center; align-items: flex-end; gap: clamp(16px, 4vw, 40px);
+    padding: clamp(28px, 5vw, 48px) 24px 0;
+    background: var(--showcase-payit);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    color: rgb(255 255 255);
+  }
+  .rtlh::after { content: ""; position: absolute; inset: 0; border: 3px solid var(--showcase-payit-border); border-radius: inherit; pointer-events: none; }
+  .rtlh__col { display: flex; flex-direction: column; align-items: center; gap: 14px; width: min(260px, 40%); }
+  .rtlh__label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.04em; opacity: 0.8; white-space: nowrap; }
+  .rtlh__label[lang="ar"] { font-family: var(--font-body); font-size: 12px; letter-spacing: 0; }
+  .rtlh__phone {
+    width: 100%;
+    display: flex; flex-direction: column; gap: 10px;
+    padding: 16px 14px 18px;
+    background: rgb(250 248 255); color: rgb(30 20 50);
+    border-radius: 22px 22px 0 0;
+    font-family: var(--font-body); font-size: 12px;
+  }
+  .rtlh__head { display: flex; gap: 6px; font-weight: var(--weight-medium); font-size: 13px; }
+  .rtlh__card {
+    display: flex; flex-direction: column; justify-content: space-between;
+    aspect-ratio: 1.9; padding: 12px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgb(92 40 170), rgb(150 100 230));
+    color: rgb(255 255 255);
+  }
+  .rtlh__brand { font-weight: var(--weight-medium); }
+  .rtlh__num { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.06em; align-self: flex-start; }
+  [dir="rtl"] .rtlh__num { align-self: flex-end; }
+  .rtlh__row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .rtlh__amt { font-family: var(--font-mono); font-size: 10.5px; color: rgb(90 80 110); }
+  .rtlh__go { color: rgb(90 80 110); }
+  .rtlh__swap { align-self: center; font-size: 26px; opacity: 0.9; }
+  @media (max-width: 809.98px) {
+    .rtlh { gap: 10px; padding-inline: 12px; }
+    .rtlh__col { width: 44%; }
+    .rtlh__label { font-size: 9px; white-space: normal; text-align: center; }
+    .rtlh__label[lang="ar"] { font-family: var(--font-body); font-size: 12px; letter-spacing: 0; }
+  .rtlh__phone { padding: 12px 10px 14px; font-size: 10.5px; border-radius: 16px 16px 0 0; }
+    .rtlh__head { font-size: 11px; }
+    .rtlh__amt { font-size: 9px; }
+    .rtlh__swap { font-size: 18px; }
+  }
+</style>

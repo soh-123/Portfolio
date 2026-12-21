@@ -7,9 +7,10 @@
  */
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
+import PayitRtlHero from "./PayitRtlHero.astro";
 
 interface Props {
-  kind?: "phones" | "image" | "tiles";
+  kind?: "phones" | "image" | "tiles" | "rtl-cards";
   theme?: string;
   border?: string;
   aspect?: number;
@@ -32,6 +33,7 @@ const max = (img: ImageMetadata, n: number) => Math.min(n, img.width);
       <Image src={first.image} alt={first.alt} width={max(first.image, 2032)} widths={[480, 1016, max(first.image, 2032)]} sizes="(max-width: 809.98px) 100vw, 1016px" class="showcase__img" loading="eager" fetchpriority="high" />
     </div>
   )}
+  {kind === "rtl-cards" && <PayitRtlHero />}
   {kind === "tiles" && (
     <div class="showcase showcase--tiles" style={`--sc-bg: var(--color-card-${theme})`}>
       {images.map((f, i) => (

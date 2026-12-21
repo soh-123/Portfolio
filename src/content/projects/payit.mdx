@@ -1,15 +1,15 @@
 ---
-title: Family Wallet for Kids
-seoTitle: PayIt Junior-Family wallet
-description: Parent and child flows for a family wallet inside the payit app.
+title: Arabic Localisation & Virtual Card
+seoTitle: "payit: Arabic localisation and the virtual card"
+description: "payit by FAB: localising the app from English to Arabic, then co-designing the virtual card, now live in the app."
 order: 1
 card:
   tag: Fintech · UX
-  title: Family Wallet for Kids
-  summary: "payit Junior: parent and child flows for a family wallet, with prepaid cards, spending limits, tasks and savings goals."
-  roles: ["Interaction design", "Flows & states", "Specs & handoff"]
+  title: Arabic Localisation & Virtual Card
+  summary: "payit by FAB: localising the app from English to Arabic, then co-designing the virtual card, now live in the app."
+  roles: ["UX design", "Arabic localisation", "Virtual card"]
   image: ../../assets/projects/payit/card.png
-  alt: payit Junior parent app home screen with balance and quick actions
+  alt: payit wallet app home screen on a phone
   background: payit
   glow: mint
   imageCorners: top
@@ -17,46 +17,37 @@ card:
 home: { order: 1, mobileOrder: 4 }
 
 template: chapters
-breadcrumb: ["First Abu Dhabi Bank (FAB)", "Family wallet", "payit app"]
-statement: One wallet, two very different users.
+breadcrumb: ["Fintech", "Digital wallet", "First Abu Dhabi Bank (FAB)"]
+statement: "payit: Arabic localisation and the virtual card"
 showcase:
-  theme: payit
-  images:
-    - image: ../../assets/projects/payit/parent-home.png
-      alt: payit Junior parent home screen
-    - image: ../../assets/projects/payit/child-home.png
-      alt: payit Junior child home screen
-    - image: ../../assets/projects/payit/child-wallet-parent-view.png
-      alt: A child’s wallet as the parent sees it
+  kind: rtl-cards
+  images: []
 impact:
   groups:
     - label: Ownership
       bullets:
-        - "**Both sides of the family wallet**: the parent app and the child app, as UX Designer at FAB."
-        - "**Onboarding to savings**: family linking, cards and limits, money requests, tasks and Buckits."
+        - "**Arabic localisation**: the payit app from English to Arabic, every screen mirrored."
     - label: Interaction & systems
       bullets:
-        - "**Two sides of every action**: each request, limit and task designed for parent and child at once."
-        - "**States, not just screens**: the rules for requests, cards and each step sit next to the screens."
+        - "**Rules for right to left**: what mirrors, what keeps reading left to right, which icons flip."
+        - "**The life of a card**: request, limits, block and replace."
     - label: Collaboration
       bullets:
-        - "**Review feedback** cut the Tasks setup down to a few taps."
-        - "**Handed over to development**, then supported the team after launch."
+        - "**Co-designed the virtual card** with a second designer."
+        - "**The developers’ go-to for Arabic**: copy and right-to-left layouts in the build."
   outcome:
-    - { label: Status, value: "Handed over to development" }
-    - { label: Platform, value: "payit app, parent and child" }
-    - { label: Timeline, value: "Tight pre-launch" }
-    - { label: Handoff, value: "Post-launch support" }
+    - { label: Status, value: "Virtual card live, used by customers" }
+    - { label: Platform, value: "payit app, English and Arabic" }
+    - { label: Handoff, value: "Support through the build" }
 chapters:
   - { id: situation, label: Situation }
   - { id: task, label: Task }
   - id: action
     label: Action
     children:
-      - { id: linking, label: Linking a family }
-      - { id: control, label: Parent controls }
-      - { id: states, label: States }
-      - { id: learning, label: Learning money }
+      - { id: localisation, label: Localisation }
+      - { id: virtual-card, label: Virtual card }
+      - { id: build, label: In the build }
   - { id: result, label: Result }
   - { id: reflection, label: Reflection }
 next:
@@ -64,142 +55,107 @@ next:
   href: /projects/thread
 ---
 
-import parentHome from "../../assets/projects/payit/parent-home.png";
-import childHome from "../../assets/projects/payit/child-home.png";
-import familyRequest from "../../assets/projects/payit/family-request.png";
-import childWallet from "../../assets/projects/payit/child-wallet-parent-view.png";
-import tasks from "../../assets/projects/payit/tasks.png";
-import createBuckit from "../../assets/projects/payit/create-buckit.png";
-import whatToDo from "../../assets/projects/payit/what-to-do-today.png";
+import replaceReason from "../../assets/projects/payit/replace-reason.png";
 
-<Chapter id="situation" nav="Situation" question="What was the problem?" title="Every action in a family wallet has two sides.">
+<Chapter id="situation" nav="Situation" question="What was the problem?" title="Two projects, one wallet.">
 
-payit Junior adds a family layer to the payit wallet. Parents link their children’s accounts, give them a prepaid card, pay pocket money and set limits. Kids learn to manage money through tasks and savings goals.
+payit had to work for Arabic speakers in their own language, and customers needed a card they could use online and add to their phone wallet.
 
-<PairedCards
-  left={{ label: "Parent", text: "Needs control and visibility over their children’s money." }}
-  right={{ label: "Child", text: "Needs enough freedom to actually build money habits." }}
-/>
+I joined payit for two pieces of work. First, the Arabic version of the app. Once that was done, I moved to the virtual card, designed alongside a second designer.
 
-A child asking for money is a notification for a parent. A parent changing a card limit changes what a child can do at the till.
-
-<CaseFigure frame panel="payit" tag="Parent and child" caption="The parent home and the child home." images={[
-  { src: parentHome, alt: "payit Junior parent home screen" },
-  { src: childHome, alt: "payit Junior child home screen" },
+<InfoCards cards={[
+  { label: "01 · First project", title: "Arabic localisation", text: "Taking the payit app from English to Arabic, with every screen mirrored for right-to-left reading." },
+  { label: "02 · Second project", title: "Virtual card", text: "Designed with a second designer: request a card, set limits, block it and replace its details. Live in the app." },
+  { label: "Throughout", title: "Arabic support for developers", text: "As almost the only Arabic speaker on the team, I helped developers get Arabic copy and layouts right in the build." },
 ]} />
 
 </Chapter>
 
-<Chapter id="task" nav="Task" question="What did I need to do?" title="Design the parent app and the child app as one system, not two.">
+<Chapter id="task" nav="Task" question="What did I need to do?" title="Bring payit to Arabic speakers, then design the virtual card.">
 
-Design both sides of the family wallet, plus every state that connects them.
+Localised the app from English to Arabic, co-designed the virtual card flows with another designer (request, limits, block, replace), and supported developers with Arabic copy and right-to-left layouts.
 
-<FactPairs pairs={[
-  { label: "In the kids’ app", value: "Merchant payments, bill payments, tasks, Buckits, spend analysis, cash out, money requests, promo codes and split bills" },
-  { label: "Limits built in", value: "A monthly spending cap and capped cash withdrawals" },
-]} />
+Because I was almost the only Arabic speaker on the team, a third role grew around both: helping developers get the Arabic right.
 
 </Chapter>
 
-<Chapter id="action" nav="Action" question="How did I approach it?" title="Two sides of every action.">
+<Chapter id="action" nav="Action" question="How did I approach it?" title="Mirror the layout, design the card, stay close to the build.">
 
-<SubChapter id="linking" nav="Linking a family" question="How does a family connect?" title="Linking a family works from either side.">
+<SubChapter id="localisation" nav="Localisation" question="What changes in Arabic?" title="Localisation is more than translation.">
 
-<DesignMove n="01" title="One request, from either side">
+<DesignMove n="01" title="The whole layout changes direction">
 
-A parent can invite a child, or a child can invite a parent. Both end in the same moment: a clear request the other person confirms or ignores. What they’re agreeing to is spelled out before they tap.
+Arabic reads right to left, so every screen had to be mirrored, not just translated. The goal: an Arabic speaker should feel the app was designed for them, not converted for them.
 
-<StepSequence label="Family linking" steps={["A parent or a child invites", "The other gets a clear request", "They confirm or ignore it"]} />
+</DesignMove>
 
-<CaseFigure panel="payit" tag="State" caption="The request to join the family." note="either side can start" images={[
-  { src: familyRequest, alt: "Request to join the family screen" },
+<DesignMove n="02" title="What flips, and what doesn’t">
+
+Mirroring has rules, and most of the decisions sit in the exceptions.
+
+<InfoCards cols={2} cards={[
+  { label: "Mirrors", title: "Layout and navigation", text: "Screen layout, back arrows, progress and swipe direction move to the other side." },
+  { label: "Stays left to right", title: "Numbers and amounts", text: "Amounts like AED 2,000.00, card numbers and phone numbers keep their direction inside Arabic text." },
+  { label: "Icons", title: "Flip only what points", text: "Arrows and chevrons flip. Objects such as cards, locks, clocks and checkmarks stay as they are." },
+  { label: "Typography", title: "Arabic needs its own settings", text: "More line height, and room for labels that grow or shrink once translated." },
 ]} />
+
+</DesignMove>
+
+<DesignMove n="03" title="Where it gets tricky: mixed text">
+
+One Arabic sentence can hold an English brand name, an amount and a card number. Each part keeps its own direction, and the layout has to hold them together without the order breaking.
+
+<MixedText tag="Mixed text" parts={["تم إرسال ", { ltr: "AED 500.00" }, " إلى بطاقة ", { ltr: "payit" }, " المنتهية بـ ", { ltr: "4417" }]} caption="“AED 500.00 sent to the payit card ending 4417” · Arabic reads right to left; purple parts keep reading left to right" />
 
 </DesignMove>
 
 </SubChapter>
 
-<SubChapter id="control" nav="Parent controls" question="How much control do parents get?" title="Control without micromanaging.">
+<SubChapter id="virtual-card" nav="Virtual card" question="What does the card need to do?" title="Designing the virtual card.">
 
-<DesignMove n="02" title="One wallet view per child">
+With a second designer, I worked on the virtual card: a card that lives in the app, for shopping online and paying with phone wallets. The flows cover the full life of a card: requesting it, setting limits, blocking it when something feels wrong, and replacing its details.
 
-From the parent’s side, each child gets their own wallet view: add money, see requests, tasks and Buckits. Card settings let the parent change limits, block or unblock, replace or terminate the card.
+<StepSequence label="The life of a card" steps={["Request", "Active", "Blocked", "Active"]} />
 
-<FactPairs pairs={[
-  { label: "If a card is terminated", value: "The child’s balance goes back to the parent’s wallet" },
+<StepSequence steps={["Active", "Replace details", "Active · new details"]} />
+
+Blocking is temporary and reversible; replacing gives the card new details when they might be compromised.
+
+<ChipRow label="What a cardholder controls" items={["Monthly limit", "Daily limit", "Online transactions on/off", "Cash out on/off"]} />
+
+<CaseFigure maxWidth={240} frame tag="Replace details" caption="Replacing a card starts with one question: what went wrong?" images={[
+  { src: replaceReason, alt: "payit virtual card replacement screen asking what went wrong" },
 ]} />
-
-<CaseFigure panel="payit" tag="Parent app" caption="A child’s wallet as the parent sees it." note="one view per child" images={[
-  { src: childWallet, alt: "A child’s wallet as the parent sees it" },
-]} />
-
-</DesignMove>
 
 </SubChapter>
 
-<SubChapter id="states" nav="States" question="What happens between the screens?" title="States, not just screens.">
+<SubChapter id="build" nav="In the build" question="What happened in development?" title="The Arabic speaker in the room.">
 
-<DesignMove n="03" title="Rules next to the screens">
+Because I was almost the only Arabic speaker on the team, I supported developers through both projects: reviewing Arabic copy, checking how right-to-left screens behaved in the build, and answering questions as they implemented.
 
-Most of the work lived in the rules between screens. I noted those rules next to the screens: for example, a pending request stays visible but isn’t tappable until it’s accepted.
-
-<FactPairs pairs={[
-  { label: "Requests", value: "Pending, accepted or declined" },
-  { label: "Cards", value: "Requested, active, blocked or replaced" },
-  { label: "At each step", value: "Who gets notified" },
+<InfoCards cards={[
+  { label: "01", title: "Arabic copy", text: "Checking that strings read naturally, not like a translation." },
+  { label: "02", title: "Right-to-left in the build", text: "Spotting what didn’t mirror, or mirrored when it shouldn’t." },
+  { label: "03", title: "Questions as they built", text: "Being the quick answer when a label, number or icon looked wrong." },
 ]} />
-
-</DesignMove>
-
-</SubChapter>
-
-<SubChapter id="learning" nav="Learning money" question="How do kids learn with it?" title="Learning money, not just spending it.">
-
-Two features turn the wallet into a place to practise.
-
-<DesignMove n="04" title="Tasks with a reward">
-
-Parents set chores with a reward, paid to the child’s wallet, into a Buckit, or toward a game subscription.
-
-<DecisionBlock
-  options="A longer task setup with a start date, an “active task” switch and a notification setting, or the first, shorter version"
-  chose="The first, shorter version"
-  because="Review feedback pushed the setup back, so a parent could create a chore and its reward in a few taps"
-/>
-
-<CaseFigure panel="payit" tag="Child app" caption="Tasks." images={[
-  { src: tasks, alt: "Tasks screen" },
-]} />
-
-</DesignMove>
-
-<DesignMove n="05" title="Buckits for saving">
-
-Buckits let kids set money aside for a goal, give it a name and a size, and invite others to contribute.
-
-<CaseFigure panel="payit" tag="Child app" caption="Creating a Buckit, and “What do you want to do today?”" images={[
-  { src: createBuckit, alt: "Create a Buckit screen" },
-  { src: whatToDo, alt: "“What do you want to do today?” screen" },
-]} />
-
-</DesignMove>
 
 </SubChapter>
 
 </Chapter>
 
-<Chapter id="result" nav="Result" question="Where did it land?" title="Designed under a tight pre-launch timeline and handed over to development.">
+<Chapter id="result" nav="Result" question="Where did it land?" title="The virtual card is live, and used by customers.">
 
-I then supported the team through the post-launch maintenance phase.
+The virtual card is live in the payit app and used by customers. Both projects went to development with my support through the build.
 
 </Chapter>
 
-<Chapter id="reflection" nav="Reflection" question="What would I do differently?" title="Designing for a parent and a child at once meant thinking in pairs.">
+<Chapter id="reflection" nav="Reflection" question="What did I learn?" title="Right to left is a layout decision, not a translation task.">
 
 <LearningCards cards={[
-  { title: "Think in pairs", text: "Every screen on one side needed its counterpart on the other. The hardest decisions sat in the gap between them, like what a child sees while a request is still pending." },
-  { title: "Keep the setup short", text: "Review feedback pushed the Tasks setup back towards the first version. Dropping the start date, the “active task” switch and the notification setting meant a chore and its reward took a few taps." },
-  { title: "Map shared states first", text: "If I did it again, I’d map the shared states between both apps first, before drawing any screens." },
+  { title: "Language in design", text: "Localising payit changed how I see language in design. Right to left is a layout decision, not a translation task." },
+  { title: "The edge cases", text: "The real work sits in the edge cases: numbers, icons and mixed text." },
+  { title: "Close to the build", text: "Being the team’s Arabic speaker also showed me how much a designer can catch by staying close to the build." },
 ]} />
 
 </Chapter>

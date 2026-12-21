@@ -1,0 +1,29 @@
+---
+/**
+ * One Arabic sentence holding left-to-right parts (amount, brand, card number).
+ * parts: plain strings are Arabic; { ltr } marks a part that keeps reading left to right.
+ */
+interface Props { parts: (string | { ltr: string })[]; caption: string; tag?: string }
+const { parts, caption, tag } = Astro.props;
+---
+<figure class="mixed">
+  <p class="mixed__line" lang="ar" dir="rtl">
+    {parts.map((p) => typeof p === "string" ? p : <bdi dir="ltr" class="mixed__ltr">{p.ltr}</bdi>)}
+  </p>
+  <figcaption class="t-meta mixed__cap">{tag && <strong class="mixed__tag">{tag} · </strong>}{caption}</figcaption>
+</figure>
+
+<style>
+  .mixed {
+    display: flex; flex-direction: column; gap: var(--space-4);
+    padding: var(--space-8) var(--space-7) var(--space-6);
+    background: var(--color-surface-card);
+    box-shadow: inset 0 0 0 1px var(--color-border-card);
+    border-radius: var(--radius-md);
+  }
+  .mixed__line { font-size: clamp(18px, 2.4vw, 22px); line-height: 1.6; color: var(--color-text); text-align: right; }
+  .mixed__ltr { color: rgb(124 72 204); }
+  :global([data-theme="dark"]) .mixed__ltr { color: rgb(184 150 240); }
+  .mixed__cap { color: var(--color-text-soft); }
+  .mixed__tag { font-weight: var(--weight-medium); color: var(--color-text); }
+</style>
