@@ -4,6 +4,7 @@ import SectionHeading from "../SectionHeading.astro";
 import TextRing from "../TextRing.astro";
 import CopyEmailIcon from "../CopyEmailIcon.astro";
 import { EMAIL } from "../../scripts/copy";
+import { RESUME_URL } from "../../data/links";
 import ant from "../../assets/home/badge-ant.png";
 ---
 <section id="contact" class="talk" aria-labelledby="talk-title">
@@ -20,6 +21,7 @@ import ant from "../../assets/home/badge-ant.png";
             <path d="M15.25 8.75V5.75C15.25 4.507 14.243 3.5 13 3.5H6c-1.243 0-2.25 1.007-2.25 2.25V13c0 1.243 1.007 2.25 2.25 2.25h2.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
           </svg>
         </CopyEmailIcon>
+        <a href={RESUME_URL} target="_blank" rel="noopener" class="t-body trail-underline talk__resume">Resume ↗<span class="sr-only"> (opens in a new tab)</span></a>
       </div>
     </div>
     <div class="talk__badge" aria-hidden="true">
@@ -46,6 +48,10 @@ import ant from "../../assets/home/badge-ant.png";
   .talk__email { display: flex; align-items: center; gap: var(--space-7); color: var(--color-text); }
   .talk__link { color: var(--color-text); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: text-decoration-color var(--duration-base); }
   .talk__link:hover { text-decoration-color: currentColor; }
+  /* Same look as the Home hero's "Resume ↗" link */
+  .talk__resume { color: var(--color-text-soft); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: color var(--duration-fast) ease, text-decoration-color var(--duration-fast) ease; }
+  .talk__resume:hover { color: var(--color-text); text-decoration-color: currentColor; }
+  .talk__email { flex-wrap: wrap; }
   .talk__email :global(.copy-icon__btn) { width: 32px; height: 33px; align-items: center; justify-content: center; }
 
   .talk__badge { position: relative; width: 220px; height: 220px; flex: none; display: grid; place-items: center; }

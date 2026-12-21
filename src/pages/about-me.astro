@@ -1,10 +1,8 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SectionHeader from "../components/SectionHeader.astro";
-import GlowButton from "../components/GlowButton.astro";
 import LetsTalk from "../components/home/LetsTalk.astro";
 import TrailDivider from "../components/trail/TrailDivider.astro";
-import { RESUME_URL } from "../data/links";
 import PortraitTrail from "../components/PortraitTrail.astro";
 
 // Experience, from LinkedIn (titles only)
@@ -53,22 +51,15 @@ const loves = ["Chess", "Reading", "Running"] as const;
       <div class="path__titles">
         <SectionHeader eyebrow="Path // NMLA-02" id="path-title">A path built one screen at a time.</SectionHeader>
       </div>
-      <GlowButton href={RESUME_URL} external smallOnPhone>
-        <svg slot="icon" class="path__dl" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" />
-        </svg>
-        Download Resume
-      </GlowButton>
     </div>
     <ol class="wrap path__list" role="list">
-      {path.map((t, i) => (
-        <li class="path__item">
-          <p class="t-label path__date">{t.date}</p>
-          <div class:list={["path__rail", { "has-line": i > 0 }]} aria-hidden="true"><span class="path__dot"></span></div>
-          <div class="path__content">
-            <h3 class="t-title path__role">{t.role}</h3>
-            <p class="t-meta path__org">{t.org}</p>
+      {path.map((t) => (
+        <li class:list={["path__item", { "is-current": t.date.endsWith("Present") }]}>
+          <div class="path__who">
+            <h3 class="path__org"><span class="path__mark" aria-hidden="true"></span>{t.org}</h3>
+            <p class="path__role">{t.role}</p>
           </div>
+          <p class="path__date">{t.date}{t.date.endsWith("Present") && <span class="sr-only"> (current role)</span>}</p>
         </li>
       ))}
     </ol>
@@ -128,27 +119,24 @@ const loves = ["Chess", "Reading", "Running"] as const;
 
   /* Path */
   .path { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 40px; padding: 64px 0; }
-  .path__head { display: flex; align-items: flex-end; gap: 32px; overflow: clip; }
+  .path__head { display: flex; align-items: flex-end; gap: 32px; }
   .path__titles { flex: 1 0 0; min-width: 0; }
-  .path__dl { flex: none; }
-  .path__list { display: flex; flex-direction: column; padding-block: 0; list-style: none; }
-  .path__item { display: flex; align-items: flex-start; gap: 32px; }
-  .path__date { flex: none; width: 180px; padding-top: 2px; }
-  .path__rail { flex: none; align-self: stretch; display: flex; flex-direction: column; align-items: center; width: 14px; }
-  .path__dot {
-    flex: none;
-    width: 14px;
-    height: 14px;
-    border: 2px solid var(--color-accent-burgundy);
-    border-radius: 100px;
-    background: var(--color-surface-page);
+  /* Experience: a quiet list (company, role, dates), amber only as a hint:
+     a dot on the current role, and on the row you hover */
+  .path__list { display: flex; flex-direction: column; gap: 4px; padding-block: 0; list-style: none; }
+  .path__item { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-6); padding-block: 12px; }
+  .path__who { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .path__org { position: relative; font-family: var(--font-body); font-size: 16px; line-height: 1.4; font-weight: var(--weight-medium); color: var(--color-text); }
+  .path__role { font-family: var(--font-body); font-size: 14px; line-height: 1.45; color: var(--color-text-soft); }
+  .path__date { flex: none; font-family: var(--font-body); font-size: 13px; line-height: 1.4; color: var(--color-text-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .path__mark {
+    position: absolute; left: -16px; top: 0.62em; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--color-note); opacity: 0; transform: scale(0.4);
+    transition: opacity var(--duration-base) ease, transform var(--duration-base) ease;
   }
-  .path__rail.has-line::after {
-    content: ""; flex: 1 0 0; width: 2px; background: var(--trail-muted);
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2' height='8'%3E%3Cline x1='1' y1='1' x2='1' y2='2.5' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 2px 8px repeat-y;
-            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2' height='8'%3E%3Cline x1='1' y1='1' x2='1' y2='2.5' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 2px 8px repeat-y;
-  }
-  .path__content { flex: 1 0 0; min-width: 0; display: flex; flex-direction: column; gap: 6px; padding-bottom: 32px; }
+  .path__item.is-current .path__mark, .path__item:hover .path__mark { opacity: 1; transform: none; }
+  .path__item:hover .path__date { color: var(--color-text); }
+  @media (prefers-reduced-motion: reduce) { .path__mark { transition: none; } }
 
   /* Education */
   .edu { display: flex; flex-direction: column; gap: var(--space-10); padding-block: var(--space-12); }
@@ -172,15 +160,8 @@ const loves = ["Chess", "Reading", "Running"] as const;
     .path { padding: 48px 0; }
     .path__head { flex-direction: column; align-items: flex-start; gap: 24px; }
     .path__titles { flex: none; width: 100%; }
-    .path__item { flex-direction: column; gap: 8px; }
-    .path__date { width: 100%; }
-    .path__rail { display: none; }
-    .path__content { position: relative; flex: none; width: 100%; padding: 0 0 24px 16px; }
-    .path__content::before {
-      content: ""; position: absolute; left: 0; top: 2px; bottom: 0; width: 2px; background: var(--trail-muted);
-      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2' height='8'%3E%3Cline x1='1' y1='1' x2='1' y2='2.5' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 2px 8px repeat-y;
-              mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2' height='8'%3E%3Cline x1='1' y1='1' x2='1' y2='2.5' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 2px 8px repeat-y;
-    }
+    .path__item { flex-direction: column; gap: 4px; padding-block: 10px; }
+    .path__mark { left: -12px; }
     .edu { padding-block: var(--space-11); }
     .edu__row { align-items: flex-start; }
   }
