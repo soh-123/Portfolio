@@ -14,23 +14,38 @@ home: { order: 2, mobileOrder: 3, imageFit: contain }
 seoTitle: Easy Cash Mobile Wallet
 description: Easy Cash is a digital payment and mobile-wallet platform built for Egyptian users. It aims to simplify everyday financial transactions
 
-intro: "Easy Cash is a digital payment and mobile-wallet platform built for Egyptian users. It aims to simplify everyday financial transactions, sending, receiving, and managing money,  with a localized experience that respects the cultural and linguistic context. "
+template: chapters
+breadcrumb: ["Fintech", "Digital payments and mobile wallet", "Mobile app"]
+statement: A mobile wallet that feels secure, yet friendly.
 showcase:
   kind: image
   images:
     - image: ../../assets/projects/easycash/showcase.png
       alt: Easy Cash wallet screens
-details: split
-meta:
-  - { label: Role, value: UI/ UX Designer }
-  - { label: Industry, value: Fintech }
-  - { label: Tools, value: "Figma, Miro, Adobe XD" }
-  - { label: Time, value: 6 Months }
-  - { label: Prototype, value: Click here, href: "https://www.figma.com/proto/LBo1ELVI4HlNlQOZt5CaZ1/All-EasyCash-stuff?page-id=103%3A0&node-id=104-422&starting-point-node-id=104%3A422&t=hNSIhBGAbQ7YbeDv-1" }
-glance:
-  problem: Egyptian users new to digital payments needed a wallet that felt secure yet friendly, in their language and cultural context.
-  did: "Designed the brand and product from scratch over 6 months: onboarding, sending and receiving money, QR payments, virtual cards and wallet management, with a localized UX."
-  outcome: A unified brand and interactive prototype covering the everyday-money flows, balancing trust, simplicity and localization.
+impact:
+  groups:
+    - label: Ownership
+      bullets:
+        - "**Brand and product from scratch**, as UI/UX designer over 6 months."
+    - label: Interaction & systems
+      bullets:
+        - "**Everyday-money flows**: onboarding, sending and receiving, QR payments, virtual cards and wallet management."
+        - "**Localized UX** for Egyptian users new to digital payments."
+  outcome:
+    - { label: Status, value: "Interactive prototype", href: "https://www.figma.com/proto/LBo1ELVI4HlNlQOZt5CaZ1/All-EasyCash-stuff?page-id=103%3A0&node-id=104-422&starting-point-node-id=104%3A422&t=hNSIhBGAbQ7YbeDv-1" }
+    - { label: Platform, value: "Mobile wallet" }
+    - { label: Timeline, value: "6 months" }
+chapters:
+  - { id: situation, label: Situation }
+  - { id: task, label: Task }
+  - id: action
+    label: Action
+    children:
+      - { id: research, label: Research }
+      - { id: brand, label: Brand }
+      - { id: flows, label: Core flows }
+  - { id: result, label: Result }
+  - { id: reflection, label: Reflection }
 next:
   title: Teaching Programming for Kids →
   href: /projects/kody
@@ -43,105 +58,119 @@ import qrPayment from "../../assets/projects/easycash/qr-payment.png";
 import virtualCards from "../../assets/projects/easycash/virtual-cards.png";
 import screens from "../../assets/projects/easycash/screens.png";
 
-<Split meta={frontmatter.meta}>
+<Chapter id="situation" nav="Situation" question="What was the problem?" title="People new to digital payments need a wallet they can trust.">
 
-<CaseSection title="Challenge" nested>
+Easy Cash is a digital payment and mobile-wallet platform built for Egyptian users. It aims to simplify everyday transactions: sending, receiving and managing money.
 
-<Rich tone="secondary" wp="328px">
+<PairedCards
+  left={{ label: "Secure", text: "Trustworthy enough for financial operations and people’s financial data." }}
+  right={{ label: "Friendly", text: "Approachable and easy to use for general users." }}
+/>
 
-The main challenge was creating a cohesive brand and product experience from scratch in a fast-paced fintech setting. The identity had to feel secure yet friendly for new users, balancing trust with simplicity. Building a functional prototype that combined usability and visual appeal required constant iteration between branding, interface design, and interaction flow to deliver a unified and intuitive experience.
+It also had to respect users’ language and cultural context.
 
-</Rich>
+</Chapter>
 
-</CaseSection>
+<Chapter id="task" nav="Task" question="What did I need to do?" title="Create the brand and the product from scratch, as one experience.">
 
-<CaseSection title="Solution" nested>
+The main challenge was a cohesive brand and product experience in a fast-paced fintech setting. It took constant iteration between branding, interface design and interaction flow.
 
-<Rich tone="secondary" wp="320px">
+<FactPairs pairs={[
+  { label: "Brand", value: "Logo, brand concept, color palette and type" },
+  { label: "Product", value: "Core flows, from onboarding to daily transactions" },
+  { label: "Prototype", value: "An interactive prototype of the everyday-money flows" },
+]} />
 
-Easy Cash was designed to offer a seamless, secure, and user-friendly mobile wallet experience:
+</Chapter>
 
-- A clear and trustworthy branding and visual identity that makes users feel confident about their financial data and transactions.
-- Streamlined core flows (onboarding, sending/receiving money, QR payments, virtual card usage) that reduce friction and make money management simple for everyday users.
-- A localized UX that respects language, cultural expectations, and the comfort level of the target users.
-- A unified design approach that combines usability, visual clarity, and consistent interaction patterns to deliver an intuitive and pleasant user experience.
+<Chapter id="action" nav="Action" question="How did I approach it?" title="Everyday use first, then trust and comfort in every flow.">
 
-</Rich>
+<SubChapter id="research" nav="Research" question="What did the goal point to?" title="Everyday transactions call for versatility, not complexity.">
 
-</CaseSection>
+Supporting everyday transactions meant handling many common use cases: money transfers, QR payments and virtual card payments.
 
-</Split>
+<DecisionBlock
+  options="Prioritize versatility and ease of use, or add more complex features"
+  chose="Versatility and ease of use"
+  because="The product had to handle a variety of common, everyday use cases"
+/>
 
-<CaseSection title="Research">
+Given the Egyptian user base, localization in language, cultural expectations and payment habits was essential. It supports adoption and comfort for users unfamiliar with digital wallets.
 
-<Rich tone="secondary">
+</SubChapter>
 
-The goal of supporting “everyday transactions” indicated that the product must handle a variety of common use cases, money transfers, QR payments, virtual card payments — which guided the decision to prioritize versatility and ease of use over overly complex features.
+<SubChapter id="brand" nav="Brand" question="How should it feel?" title="Friendly, yet secure.">
 
-<Gap />
+<DesignMove n="01" title="A brand that earns trust">
 
-Given the local (Egyptian) user base, localization, in language, cultural expectations, and payment habits — was essential to ensure adoption and comfort for users unfamiliar with digital wallets.
+A clear, trustworthy visual identity helps users feel confident about their financial data and transactions.
 
-</Rich>
+<CaseFigure maxWidth={420} tag="Brand" caption="Logo and brand concept: fast transactions and a global service." images={[
+  { src: branding1, alt: "Easy Cash logo and brand concept: fast transactions and a global service" },
+]} />
 
-</CaseSection>
+<CaseFigure maxWidth={520} tag="Brand" caption="Color palette and the Nunito type specimen." images={[
+  { src: branding2, alt: "Easy Cash color palette and Nunito type specimen" },
+]} />
 
-<CaseSection title="Design">
+</DesignMove>
 
-<Rich tone="secondary">
+</SubChapter>
 
-**Concept & Branding**
+<SubChapter id="flows" nav="Core flows" question="Which flows came first?" title="The features of a daily-use wallet got priority.">
 
-</Rich>
+I streamlined the core flows, from onboarding to daily transactions, so users can handle financial tasks without confusion or friction.
 
-<Rich tone="secondary">
+<DesignMove n="02" title="Home">
 
-The design concept focused on creating a friendly yet secure fintech interface: one that feels trustworthy for financial operations but remains approachable and easy to use for general users. This meant carefully balancing visual design, interaction flows, and brand identity.
+The wallet balance, quick actions and recent transactions, on one screen.
 
-</Rich>
+<CaseFigure frame maxWidth={260} tag="Home" caption="Wallet balance, quick actions and recent transactions." images={[
+  { src: homeScreen, alt: "Easy Cash home screen with wallet balance, quick actions and recent transactions" },
+]} />
 
-<Figure src={branding1} alt="Easy Cash logo and brand concept: fast transactions and a global service" h={475.4} ht={391} hp={250} wt={670} r="16px" />
+</DesignMove>
 
-<Figure src={branding2} alt="Easy Cash color palette and Nunito type specimen" h={475.4} ht={391} hp={250} wt={670} r="16px" />
+<DesignMove n="03" title="QR payment">
 
-#### Core Flow Design & Usability Focus
+Scan a code, scan to pay, then check the purchase summary.
 
-<Rich tone="secondary">
+<CaseFigure maxWidth={540} tag="User flow" caption="Scanning a code, scan to pay, and the purchase summary." images={[
+  { src: qrPayment, alt: "QR payment flow: scanning a code, scan to pay, and the purchase summary" },
+]} />
 
-I worked on streamlining core app flows — from onboarding to daily transactions — to ensure users can navigate financial tasks without confusion or friction. 
+</DesignMove>
 
-<Gap />
+<DesignMove n="04" title="Virtual cards">
 
-Key features such as QR payments, virtual cards, sending/receiving money, and wallet management were given priority in interface design, to reflect real-world needs of users seeking a “daily-use wallet.”
+Add a card, confirm the amount, and the card is created.
 
-</Rich>
+<CaseFigure maxWidth={540} tag="User flow" caption="Card created, adding a card, and confirming the amount." images={[
+  { src: virtualCards, alt: "Virtual card flow: card created, adding a card, and confirming the amount" },
+]} />
 
-#### Home Screen
+</DesignMove>
 
-<Figure src={homeScreen} alt="Easy Cash home screen with wallet balance, quick actions and recent transactions" h={468} ht={391} hp={250} wt={670} r="16px" />
+<CaseFigure maxWidth={520} tag="Screens" caption="A collection of app screens." images={[
+  { src: screens, alt: "A collection of Easy Cash app screens" },
+]} />
 
-#### QR Payment
+</SubChapter>
 
-<Figure src={qrPayment} alt="QR payment flow: scanning a code, scan to pay, and the purchase summary" h={468} ht={391} hp={250} wt={670} r="16px" />
+</Chapter>
 
-#### Virtual Cards
+<Chapter id="result" nav="Result" question="Where did it land?" title="A unified brand and an interactive prototype of the everyday-money flows.">
 
-<Figure src={virtualCards} alt="Virtual card flow: card created, adding a card, and confirming the amount" h={468} ht={391} hp={250} wt={670} r="16px" />
+It balances trust, simplicity and localization. You can [open the prototype](https://www.figma.com/proto/LBo1ELVI4HlNlQOZt5CaZ1/All-EasyCash-stuff?page-id=103%3A0&node-id=104-422&starting-point-node-id=104%3A422&t=hNSIhBGAbQ7YbeDv-1) in Figma.
 
-<Figure src={screens} alt="A collection of Easy Cash app screens" h={834} ht={391} hp={250} wt={670} r="16px" />
+</Chapter>
 
-</CaseSection>
+<Chapter id="reflection" nav="Reflection" question="What did I learn?" title="In fintech, design is about building trust, not just looks.">
 
-<CaseSection title="Conclusion">
+<LearningCards cards={[
+  { title: "Balance all three", text: "Security, usability and localization all have to hold at once in a fintech app." },
+  { title: "Build trust", text: "Design isn’t just about looks. It’s about building trust." },
+  { title: "Make it approachable", text: "Complex financial tasks should feel approachable for everyday users." },
+]} />
 
-<Rich tone="secondary">
-
-Easy Cash showcases how a mobile wallet can be designed from the ground up to meet real user needs in a fintech context — making digital payments, transfers, and money management simple, secure, and accessible. By combining thoughtful branding, clean UX, localized design, and careful flow design, the project delivers an intuitive wallet experience tailored for everyday users.
-
-<Gap />
-
-The project underlines the importance of balancing **security**, **usability**, and **localization** in fintech apps — highlighting that design isn’t just about looks, but about building trust and making complex financial tasks approachable.
-
-</Rich>
-
-</CaseSection>
+</Chapter>

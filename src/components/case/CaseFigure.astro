@@ -19,14 +19,16 @@ interface Props {
   frame?: boolean;
   /** Wide images (sites, spec sheets) at the full chapter width instead of phone width */
   wide?: boolean;
+  /** Cap the image width in px (tall or square images) */
+  maxWidth?: number;
 }
-const { images, tag, caption, panel, note, frame = false, wide = false } = Astro.props;
+const { images, tag, caption, panel, note, frame = false, wide = false, maxWidth } = Astro.props;
 const w = (img: ImageMetadata) => wide ? cap(img, 1520) : cap(img, 600);
 const ws = (img: ImageMetadata) => wide ? [760, cap(img, 1520)] : [300, cap(img, 600)];
 const sizes = wide ? "(max-width: 809.98px) 100vw, 760px" : "(max-width: 809.98px) 70vw, 220px";
 const cap = (img: ImageMetadata, max: number) => Math.min(max, img.width);
 ---
-<figure class:list={["cfig", { "is-panel": panel, "is-wide": wide }]} style={panel ? `--panel: var(--panel-${panel})` : undefined}>
+<figure class:list={["cfig", { "is-panel": panel, "is-wide": wide, "has-max": maxWidth }]} style={[panel && `--panel: var(--panel-${panel})`, maxWidth && `--img-max: ${maxWidth}px`].filter(Boolean).join("; ") || undefined}>
   {frame ? (
     <FrameCorners>
       <div class="cfig__media">
@@ -53,6 +55,9 @@ const cap = (img: ImageMetadata, max: number) => Math.min(max, img.width);
   .cfig__media { display: flex; justify-content: center; align-items: flex-start; gap: var(--space-8); }
   .cfig__img { flex: 1; min-width: 0; max-width: 220px; height: auto; border-radius: var(--radius-md); }
   .is-wide .cfig__img { max-width: 100%; border-radius: var(--radius-card); }
+  .has-max .cfig__img { flex: 0 1 auto; width: var(--img-max); max-width: 100%; }
+  .has-max .cfig__media { justify-content: flex-start; }
+  .has-max :global(.fc) { width: fit-content; max-width: 100%; }
   .is-panel .cfig__media { padding: var(--space-9) var(--space-8); background: var(--panel); border-radius: var(--radius-card); }
   .cfig__caption { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-6); }
   .cfig__caption p { max-width: var(--measure-short); }
@@ -63,6 +68,7 @@ const cap = (img: ImageMetadata, max: number) => Math.min(max, img.width);
     .cfig__media { flex-direction: column; align-items: center; gap: var(--space-6); }
     .cfig__img { width: 100%; max-width: 230px; }
     .is-wide .cfig__img { max-width: 100%; }
+    .has-max .cfig__img { flex: 0 1 auto; width: var(--img-max); max-width: 100%; }
     .cfig__caption { flex-direction: column; gap: var(--space-3); }
   }
 </style>
