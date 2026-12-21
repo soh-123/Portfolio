@@ -40,45 +40,103 @@ glance:
   problem: Vector work and the pen tool felt slow and difficult to me, and I wanted to get good at them.
   did: "Drew one illustration a day for 100 days, starting with Inktober in October 2021, and learned one technique at a time from tutorials."
   outcome: "100 illustrations, reviewed together at the end so they read as one consistent set."
+template: chapters
+breadcrumb: ["Illustration", "Personal challenge", "Inktober 2021"]
+statement: One vector illustration a day, for 100 days.
+impact:
+  groups:
+    - label: Ownership
+      bullets:
+        - "**A self-set challenge**: one illustration a day for 100 days, starting with Inktober."
+    - label: Interaction & systems
+      bullets:
+        - "**One technique at a time**, learned from tutorials when an idea needed it."
+        - "**All 100 reviewed together**, so they read as one consistent set."
+  outcome:
+    - { label: Status, value: "100 illustrations" }
+    - { label: Timeline, value: "100 days, from October 2021" }
+chapters:
+  - { id: situation, label: Situation }
+  - { id: task, label: Task }
+  - id: action
+    label: Action
+    children:
+      - { id: inktober, label: Inktober }
+      - { id: techniques, label: Techniques }
+      - { id: one-set, label: One set }
+  - { id: result, label: Result }
+  - { id: reflection, label: Reflection }
 next:
   title: Open edX Partner Website →
   href: /projects/abstract
 ---
 
-<CaseSection title="The challenge" loose>
+import day1 from "../../assets/projects/100-days-of-vector/day-001.png";
+import day100 from "../../assets/projects/100-days-of-vector/day-100.png";
 
-Two simple rules: make one illustration every day, and don’t give up when a day gets hard.
+<Chapter id="situation" nav="Situation" question="Why start?" title="The pen tool felt slow and difficult.">
+
+Vector work and the pen tool felt slow and difficult to me, and I wanted to get good at them.
+
+</Chapter>
+
+<Chapter id="task" nav="Task" question="What were the rules?" title="One illustration every day, for 100 days.">
 
 The aim was to build my hand-drawing skills while keeping the simplicity of vector shapes and pen tool techniques.
 
-</CaseSection>
+<FactPairs pairs={[
+  { label: "Rule 1", value: "Make one illustration every day" },
+  { label: "Rule 2", value: "Don’t give up when a day gets hard" },
+  { label: "Tools", value: "Illustrator, Figma, iPad" },
+]} />
 
-<CaseSection title="How it went">
+</Chapter>
 
-#### Starting with Inktober
+<Chapter id="action" nav="Action" question="How did it go?" title="A daily habit, one technique at a time.">
+
+<StepSequence label="How it went" steps={["Start with Inktober", "Learn one technique at a time", "Review all 100 as one set"]} />
+
+<SubChapter id="inktober" nav="Inktober" question="How did it start?" title="Starting with Inktober.">
 
 I joined Inktober halfway through October 2021. Its daily prompts are published ahead of time, so I could plan the work, and those first 30 illustrations got the habit going.
 
-#### Learning one technique at a time
+</SubChapter>
+
+<SubChapter id="techniques" nav="Techniques" question="How did the style change?" title="Learning one technique at a time.">
 
 When an idea needed a technique I didn’t have yet, I found a tutorial for it. Over the 100 days this made my style simpler and more deliberate.
 
-#### Making 100 feel like one set
+<CaseFigure tag="Illustration" caption="Day 1, a tulip, and day 100, corn." images={[
+  { src: day1, alt: "Illustration from day 1 of 100" },
+  { src: day100, alt: "Illustration from day 100 of 100" },
+]} />
 
-Once all 100 were done, I went back through them to make sure they looked like one cohesive set, not 100 separate experiments. I shared the work on Instagram as I went.
+</SubChapter>
 
-</CaseSection>
+<SubChapter id="one-set" nav="One set" question="How did 100 become one?" title="Making 100 feel like one set.">
 
-<CaseSection title="All 100 illustrations">
+Once all 100 were done, I went back through them to make sure they looked like one cohesive set, not 100 separate experiments.
+
+</SubChapter>
+
+</Chapter>
+
+<Chapter id="result" nav="Result" question="Where did it land?" title="All 100 illustrations.">
 
 In the order I drew them, from day 1 (a tulip) to day 100 (corn).
 
 <Gallery />
 
-</CaseSection>
+I shared the work on Instagram as I went, and wrote it up on [Medium ↗](https://medium.com/@SohierLotfy/100-day-of-vector-challenge-e4c4f01f113f).
 
-<CaseSection title="Reflections">
+</Chapter>
 
-The challenge turned the pen tool from something I avoided into something I’m comfortable with, and showed me that a long project gets done through small daily commitments. Reviewing all 100 at the end was the part closest to my design work: making separate pieces follow the same rules so they read as one system.
+<Chapter id="reflection" nav="Reflection" question="What did I learn?" title="A long project gets done through small daily commitments.">
 
-</CaseSection>
+<LearningCards cards={[
+  { title: "Comfortable with the pen tool", text: "The challenge turned the pen tool from something I avoided into something I’m comfortable with." },
+  { title: "Small daily commitments", text: "A long project gets done through small daily commitments." },
+  { title: "Separate pieces, one system", text: "Reviewing all 100 at the end was the part closest to my design work: making separate pieces follow the same rules so they read as one system." },
+]} />
+
+</Chapter>
