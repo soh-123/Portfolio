@@ -1,0 +1,62 @@
+---
+/**
+ * Section heading: an eyebrow row ("■ Scene 02 · Recent work" + optional meta
+ * on the right), a display title with an optional superscript count, and an
+ * optional one-line subtitle (60 characters max).
+ * Without `scene`, the number comes from the CSS counter `scene` (chapters).
+ */
+interface Props {
+  name: string;
+  scene?: number;
+  meta?: string;
+  count?: number;
+  subtitle?: string;
+  id?: string;
+  level?: "h2" | "h3";
+  size?: "h2" | "hero";
+  class?: string;
+}
+const { name, scene, meta, count, subtitle, id, level = "h2", size = "h2", class: cls } = Astro.props;
+const Heading = level;
+const pad = (n: number) => String(n).padStart(2, "0");
+if (subtitle && subtitle.length > 60) throw new Error(`SectionHeading subtitle over 60 characters: "${subtitle}"`);
+---
+<div class:list={["sh", cls]}>
+  <div class="sh__row">
+    <p class="sh__eyebrow">
+      <span class="sh__mark" aria-hidden="true"></span>
+      <span class:list={["sh__scene", { "is-counted": scene === undefined }]}>{scene !== undefined && `Scene ${pad(scene)}`}</span>
+      <span class="sh__sep" aria-hidden="true">·</span>
+      <span>{name}</span>
+    </p>
+    {meta && <p class="sh__eyebrow sh__meta">{meta}</p>}
+  </div>
+  <Heading id={id} class:list={[size === "hero" ? "t-hero" : "t-h2", "sh__title"]}>
+    <slot />{count !== undefined && <sup class="sh__count"><span class="sr-only"> (</span>{pad(count)}<span class="sr-only">)</span></sup>}
+  </Heading>
+  {subtitle && <p class="t-body sh__sub">{subtitle}</p>}
+</div>
+
+<style>
+  .sh { display: flex; flex-direction: column; gap: var(--space-4); }
+  .sh__row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; column-gap: var(--space-6); row-gap: var(--space-2); }
+  .sh__eyebrow {
+    display: inline-flex; align-items: baseline; gap: var(--space-2);
+    font-family: var(--font-mono); font-size: 12px; line-height: 1.4;
+    letter-spacing: var(--tracking-label); text-transform: none;
+    color: var(--color-text-soft);
+  }
+  .sh__mark { width: 7px; height: 7px; background: var(--color-note); align-self: center; flex: none; margin-right: var(--space-1); }
+  .sh__scene.is-counted::before { content: "Scene " counter(scene, decimal-leading-zero); }
+  .sh__title { max-width: var(--measure-long); text-wrap: balance; }
+  .sh__count {
+    font-family: var(--font-mono); font-size: 11px; font-weight: 400;
+    letter-spacing: 0; color: var(--color-text-soft);
+    vertical-align: super; line-height: 0; margin-left: 0.25em;
+  }
+  .sh__sub { max-width: 60ch; }
+  @media (max-width: 809.98px) {
+    .sh__eyebrow { font-size: 11px; }
+    .sh__count { font-size: 10px; }
+  }
+</style>

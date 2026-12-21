@@ -1,6 +1,7 @@
 ---
 /** Site footer (Framer component "Footer content" + page "Footer" wrapper). */
 import MarginNote from "./MarginNote.astro";
+import InspectToggle from "./InspectToggle.astro";
 const links = [
   { label: "Email", href: "mailto:sohier.lotfy@hotmail.com", external: false },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/sohierlotfy/", external: true },
@@ -24,6 +25,7 @@ const year = new Date().getFullYear();
           </a>
         </li>
       ))}
+      <li><InspectToggle /></li>
     </ul>
   </div>
 </footer>

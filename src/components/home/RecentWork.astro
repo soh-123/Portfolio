@@ -1,16 +1,17 @@
 ---
 import { getCollection } from "astro:content";
-import SectionHeader from "../SectionHeader.astro";
+import SectionHeading from "../SectionHeading.astro";
 import ProjectCard from "../ProjectCard.astro";
 import PillLink from "../PillLink.astro";
 
-const onHome = (await getCollection("projects")).filter((p) => p.data.home);
+const all = await getCollection("projects");
+const onHome = all.filter((p) => p.data.home);
 const featured = onHome.find((p) => p.data.home!.featured);
 const grid = onHome.filter((p) => !p.data.home!.featured).sort((a, b) => a.data.home!.order - b.data.home!.order);
 ---
 <section id="work" class="work" aria-labelledby="work-title">
   <div class="work__inner">
-    <SectionHeader eyebrow="Work // NMLA-02" id="work-title">Recent Work</SectionHeader>
+    <SectionHeading scene={1} name="Work" meta={`${String(all.length).padStart(2, "0")} projects in all`} count={onHome.length} id="work-title">Recent Work</SectionHeading>
     {featured && <ProjectCard project={featured} full onHome />}
     <div class="work__grid">
       {grid.map((p) => <ProjectCard project={p} onHome style={`--mobile-order: ${p.data.home!.mobileOrder}`} class="work__card" />)}

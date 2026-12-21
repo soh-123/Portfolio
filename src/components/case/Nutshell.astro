@@ -1,0 +1,45 @@
+---
+/** "In a nutshell": label / value pairs (Ownership, Platform, Scope, Timeline, Status, Tools). All optional. */
+import MarginNote from "../MarginNote.astro";
+interface Props { items: { label: string; value: string; href?: string }[] }
+const { items } = Astro.props;
+const external = (href: string) => /^https?:/.test(href);
+---
+<section class="nutshell" aria-labelledby="nutshell-title">
+  <h2 id="nutshell-title" class="nutshell__title"><MarginNote>In a nutshell</MarginNote></h2>
+  <dl class="nutshell__list">
+    {items.map((it) => (
+      <div class="nutshell__row">
+        <dt class="t-label">{it.label}</dt>
+        <dd class="t-body nutshell__value">
+          {it.href
+            ? <a href={it.href} class="nutshell__link" {...(external(it.href) ? { target: "_blank", rel: "noopener" } : {})}>{it.value}</a>
+            : it.value}
+        </dd>
+      </div>
+    ))}
+  </dl>
+</section>
+
+<style>
+  .nutshell {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-7);
+    padding: var(--space-9);
+    background: var(--color-surface-card);
+    box-shadow: inset 0 0 0 1px var(--color-border-card);
+    border-radius: var(--radius-glance);
+  }
+  .nutshell__title { line-height: 1; }
+  .nutshell__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-8) var(--space-9); }
+  .nutshell__row { display: flex; flex-direction: column; gap: var(--space-2); }
+  .nutshell__value { color: var(--color-text); }
+  .nutshell__link { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--color-border-card); }
+  .nutshell__link:hover { text-decoration-color: currentColor; }
+  @media (max-width: 1199.98px) { .nutshell__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 809.98px) {
+    .nutshell { padding: var(--space-8) var(--space-7); }
+    .nutshell__list { grid-template-columns: 1fr; gap: var(--space-6); }
+  }
+</style>

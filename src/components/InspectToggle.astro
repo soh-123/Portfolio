@@ -1,0 +1,141 @@
+---
+/**
+ * Inspect mode (footer toggle, off by default). When on, hovering or focusing
+ * text or an image shows a small redline tag with its type token and size,
+ * e.g. "Body long · 17 · gap 32". Decorative only: the overlay is aria-hidden.
+ * Not offered on touch devices.
+ */
+---
+<button type="button" class="inspect-toggle" aria-pressed="false" data-inspect-toggle hidden>
+  <span class="inspect-toggle__dot" aria-hidden="true"></span>Inspect
+</button>
+
+<script>
+  const KEY = "sl-inspect";
+  const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
+  const btn = document.querySelector<HTMLButtonElement>("[data-inspect-toggle]");
+
+  const read = () => { try { return localStorage.getItem(KEY) === "on"; } catch { return false; } };
+  const save = (on: boolean) => { try { localStorage.setItem(KEY, on ? "on" : "off"); } catch { /* private mode */ } };
+
+  // Overlay: outline box + tag. Hidden from assistive tech.
+  const box = document.createElement("div");
+  box.className = "inspect-box";
+  box.setAttribute("aria-hidden", "true");
+  const tag = document.createElement("div");
+  tag.className = "inspect-tag";
+  tag.setAttribute("aria-hidden", "true");
+
+  const CLASS_NAMES: [string, string][] = [
+    ["t-hero", "Display"], ["t-h2", "Display"], ["t-title", "Title"],
+    ["t-body-long", "Body long"], ["t-body", "Body"], ["t-meta", "Meta"],
+    ["t-nav", "Nav"], ["t-label", "Label"], ["margin-note", "Note"],
+  ];
+  const num = (v: string) => Math.round(parseFloat(v) * 10) / 10;
+
+  function tokenName(el: Element, cs: CSSStyleDeclaration) {
+    for (let n: Element | null = el; n && n !== document.body; n = n.parentElement) {
+      for (const [c, name] of CLASS_NAMES) if (n.classList.contains(c)) return name;
+    }
+    const f = cs.fontFamily.toLowerCase();
+    if (f.includes("fraunces") || f.includes("instrument")) return "Display";
+    if (f.includes("mono")) return "Label";
+    if (f.includes("caveat") || f.includes("ruqaa")) return "Note";
+    return num(cs.fontSize) >= 17 ? "Body long" : "Body";
+  }
+
+  function pick(start: Element | null): Element | null {
+    for (let el = start; el && el !== document.body; el = el.parentElement) {
+      if (el.closest(".inspect-toggle, .inspect-box, .inspect-tag")) return null;
+      if (el.tagName === "IMG") return el;
+      if ([...el.childNodes].some((n) => n.nodeType === 3 && n.textContent!.trim())) return el;
+    }
+    return null;
+  }
+
+  function describe(el: Element) {
+    const r = el.getBoundingClientRect();
+    let text: string;
+    if (el.tagName === "IMG") text = `Image · ${Math.round(r.width)}×${Math.round(r.height)}`;
+    else {
+      const cs = getComputedStyle(el);
+      text = `${tokenName(el, cs)} · ${num(cs.fontSize)}`;
+    }
+    const p = el.parentElement;
+    if (p) {
+      const ps = getComputedStyle(p);
+      const gap = num(ps.rowGap) || num(ps.columnGap);
+      if (/flex|grid/.test(ps.display) && gap > 0) text += ` · gap ${gap}`;
+    }
+    return { r, text };
+  }
+
+  let current: Element | null = null;
+  function show(el: Element | null) {
+    current = el;
+    if (!el) { box.style.display = tag.style.display = "none"; return; }
+    const { r, text } = describe(el);
+    Object.assign(box.style, { display: "block", left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px` });
+    tag.textContent = text;
+    tag.style.display = "block";
+    const above = r.top - 22;
+    tag.style.left = `${Math.max(4, Math.min(r.left, innerWidth - tag.offsetWidth - 4))}px`;
+    tag.style.top = `${above >= 4 ? above : r.bottom + 4}px`;
+  }
+
+  const onOver = (e: Event) => show(pick(e.target as Element));
+  const onFocus = (e: Event) => {
+    const t = e.target as Element;
+    show(pick(t.querySelector("img") ?? t.firstElementChild ?? t) ?? pick(t));
+  };
+  const onMove = () => current && show(current);
+  const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") show(null); };
+
+  function set(on: boolean) {
+    if (!btn) return;
+    btn.setAttribute("aria-pressed", String(on));
+    document.documentElement.toggleAttribute("data-inspect", on);
+    const fn = on ? "addEventListener" : "removeEventListener";
+    document[fn]("pointerover", onOver);
+    document[fn]("focusin", onFocus);
+    document[fn]("keydown", onKey as EventListener);
+    window[fn]("scroll", onMove, { passive: true } as AddEventListenerOptions);
+    window[fn]("resize", onMove);
+    if (on) document.body.append(box, tag); else { show(null); box.remove(); tag.remove(); }
+  }
+
+  if (btn && fine.matches) {
+    btn.hidden = false;
+    btn.addEventListener("click", () => { const on = btn.getAttribute("aria-pressed") !== "true"; save(on); set(on); });
+    if (read()) set(true);
+  }
+</script>
+
+<style>
+  .inspect-toggle {
+    display: inline-flex; align-items: center; gap: var(--space-2);
+    padding: 0 var(--space-1); background: none; border: 0; cursor: pointer;
+    font-family: var(--font-mono); font-size: 12px; color: var(--color-text-soft);
+    transition: color var(--duration-fast) ease;
+  }
+  .inspect-toggle[hidden] { display: none; }
+  .inspect-toggle:hover { color: var(--color-text); }
+  .inspect-toggle__dot {
+    width: 7px; height: 7px; border-radius: 1px;
+    box-shadow: inset 0 0 0 1px currentColor; transition: background var(--duration-fast) ease;
+  }
+  .inspect-toggle[aria-pressed="true"] { color: var(--redline); }
+  .inspect-toggle[aria-pressed="true"] .inspect-toggle__dot { background: var(--redline); box-shadow: none; }
+  @media (hover: none), (pointer: coarse) { .inspect-toggle { display: none !important; } }
+
+  :global(.inspect-box) {
+    position: fixed; z-index: 9998; pointer-events: none; display: none;
+    outline: 1px solid var(--redline); outline-offset: 2px;
+  }
+  :global(.inspect-tag) {
+    position: fixed; z-index: 9999; pointer-events: none; display: none;
+    padding: 2px 6px; border-radius: 3px;
+    background: var(--redline); color: #fff;
+    font: 500 10.5px/1.4 var(--font-mono); white-space: nowrap;
+  }
+</style>

@@ -120,6 +120,7 @@
 
   /* ── Margin notes (amber; dark enough to pass 4.5:1 on the light page) ── */
   --color-note: rgb(161 98 7);
+  --redline: rgb(226 64 40);       /* Inspect mode redlines */
 
   /* ── Focus ring (derived, for accessibility) ──────────── */
   --color-focus: var(--color-accent-burgundy);
@@ -238,6 +239,7 @@
   --color-text-soft: rgb(232 238 250 / 0.68);
   --color-text-link: rgb(150 180 255);
   --color-note: rgb(252 211 77);
+  --redline: rgb(240 90 66);
   --step-1: rgb(250 140 110);
   --step-2: rgb(252 211 77);
   --step-3: rgb(110 220 170);

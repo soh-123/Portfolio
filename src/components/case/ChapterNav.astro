@@ -1,8 +1,9 @@
 ---
 /**
- * Chapter navigation. Desktop: sticky list beside the content.
- * Phone: a sticky bar at the top that opens the same list.
- * The chapter in view is marked with aria-current="true".
+ * Chapter navigation drawn as a short vertical ant trail: a dotted line with
+ * the ant sitting on the chapter in view. Desktop: sticky beside the content.
+ * Phone: a sticky bar at the top that opens the same trail.
+ * The chapter in view gets aria-current="true".
  */
 export interface ChapterLink { id: string; label: string; children?: { id: string; label: string }[] }
 interface Props { chapters: ChapterLink[] }
@@ -10,25 +11,28 @@ const { chapters } = Astro.props;
 ---
 <nav class="cnav" aria-label="Chapters" data-cnav>
   <details class="cnav__menu" data-cnav-menu>
-    <summary class="cnav__summary t-body">
-      <span class="t-label">Chapter</span>
-      <span class="cnav__current" data-cnav-current>{chapters[0]?.label}</span>
+    <summary class="cnav__summary">
+      <img src="/logo.png" alt="" width="20" height="20" class="cnav__ant-mini" />
+      <span class="t-body cnav__current" data-cnav-current>{chapters[0]?.label}</span>
       <svg class="cnav__chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
     </summary>
-    <ol class="cnav__list" role="list">
-      {chapters.map((c) => (
-        <li>
-          <a class="cnav__link t-body" href={`#${c.id}`} data-cnav-link={c.id} data-cnav-label={c.label}>{c.label}</a>
-          {c.children && (
-            <ol class="cnav__sub" role="list">
-              {c.children.map((s) => (
-                <li><a class="cnav__link cnav__link--sub t-meta" href={`#${s.id}`} data-cnav-link={s.id} data-cnav-parent={c.id} data-cnav-label={`${c.label}: ${s.label}`}>{s.label}</a></li>
-              ))}
-            </ol>
-          )}
-        </li>
-      ))}
-    </ol>
+    <div class="cnav__trail" data-cnav-trail>
+      <img src="/logo.png" alt="" width="22" height="22" class="cnav__ant" data-cnav-ant />
+      <ol class="cnav__list" role="list">
+        {chapters.map((c) => (
+          <li>
+            <a class="t-body cnav__link" href={`#${c.id}`} data-cnav-link={c.id} data-cnav-label={c.label}>{c.label}</a>
+            {c.children && (
+              <ol class="cnav__sub" role="list">
+                {c.children.map((s) => (
+                  <li><a class="t-meta cnav__link cnav__link--sub" href={`#${s.id}`} data-cnav-link={s.id} data-cnav-parent={c.id} data-cnav-label={`${c.label}: ${s.label}`}>{s.label}</a></li>
+                ))}
+              </ol>
+            )}
+          </li>
+        ))}
+      </ol>
+    </div>
   </details>
 </nav>
 
@@ -38,27 +42,37 @@ const { chapters } = Astro.props;
     if (!nav) return;
     const menu = nav.querySelector<HTMLDetailsElement>("[data-cnav-menu]")!;
     const current = nav.querySelector<HTMLElement>("[data-cnav-current]")!;
+    const trail = nav.querySelector<HTMLElement>("[data-cnav-trail]")!;
+    const ant = nav.querySelector<HTMLElement>("[data-cnav-ant]")!;
     const links = [...nav.querySelectorAll<HTMLAnchorElement>("[data-cnav-link]")];
     const sections = links
       .map((a) => document.getElementById(a.dataset.cnavLink!))
       .filter((el): el is HTMLElement => !!el);
     const desktop = window.matchMedia("(min-width: 810px)");
 
-    // Desktop: the list is always open. Phone: closed until tapped.
     const syncOpen = () => { menu.open = desktop.matches; };
     syncOpen();
     desktop.addEventListener("change", syncOpen);
     links.forEach((a) => a.addEventListener("click", () => { if (!desktop.matches) menu.open = false; }));
 
+    let activeLink: HTMLAnchorElement | undefined;
+    const placeAnt = () => {
+      if (!activeLink || !trail.offsetParent) return;
+      const t = trail.getBoundingClientRect();
+      const l = activeLink.getBoundingClientRect();
+      ant.style.transform = `translateY(${l.top - t.top + l.height / 2 - ant.offsetHeight / 2}px)`;
+    };
     const setActive = (id: string) => {
       const link = links.find((a) => a.dataset.cnavLink === id);
-      if (!link) return;
+      if (!link || link === activeLink) return;
+      activeLink = link;
       const parent = link.dataset.cnavParent;
       links.forEach((a) => {
         const on = a === link || a.dataset.cnavLink === parent;
         if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
       });
       current.textContent = link.dataset.cnavLabel ?? link.textContent;
+      placeAnt();
     };
 
     // The active chapter is the last one whose top has passed 30% of the viewport
@@ -71,7 +85,10 @@ const { chapters } = Astro.props;
       if (active) setActive(active.id);
     };
     window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener("resize", placeAnt);
+    menu.addEventListener("toggle", placeAnt);
     update();
+    placeAnt();
   }
   initChapterNav();
 </script>
@@ -79,42 +96,59 @@ const { chapters } = Astro.props;
 <style>
   .cnav { position: sticky; top: var(--space-9); align-self: start; }
   .cnav__summary { display: none; }
-  .cnav__list, .cnav__sub { list-style: none; padding: 0; display: flex; flex-direction: column; }
-  .cnav__list { gap: var(--space-3); }
-  .cnav__sub { gap: var(--space-2); margin: var(--space-2) 0 var(--space-3) var(--space-6); }
-  .cnav__link {
-    display: block;
-    padding-left: var(--space-5);
-    box-shadow: inset 1px 0 0 var(--color-border-subtle);
-    color: var(--color-text-soft);
-    transition: color var(--duration-fast) ease, box-shadow var(--duration-fast) ease;
+
+  .cnav__trail { position: relative; padding-left: var(--space-9); }
+  /* The trail: a dotted line in the logo colour family */
+  .cnav__trail::before {
+    content: "";
+    position: absolute;
+    left: 10px;
+    top: 4px;
+    bottom: 4px;
+    width: 2px;
+    background: radial-gradient(circle, var(--color-accent-mustard) 1px, transparent 1.2px) 0 0 / 2px 7px repeat-y;
   }
+  .cnav__ant {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: var(--radius-round);
+    transition: transform var(--duration-spring) var(--ease-spring);
+  }
+  .cnav__list, .cnav__sub { list-style: none; padding: 0; display: flex; flex-direction: column; }
+  .cnav__list { gap: var(--space-4); }
+  .cnav__sub { gap: var(--space-2); margin: var(--space-3) 0 var(--space-1) var(--space-5); }
+  .cnav__link { display: block; color: var(--color-text-soft); transition: color var(--duration-fast) ease; }
   .cnav__link:hover { color: var(--color-text); }
-  .cnav__link[aria-current="true"] { color: var(--color-text); box-shadow: inset 2px 0 0 var(--color-text); }
+  .cnav__link[aria-current="true"] { color: var(--color-text); }
 
   @media (max-width: 809.98px) {
     .cnav {
       top: 0;
       z-index: 5;
       margin-inline: calc(-1 * var(--space-8));
-      padding: var(--space-3) var(--space-8);
+      padding: var(--space-2) var(--space-8);
       background: var(--color-surface-page);
       box-shadow: 0 1px 0 var(--color-border-subtle);
     }
     .cnav__summary {
       display: flex;
-      align-items: baseline;
-      gap: var(--space-3);
-      padding-block: var(--space-3);
+      align-items: center;
+      gap: var(--space-4);
+      padding-block: var(--space-4);
       list-style: none;
       cursor: pointer;
       color: var(--color-text);
     }
     .cnav__summary::-webkit-details-marker { display: none; }
-    .cnav__current { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .cnav__chev { align-self: center; transition: rotate var(--duration-fast) ease; }
+    .cnav__ant-mini { width: 20px; height: 20px; border-radius: var(--radius-round); flex: none; }
+    .cnav__current { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--color-text); }
+    .cnav__chev { transition: rotate var(--duration-fast) ease; }
     .cnav__menu[open] .cnav__chev { rotate: 180deg; }
-    .cnav__list { padding: var(--space-3) 0 var(--space-5); }
-    .cnav__link { padding-block: var(--space-2); }
+    .cnav__trail { margin: var(--space-2) 0 var(--space-6); }
+    .cnav__link { padding-block: var(--space-1); }
   }
+  @media (prefers-reduced-motion: reduce) { .cnav__ant { transition: none; } }
 </style>

@@ -94,8 +94,8 @@ const projects = defineCollection({
       breadcrumb: z.array(z.string()).optional(),
       /** Statement headline (display font); falls back to `title` */
       statement: z.string().optional(),
-      /** "In a nutshell" pairs (Ownership, Platform, Status, Scope, Timeline): all optional */
-      nutshell: z.array(z.object({ label: z.string(), value: z.string() })).optional(),
+      /** "In a nutshell" pairs (Ownership, Platform, Scope, Timeline, Status, Tools): all optional */
+      nutshell: z.array(z.object({ label: z.string(), value: z.string(), href: z.string().optional() })).optional(),
       /** Chapter nav: ids match <Chapter id> / <SubChapter id> in the MDX */
       chapters: z
         .array(z.object({ id: z.string(), label: z.string(), children: z.array(z.object({ id: z.string(), label: z.string() })).optional() }))

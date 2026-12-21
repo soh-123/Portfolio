@@ -2,15 +2,16 @@
 /**
  * Chaptered case study template:
  * header (hero image, breadcrumb, statement) → In a nutshell → chapters with a
- * sticky chapter nav → next project. Content: one MDX file per project
+ * sticky ant-trail chapter nav → end card with the next project. Content: one MDX file per project
  * (template: chapters), using the components in src/components/case/.
  */
 import type { CollectionEntry } from "astro:content";
 import BaseLayout from "./BaseLayout.astro";
 import Showcase from "../components/case-study/Showcase.astro";
-import Glance from "../components/case/Glance.astro";
+import FrameCorners from "../components/FrameCorners.astro";
+import Nutshell from "../components/case/Nutshell.astro";
 import ChapterNav from "../components/case/ChapterNav.astro";
-import NextProject from "../components/case-study/NextProject.astro";
+import EndCard from "../components/case/EndCard.astro";
 
 interface Props { project: CollectionEntry<"projects"> }
 const { project } = Astro.props;
@@ -20,6 +21,7 @@ const ogImage = d.card.image?.src;
 <BaseLayout title={d.seoTitle ?? d.title} description={d.description} image={ogImage}>
   <article class="ct">
     <header class="ct__header">
+      {d.showcase && <FrameCorners class="ct__hero fc--phone-inset"><Showcase {...d.showcase} /></FrameCorners>}
       <div class="ct__heading">
         {d.breadcrumb && (
           <p class="t-meta ct__crumbs">
@@ -28,17 +30,7 @@ const ogImage = d.card.image?.src;
         )}
         <h1 class="t-hero ct__statement">{d.statement ?? d.title}</h1>
       </div>
-      {d.showcase && <div class="ct__hero"><Showcase {...d.showcase} /></div>}
-      {d.glance && (
-        <Glance
-          steps={[
-            { label: d.glance.problemLabel ?? "Problem", text: d.glance.problem },
-            { label: "What I did", text: d.glance.did },
-            { label: "Outcome", text: d.glance.outcome },
-          ]}
-          facts={d.nutshell ?? []}
-        />
-      )}
+      {d.nutshell && d.nutshell.length > 0 && <Nutshell items={d.nutshell} />}
     </header>
 
     <div class="ct__main">
@@ -46,7 +38,7 @@ const ogImage = d.card.image?.src;
       <div class="ct__chapters"><slot /></div>
     </div>
 
-    {d.next && <NextProject {...d.next} />}
+    {d.next && <EndCard {...d.next} />}
   </article>
 </BaseLayout>
 
@@ -61,8 +53,8 @@ const ogImage = d.card.image?.src;
     flex-direction: column;
     gap: var(--space-10);
   }
-  .ct__hero :global(.showcase-wrap) { padding: 0; }
-  .ct__hero :global(.showcase__phone) { max-width: 200px; }
+  :global(.ct__hero) :global(.showcase-wrap) { padding: 0; }
+  :global(.ct__hero) :global(.showcase__phone) { max-width: 200px; }
   .ct__heading { display: flex; flex-direction: column; gap: var(--space-5); }
   .ct__crumbs { display: flex; flex-wrap: wrap; }
   .ct__dot { white-space: pre; }
@@ -77,14 +69,14 @@ const ogImage = d.card.image?.src;
     grid-template-columns: 180px minmax(0, 1fr);
     column-gap: var(--space-12);
   }
-  .ct__chapters { display: flex; flex-direction: column; gap: 96px; min-width: 0; }
+  .ct__chapters { counter-reset: scene; display: flex; flex-direction: column; gap: 96px; min-width: 0; }
 
   @media (max-width: 1199.98px) {
     .ct__main { column-gap: var(--space-10); }
   }
   @media (max-width: 809.98px) {
     .ct__header { padding: var(--space-8) var(--space-8) var(--space-11); gap: var(--space-9); }
-    .ct__hero { margin-inline: calc(-1 * var(--space-8)); }
+    :global(.ct__hero) { margin-inline: calc(-1 * var(--space-8)); }
     .ct__main { grid-template-columns: 1fr; padding: 0 var(--space-8); row-gap: var(--space-9); }
     .ct__chapters { gap: 72px; }
   }

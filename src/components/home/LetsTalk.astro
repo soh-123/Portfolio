@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import SectionHeading from "../SectionHeading.astro";
 import TextRing from "../TextRing.astro";
 import CopyEmailIcon from "../CopyEmailIcon.astro";
 import { EMAIL } from "../../scripts/copy";
@@ -9,8 +10,7 @@ import ant from "../../assets/home/badge-ant.png";
   <div class="talk__inner">
     <div class="talk__text">
       <div class="talk__title">
-        <p class="t-label talk__eyebrow">End of trail // Let’s talk</p>
-        <h2 id="talk-title" class="t-hero talk__h2">Got a complex<br /><span class="talk__accent">system?</span> Let’s<br />make it simple.</h2>
+        <SectionHeading scene={2} name="Let’s talk" meta="End of trail" size="hero" id="talk-title">Got a complex<br /><span class="talk__accent">system?</span> Let’s<br />make it simple.</SectionHeading>
       </div>
       <div class="talk__email">
         <a class="t-body talk__link" href={`mailto:${EMAIL}`}>{EMAIL}</a>
@@ -39,9 +39,10 @@ import ant from "../../assets/home/badge-ant.png";
     align-items: center;
     gap: var(--space-10);
   }
-  .talk__text { display: flex; flex-direction: column; gap: var(--space-11); }
+  .talk__text { flex: 1; max-width: 560px; display: flex; flex-direction: column; gap: var(--space-11); }
   .talk__title { display: flex; flex-direction: column; gap: var(--space-7); }
-  .talk__accent { color: var(--color-accent-burgundy); }
+  .talk__title :global(.sh) { gap: var(--space-7); }
+  .talk__title :global(.talk__accent) { color: var(--color-accent-burgundy); }
   .talk__email { display: flex; align-items: center; gap: var(--space-7); color: var(--color-text); }
   .talk__link { color: var(--color-text); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: text-decoration-color var(--duration-base); }
   .talk__link:hover { text-decoration-color: currentColor; }

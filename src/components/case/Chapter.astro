@@ -1,18 +1,21 @@
 ---
-/** A chapter: short label (matches the chapter nav) + a sentence-long heading. */
-interface Props { id: string; label: string; title: string }
-const { id, label, title } = Astro.props;
+/**
+ * A chapter: a question label ("What was the problem?"), a statement headline
+ * (a sentence, never a label) and the content. `nav` is its name in the
+ * chapter nav (Situation, Task, Action, Result, Reflection, Appendix).
+ */
+interface Props { id: string; nav: string; question: string; title: string }
+const { id, nav, question, title } = Astro.props;
+import SectionHeading from "../SectionHeading.astro";
 ---
 <section class="chapter" id={id} data-chapter={id} aria-labelledby={`${id}-title`}>
-  <p class="t-label">{label}</p>
-  <h2 id={`${id}-title`} class="t-h2 chapter__title">{title}</h2>
+  <SectionHeading name={nav} meta={question} id={`${id}-title`}>{title}</SectionHeading>
   <div class="chapter__body"><slot /></div>
 </section>
 
 <style>
-  .chapter { display: flex; flex-direction: column; gap: var(--space-5); scroll-margin-top: var(--space-9); }
-  .chapter__title { max-width: var(--measure-long); text-wrap: balance; }
-  .chapter__body { display: flex; flex-direction: column; gap: var(--space-8); margin-top: var(--space-5); }
-  .chapter__body > :global(p) { max-width: var(--measure-long); }
+  .chapter { counter-increment: scene; display: flex; flex-direction: column; gap: var(--space-4); scroll-margin-top: var(--space-9); }
+  .chapter__body { display: flex; flex-direction: column; gap: var(--space-8); margin-top: var(--space-6); }
+  .chapter__body > :global(p), .chapter__body > :global(ul) { max-width: var(--measure-long); }
   @media (max-width: 809.98px) { .chapter { scroll-margin-top: 72px; } }
 </style>

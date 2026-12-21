@@ -1,0 +1,32 @@
+---
+/**
+ * Figma-style selection corners: four 8px L-marks around a hero image or key
+ * screenshot. Purely decorative. `inset` puts them inside the edge (full-bleed
+ * images on phones, where outside would be off screen).
+ */
+interface Props { class?: string; inset?: boolean }
+const { class: cls, inset = false } = Astro.props;
+---
+<div class:list={["fc", { "fc--inset": inset }, cls]}>
+  <slot />
+  <span class="fc__marks" aria-hidden="true"></span>
+</div>
+
+<style>
+  .fc { position: relative; --fc-off: -8px; --fc-c: var(--color-text-soft); }
+  .fc--inset { --fc-off: 8px; }
+  .fc__marks {
+    position: absolute; inset: var(--fc-off); pointer-events: none; opacity: 0.55;
+    --a: 8px;
+    background:
+      linear-gradient(var(--fc-c), var(--fc-c)) left top / var(--a) 1px no-repeat,
+      linear-gradient(var(--fc-c), var(--fc-c)) left top / 1px var(--a) no-repeat,
+      linear-gradient(var(--fc-c), var(--fc-c)) right top / var(--a) 1px no-repeat,
+      linear-gradient(var(--fc-c), var(--fc-c)) right top / 1px var(--a) no-repeat,
+      linear-gradient(var(--fc-c), var(--fc-c)) left bottom / var(--a) 1px no-repeat,
+      linear-gradient(var(--fc-c), var(--fc-c)) left bottom / 1px var(--a) no-repeat,
+      linear-gradient(var(--fc-c), var(--fc-c)) right bottom / var(--a) 1px no-repeat,
+      linear-gradient(var(--fc-c), var(--fc-c)) right bottom / 1px var(--a) no-repeat;
+  }
+  @media (max-width: 809.98px) { .fc { --fc-off: -6px; } .fc--inset, .fc.fc--phone-inset { --fc-off: 8px; } }
+</style>
