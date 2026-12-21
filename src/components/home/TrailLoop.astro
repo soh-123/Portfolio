@@ -5,17 +5,16 @@
  * fireflies in dark mode).
  * 1. It draws itself in (a mask reveals the dots).
  * 2. Then an amber copy blinks over it, like a beacon, until the visitor scrolls.
- * 3. On the first scroll the blinking stops, the trail bends down the right
- *    side and down, and the dots march along it like ants heading down.
- * Reduced motion: drawn complete, no blink or march; the downward tail shows at once.
+ * 3. On the first scroll the blinking stops and the dots march along the
+ *    trail like ants.
+ * Reduced motion: drawn complete, no blink or march.
  */
 const main = "M4 199.5 C40 189.4 48 153.4 70 130.4 C96 104.5 150 101.6 180 116 C214 133.3 214 173.6 186 177.9 C152 182.2 134 159.2 150 137.6 C170 105.9 222 87.2 272 88.6 C320 90.1 336 105.9 362 101.6 C402 97.3 422 80 440 58.4 C458 36.8 450 15.2 422 13.8 C388 12.3 386 39.7 410 58.4 C440 80 480 94.4 522 93 C580 90.8 618 59.8 648 36.8 C682 10.9 724 33.9 760 65.6 C792 94.4 846 97.3 874 72.8 C898 51.2 890 28.2 864 28.2 C838 28.2 836 52.6 862 65.6 C900 84.3 954 72.8 990 49.8";
-const tail = "M990 49.8 C1012 35.4 1018 72.8 1012 116 C1008 152 1006 180.8 1006 208.2";
 ---
 <div class="trail-loop" data-trail-loop aria-hidden="true">
-  <svg viewBox="0 0 1016 260" fill="none" preserveAspectRatio="xMidYMid meet">
+  <svg viewBox="0 0 994 210" fill="none" preserveAspectRatio="xMidYMid meet">
     <defs>
-      <linearGradient id="trail-sparkle" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1016" y2="0">
+      <linearGradient id="trail-sparkle" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="994" y2="0">
         <stop offset="0" style="stop-color: var(--sparkle-1)" />
         <stop offset="0.2" style="stop-color: var(--sparkle-2)" />
         <stop offset="0.4" style="stop-color: var(--sparkle-3)" />
@@ -23,23 +22,17 @@ const tail = "M990 49.8 C1012 35.4 1018 72.8 1012 116 C1008 152 1006 180.8 1006 
         <stop offset="0.8" style="stop-color: var(--sparkle-5)" />
         <stop offset="1" style="stop-color: var(--sparkle-6)" />
       </linearGradient>
-      <mask id="trail-reveal" maskUnits="userSpaceOnUse" x="-10" y="-10" width="1036" height="280">
+      <mask id="trail-reveal" maskUnits="userSpaceOnUse" x="-10" y="-10" width="1014" height="230">
         <path class="trail-loop__reveal" d={main} pathLength="1" stroke="#fff" stroke-width="14" stroke-linecap="round" />
-      </mask>
-      <mask id="trail-tail-reveal" maskUnits="userSpaceOnUse" x="-10" y="-10" width="1036" height="280">
-        <path class="trail-loop__tail-reveal" d={tail} pathLength="1" stroke="#fff" stroke-width="14" stroke-linecap="butt" />
       </mask>
     </defs>
     <path class="trail-loop__dots" d={main} mask="url(#trail-reveal)" />
     <path class="trail-loop__blink" d={main} />
-    <g class="trail-loop__down">
-      <path class="trail-loop__tail" d={tail} mask="url(#trail-tail-reveal)" />
-    </g>
   </svg>
 </div>
 
 <script>
-  // First scroll turns the blinking trail into a downward march
+  // First scroll stops the blink and sets the dots marching
   const el = document.querySelector<HTMLElement>("[data-trail-loop]");
   if (el) {
     const go = () => { el.classList.add("is-moving"); window.removeEventListener("scroll", onScroll); };
@@ -49,9 +42,9 @@ const tail = "M990 49.8 C1012 35.4 1018 72.8 1012 116 C1008 152 1006 180.8 1006 
 </script>
 
 <style>
-  .trail-loop { width: 100%; aspect-ratio: 1016 / 260; }
+  .trail-loop { width: 100%; aspect-ratio: 994 / 210; }
   .trail-loop svg { width: 100%; height: 100%; overflow: visible; }
-  .trail-loop__dots, .trail-loop__blink, .trail-loop__tail {
+  .trail-loop__dots, .trail-loop__blink {
     stroke-width: 3.6;
     stroke-linecap: round;
     stroke-dasharray: 0 9;
@@ -72,12 +65,9 @@ const tail = "M990 49.8 C1012 35.4 1018 72.8 1012 116 C1008 152 1006 180.8 1006 
   }
   @keyframes trail-blink { 0%, 100% { opacity: 0; } 18%, 32% { opacity: 1; } 50% { opacity: 0; } }
 
-  /* 3. On scroll: the trail bends down and the dots march */
-  .trail-loop__tail { stroke: var(--trail-color); }
-  .trail-loop__tail-reveal { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  /* 3. On scroll: the blink stops and the dots march */
   .is-moving .trail-loop__blink { animation: none; opacity: 0; }
-  .is-moving .trail-loop__tail-reveal { animation: trail-draw 0.9s cubic-bezier(0.45, 0, 0.2, 1) forwards; }
-  .is-moving .trail-loop__dots, .is-moving .trail-loop__tail { animation: trail-march 1.4s linear infinite; }
+  .is-moving .trail-loop__dots { animation: trail-march 1.4s linear infinite; }
   @keyframes trail-march { to { stroke-dashoffset: -18; } }
 
   /* Dark: fireflies, a warm core with a soft glow that breathes */
@@ -85,15 +75,14 @@ const tail = "M990 49.8 C1012 35.4 1018 72.8 1012 116 C1008 152 1006 180.8 1006 
     stroke: var(--firefly-core);
     filter: drop-shadow(0 0 1.5px var(--firefly-glow)) drop-shadow(0 0 4px rgb(255 196 80 / 0.5));
   }
-  :global(:root[data-theme="dark"]) .trail-loop__blink,
-  :global(:root[data-theme="dark"]) .trail-loop__tail {
+  :global(:root[data-theme="dark"]) .trail-loop__blink {
     stroke: var(--firefly-glow);
     filter: drop-shadow(0 0 4px rgb(255 196 80 / 0.6));
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .trail-loop__reveal, .trail-loop__tail-reveal { animation: none; stroke-dashoffset: 0; }
+    .trail-loop__reveal { animation: none; stroke-dashoffset: 0; }
     .trail-loop__blink { animation: none; opacity: 0; }
-    .is-moving .trail-loop__dots, .is-moving .trail-loop__tail, .is-moving .trail-loop__tail-reveal { animation: none; }
+    .is-moving .trail-loop__dots { animation: none; }
   }
 </style>
