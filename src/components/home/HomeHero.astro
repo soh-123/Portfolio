@@ -1,10 +1,10 @@
 ---
 /**
- * Home hero: centred column. Night banner, greeting with a small avatar,
+ * Home hero: centred column. Dotted trail, greeting with a small avatar,
  * where she is now, one paragraph, then two quiet links.
  */
 import { Image } from "astro:assets";
-import NightBanner from "./NightBanner.astro";
+import TrailLoop from "./TrailLoop.astro";
 import portrait from "../../assets/home/portrait.png";
 import { RESUME_URL as RESUME } from "../../data/links";
 
@@ -15,10 +15,11 @@ const now: { label: string; place: string; href?: string }[] = [
 ];
 ---
 <section class="hero" aria-labelledby="hero-title">
-  <div class="hero__banner appear-soft">
-    <NightBanner caption="Barcelona // NMLA-01" />
+  <div class="hero__banner">
+    <TrailLoop />
   </div>
   <div class="hero__col appear">
+    <p class="t-label">Barcelona // NMLA-01</p>
     <h1 id="hero-title" class="t-hero hero__hi">
       Hi, I’m
       <Image src={portrait} alt="" width={64} height={64} densities={[1, 2]} class="hero__avatar" loading="eager" />
@@ -54,7 +55,7 @@ const now: { label: string; place: string; href?: string }[] = [
     align-items: center;
     gap: var(--space-10);
   }
-  .hero__banner { width: 100%; max-width: 680px; }
+  .hero__banner { width: 100%; max-width: 540px; }
   .hero__col { width: 100%; max-width: 520px; display: flex; flex-direction: column; gap: var(--space-5); }
 
   .hero__hi { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.3em; }
@@ -87,10 +88,8 @@ const now: { label: string; place: string; href?: string }[] = [
   .hero__links a { color: var(--color-text-soft); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: color var(--duration-fast) ease, text-decoration-color var(--duration-fast) ease; }
   .hero__links a:hover { color: var(--color-text); text-decoration-color: currentColor; }
 
-  /* Entrance: banner fades in, text rises a little after */
-  .appear-soft { animation: hero-fade 1s var(--ease-out) 0.1s both; }
-  .appear { animation: hero-appear 0.9s var(--ease-out) 0.35s both; }
-  @keyframes hero-fade { from { opacity: 0; scale: 0.98; } }
+  /* Entrance: the trail draws itself, the text rises a little after */
+  .appear { animation: hero-appear 0.9s var(--ease-out) 0.5s both; }
   @keyframes hero-appear { from { opacity: 0; transform: translateY(24px); } }
 
   @media (max-width: 809.98px) {

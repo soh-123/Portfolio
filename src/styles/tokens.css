@@ -113,6 +113,9 @@
   /* About photo: Framer shadow stack */
   --shadow-about-photo: 0.8px 0.3px 0.85px -0.75px rgb(0 0 0 / 0.18), 2.18px 0.81px 2.32px -1.5px rgb(0 0 0 / 0.18), 4.78px 1.77px 5.1px -2.25px rgb(0 0 0 / 0.17), 10.62px 3.93px 11.33px -3px rgb(0 0 0 / 0.14), 27px 10px 28.79px -3.75px rgb(0 0 0 / 0.06);
 
+  /* ── Logo yellow (Home hero trail) ── */
+  --color-logo-yellow: rgb(230 168 60);
+
   /* ── Process steps ("At a glance": problem → what I did → outcome) ── */
   --step-1: rgb(190 60 30);    /* problem: rust */
   --step-2: rgb(161 98 7);     /* what I did: amber */

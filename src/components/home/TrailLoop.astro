@@ -1,0 +1,38 @@
+---
+/**
+ * Home hero visual: a dotted trail with two loops, in the logo yellow.
+ * It draws itself in once (a mask reveals the dots along the path);
+ * reduced motion shows it complete.
+ */
+const d = "M4 326 C40 312 48 262 70 230 C96 194 150 190 180 210 C214 234 214 290 186 296 C152 302 134 270 150 240 C170 196 222 170 272 172 C320 174 336 196 362 190 C402 184 422 160 440 130 C458 100 450 70 422 68 C388 66 386 104 410 130 C440 160 480 180 522 178 C580 175 618 132 648 100";
+---
+<div class="trail-loop" aria-hidden="true">
+  <svg viewBox="0 0 652 330" fill="none" preserveAspectRatio="xMidYMid meet">
+    <defs>
+      <mask id="trail-reveal" maskUnits="userSpaceOnUse" x="0" y="0" width="652" height="330">
+        <path class="trail-loop__reveal" d={d} pathLength="1" stroke="#fff" stroke-width="14" stroke-linecap="round" />
+      </mask>
+    </defs>
+    <path class="trail-loop__dots" d={d} mask="url(#trail-reveal)" />
+  </svg>
+</div>
+
+<style>
+  .trail-loop { width: 100%; aspect-ratio: 652 / 330; }
+  .trail-loop svg { width: 100%; height: 100%; overflow: visible; }
+  .trail-loop__dots {
+    stroke: var(--color-logo-yellow);
+    stroke-width: 3.6;
+    stroke-linecap: round;
+    stroke-dasharray: 0 9;
+  }
+  .trail-loop__reveal {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: trail-draw 2.6s cubic-bezier(0.45, 0, 0.2, 1) 0.2s forwards;
+  }
+  @keyframes trail-draw { to { stroke-dashoffset: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .trail-loop__reveal { animation: none; stroke-dashoffset: 0; }
+  }
+</style>
