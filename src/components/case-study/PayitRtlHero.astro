@@ -60,8 +60,8 @@ const ar = { lang: "ar", dir: "rtl", label: "العربية · من اليمين
     color: rgb(255 255 255);
   }
   .rtlh__brand { font-weight: var(--weight-medium); }
-  .rtlh__num { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.06em; align-self: flex-start; }
-  [dir="rtl"] .rtlh__num { align-self: flex-end; }
+  .rtlh__num { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.06em; width: 100%; text-align: left; }
+  [dir="rtl"] .rtlh__num { text-align: right; }
   .rtlh__row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   .rtlh__amt { font-family: var(--font-mono); font-size: 10.5px; color: rgb(90 80 110); }
   .rtlh__go { color: rgb(90 80 110); }
