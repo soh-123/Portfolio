@@ -18,23 +18,22 @@ const { quotes } = Astro.props;
   .quotes {
     list-style: none;
     display: flex;
-    gap: 30px;
-    padding: 40px;
-    width: 923px;
-    max-width: 100%;
+    gap: 20px;
+    padding: 32px 24px;
+    width: 100%;
     overflow: hidden;
   }
   .quote {
-    flex: none;
-    width: 281px;
-    height: 315px;
-    padding: 40px;
+    flex: 1 1 0;
+    min-width: 0;
+    height: 290px;
+    padding: 32px 28px;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 60px;
-    border-radius: 50px;
+    gap: 40px;
+    border-radius: 40px;
     background: var(--q-bg);
     transform: rotate(var(--rot));
   }
@@ -46,11 +45,11 @@ const { quotes } = Astro.props;
   /* Framer stacks the cards from tablet down: content-sized on tablet, fixed size on phone */
   @media (max-width: 1199.98px) {
     .quotes { width: 100%; flex-direction: column; align-items: center; }
-    .quote { width: auto; height: auto; }
+    .quote { flex: none; width: auto; height: auto; }
     .quote__text, .quote__cite { width: 208px; }
   }
   @media (max-width: 809.98px) {
-    .quote { width: 281px; height: 315px; }
+    .quote { width: 281px; max-width: 100%; height: 315px; }
   }
   @media (prefers-reduced-motion: no-preference) {
     .quote { transition: transform var(--duration-spring) var(--ease-spring); }
