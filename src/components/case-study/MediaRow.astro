@@ -36,11 +36,9 @@ const max = Math.min(1200, src.width);
 <style>
   .media-row {
     display: flex;
-    align-items: center;
-    gap: var(--mr-gap);
-    padding: var(--mr-pad);
-    height: var(--mr-box);
-    overflow: hidden;
+    align-items: flex-start;
+    gap: var(--space-8);
+    padding-block: var(--mr-pad);
   }
   .media-row.reverse { flex-direction: row-reverse; }
   .media-row__img, .media-row__text { flex: 1 1 0; min-width: 0; }

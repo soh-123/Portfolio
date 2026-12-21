@@ -8,7 +8,7 @@
 import type { CollectionEntry } from "astro:content";
 import BaseLayout from "./BaseLayout.astro";
 import Showcase from "../components/case-study/Showcase.astro";
-import Nutshell from "../components/case/Nutshell.astro";
+import Glance from "../components/case/Glance.astro";
 import ChapterNav from "../components/case/ChapterNav.astro";
 import NextProject from "../components/case-study/NextProject.astro";
 
@@ -29,7 +29,16 @@ const ogImage = d.card.image?.src;
         <h1 class="t-hero ct__statement">{d.statement ?? d.title}</h1>
       </div>
       {d.showcase && <div class="ct__hero"><Showcase {...d.showcase} /></div>}
-      {d.nutshell && d.nutshell.length > 0 && <Nutshell items={d.nutshell} />}
+      {d.glance && (
+        <Glance
+          steps={[
+            { label: d.glance.problemLabel ?? "Problem", text: d.glance.problem },
+            { label: "What I did", text: d.glance.did },
+            { label: "Outcome", text: d.glance.outcome },
+          ]}
+          facts={d.nutshell ?? []}
+        />
+      )}
     </header>
 
     <div class="ct__main">

@@ -45,7 +45,7 @@ const widths = [400, 800, 1200, 1600].filter((x) => x < max).concat(max);
 
 <style>
   .fig-wrap { display: flex; }
-  .fig-wrap.has-frame { height: var(--frame-h); align-items: center; justify-content: center; }
+  .fig-wrap.has-frame { height: var(--frame-h); align-items: center; justify-content: flex-start; }
   .fig {
     width: var(--fig-w);
     max-width: min(100%, var(--fig-mw));

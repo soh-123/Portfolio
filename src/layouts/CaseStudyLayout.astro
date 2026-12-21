@@ -7,7 +7,7 @@ import type { CollectionEntry } from "astro:content";
 import BaseLayout from "./BaseLayout.astro";
 import Showcase from "../components/case-study/Showcase.astro";
 import MetaRow from "../components/case-study/MetaRow.astro";
-import AtAGlance from "../components/case-study/AtAGlance.astro";
+import Glance from "../components/case/Glance.astro";
 import NextProject from "../components/case-study/NextProject.astro";
 
 interface Props { project: CollectionEntry<"projects"> }
@@ -30,8 +30,18 @@ const ogImage = d.card.image?.src;
 
     <div class="case__body">
       {d.showcase && <Showcase {...d.showcase} />}
-      {d.meta && d.details === "row" && <MetaRow items={d.meta} />}
-      {d.glance && <AtAGlance {...d.glance} />}
+      {d.glance ? (
+        <div class="case__glance">
+          <Glance
+            steps={[
+              { label: d.glance.problemLabel ?? "Problem", text: d.glance.problem },
+              { label: "What I did", text: d.glance.did },
+              { label: "Outcome", text: d.glance.outcome },
+            ]}
+            facts={d.meta ?? []}
+          />
+        </div>
+      ) : d.meta && d.details === "row" && <MetaRow items={d.meta} />}
       <slot />
       {d.next && <NextProject {...d.next} />}
     </div>
@@ -52,9 +62,11 @@ const ogImage = d.card.image?.src;
   .case__intro { max-width: var(--measure-long); }
   .case__intro p + p { margin-top: var(--space-7); }
   .case__body { padding-block: 40px; }
+  .case__glance { width: 100%; max-width: var(--container-max); margin-inline: auto; padding: 0 32px 72px; }
 
   @media (max-width: 809.98px) {
     .case__header { padding: 32px var(--space-8); }
+    .case__glance { padding: 0 var(--space-8) 48px; }
     .is-narrow-text :global(.case-section > :is(p, h3, .rich:not(.no-narrow))) { max-width: 328px; }
   }
 </style>

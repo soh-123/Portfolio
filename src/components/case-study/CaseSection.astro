@@ -21,10 +21,9 @@ const { title, loose = false, nested = false, ptop } = Astro.props;
   .case-section.is-loose { gap: 33px; }
   .case-section__title { max-width: var(--measure-long); }
   .case-section > :global(p) { max-width: var(--measure-long); }
-  /* inside <Split>: the column already has the page padding */
-  .case-section.is-nested { max-width: none; margin: 0; padding: 0 0 48px; }
+  /* `nested` sections (formerly inside the <Split> side column) now use the normal column */
   @media (max-width: 809.98px) {
-    .case-section:not(.is-nested) { padding-inline: var(--space-8); }
+    .case-section { padding-inline: var(--space-8); }
     /* extra top space on phone, set per section in Framer */
     .case-section.has-ptop { padding-top: var(--ptop); }
   }
