@@ -7,12 +7,15 @@
 import { Image } from "astro:assets";
 import TrailLoop from "./TrailLoop.astro";
 import portrait from "../../assets/home/portrait.png";
+import nextra from "../../assets/logos/nextra.svg?url";
+import gt from "../../assets/logos/georgia-tech.png?url";
 import { RESUME_URL as RESUME } from "../../data/links";
 
 // Where she is now: role or study, then the place as a chip (a link when it has an href)
-const now: { label: string; place: string; href?: string }[] = [
-  { label: "Currently designing", place: "Nextra" },
-  { label: "Master’s in HCI", place: "Georgia Tech", href: "https://www.gatech.edu" },
+// On hover (or keyboard focus, for the link) the chip tilts and the logo pops in
+const now: { label: string; place: string; href?: string; logo: string; tilt: number }[] = [
+  { label: "Currently designing", place: "Nextra", logo: nextra, tilt: -4 },
+  { label: "Master’s in HCI", place: "Georgia Tech", href: "https://www.gatech.edu", logo: gt, tilt: 4 },
 ];
 ---
 <section class="hero" aria-labelledby="hero-title">
@@ -31,8 +34,8 @@ const now: { label: string; place: string; href?: string }[] = [
         <li class="hero__now-item">
           <span class="t-meta hero__now-label">{n.label}</span>
           {n.href
-            ? <a class="t-meta hero__chip" href={n.href} target="_blank" rel="noopener noreferrer">@ {n.place}<span class="sr-only"> (opens in a new tab)</span></a>
-            : <span class="t-meta hero__chip">@ {n.place}</span>}
+            ? <a class="t-meta hero__chip" style={`--tilt: ${n.tilt}deg`} href={n.href} target="_blank" rel="noopener noreferrer"><img src={n.logo} alt="" width="20" height="13" class="hero__logo" />@ {n.place}<span class="sr-only"> (opens in a new tab)</span></a>
+            : <span class="t-meta hero__chip" style={`--tilt: ${n.tilt}deg`}><img src={n.logo} alt="" width="20" height="13" class="hero__logo" />@ {n.place}</span>}
         </li>
       ))}
     </ul>
@@ -74,13 +77,29 @@ const now: { label: string; place: string; href?: string }[] = [
   .hero__now { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-7); row-gap: var(--space-3); padding: 0; list-style: none; }
   .hero__now-item { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
   .hero__chip {
+    display: inline-block;
     padding: 1px 8px;
     border-radius: var(--radius-sm);
     background: var(--color-surface-pill);
     border: 1px solid var(--color-border-card);
     color: var(--color-text);
     white-space: nowrap;
-    transition: background-color var(--duration-base) var(--ease-out);
+    transition: background-color var(--duration-base) var(--ease-out), border-color var(--duration-base) ease, rotate var(--duration-spring) var(--ease-spring);
+  }
+  .hero__logo {
+    display: inline-block; vertical-align: -2px; width: 0; height: 13px; margin-right: 0;
+    object-fit: contain; opacity: 0; scale: 0.4;
+    transition: width var(--duration-base) ease, margin-right var(--duration-base) ease, opacity var(--duration-base) ease, scale var(--duration-spring) var(--ease-spring);
+  }
+  @media (hover: hover) {
+    .hero__chip:hover { rotate: var(--tilt); border-color: var(--color-note); }
+    .hero__chip:hover .hero__logo { width: 20px; margin-right: 5px; opacity: 1; scale: 1; }
+  }
+  .hero__chip:focus-visible { rotate: var(--tilt); border-color: var(--color-note); }
+  .hero__chip:focus-visible .hero__logo { width: 20px; margin-right: 5px; opacity: 1; scale: 1; }
+  @media (prefers-reduced-motion: reduce) {
+    .hero__chip, .hero__logo { transition: none; }
+    .hero__chip:hover, .hero__chip:focus-visible { rotate: none; }
   }
   a.hero__chip:hover { background: var(--color-surface-card); }
 
