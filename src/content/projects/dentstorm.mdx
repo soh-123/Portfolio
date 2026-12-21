@@ -14,22 +14,37 @@ card:
 seoTitle: Dental Management System
 description: "DentStorm is a clinic management solution designed specifically for solo and small-office dentists. It focuses on reducing administrative workload, optimizing daily operations, "
 
-intro: "DentStorm is a clinic management solution designed specifically for solo and small-office dentists. It focuses on reducing administrative workload, optimizing daily operations, and improving patient follow-up, all through a simple, user-friendly experience that requires no formal training."
+template: chapters
+breadcrumb: ["Medical", "Clinic management", "Solo and small-office dentists"]
+statement: A clinic tool small practices can use with no training.
 showcase:
   kind: image
   images:
     - image: ../../assets/projects/dentstorm/showcase.png
       alt: DentStorm clinic management screens
-details: split
-meta:
-  - { label: Role, value: UI/ UX Designer }
-  - { label: Industry, value: Medical }
-  - { label: Tools, value: "Figma, Miro" }
-  - { label: Time, value: 4 weeks }
-glance:
-  problem: "Admin work takes almost half a solo dentist’s working hours, and most clinic software is complicated and needs training."
-  did: "Studied dentists’ workflows and competitors, built a persona and task flow, and designed the dashboard, patient profile and patient messaging in 4 weeks."
-  outcome: "A self-guided clinic tool with no training needed: patient history, treatment plans and new appointments on one page, and follow-ups straight from messages."
+impact:
+  groups:
+    - label: Ownership
+      bullets:
+        - "**Workflow and competitor research**, a persona and a task flow, in 4 weeks."
+    - label: Interaction & systems
+      bullets:
+        - "**One page per patient**: history, treatment plans and new appointments."
+        - "**Follow-ups straight from messages**, with no training needed."
+  outcome:
+    - { label: Platform, value: "Clinic management tool" }
+    - { label: Timeline, value: "4 weeks" }
+chapters:
+  - { id: situation, label: Situation }
+  - { id: task, label: Task }
+  - id: action
+    label: Action
+    children:
+      - { id: research, label: Research }
+      - { id: flow, label: Task flow }
+      - { id: screens, label: Screens }
+  - { id: result, label: Result }
+  - { id: reflection, label: Reflection }
 next:
   title: 100 Days of Vector →
   href: /projects/100-days-of-vector
@@ -49,167 +64,141 @@ import dashboard2 from "../../assets/projects/dentstorm/dashboard-2.png";
 import patientProfile from "../../assets/projects/dentstorm/patient-profile.png";
 import messages from "../../assets/projects/dentstorm/messages.png";
 
-<Split meta={frontmatter.meta}>
+<Chapter id="situation" nav="Situation" question="What was the problem?" title="Admin work takes almost half a dentist’s working hours.">
 
-<CaseSection title="Challenge" nested>
+Small dental practices struggle with time-consuming admin tasks that reduce the time spent with patients.
 
-<Rich tone="secondary" wp="328px">
+<CaseFigure wide tag="Problem" caption="Time spent by dentists: 27% with patients, 49% on admin work (American Medical Association)." images={[
+  { src: challenge, alt: "Time spent by dentists: 27% interacting with patients, 49% on administrative work (American Medical Association)" },
+]} />
 
-Small dental practices struggle with time-consuming administrative tasks that reduce the time spent with patients.
+They need a tool that simplifies operations, reduces manual work and supports efficient patient follow-up.
 
-</Rich>
+</Chapter>
 
-<Figure src={challenge} alt="Time spent by dentists: 27% interacting with patients, 49% on administrative work (American Medical Association)" h={201} hp={116} r="16px" />
+<Chapter id="task" nav="Task" question="What did I need to do?" title="Design an all-in-one clinic tool that needs no training.">
 
-<Rich tone="secondary" wp="322px">
+DentStorm is a clinic management tool for solo and small-office dentists. The concept is built around clarity, speed and professional simplicity, delivering only what is truly needed.
 
-There is a clear need for a solution that simplifies operations, reduces manual work, and supports efficient patient follow-up.
+<FactPairs pairs={[
+  { label: "Automate", value: "Daily clinic tasks, to save time" },
+  { label: "Track", value: "Patient medical plans and follow-ups" },
+  { label: "Self-guided", value: "Onboarding with no training required" },
+  { label: "Focus", value: "More on patient care, less on paperwork" },
+]} />
 
-</Rich>
+</Chapter>
 
-</CaseSection>
+<Chapter id="action" nav="Action" question="How did I approach it?" title="Study the dentist’s day, then design only what it needs.">
 
-<CaseSection title="Solution" nested>
+<SubChapter id="research" nav="Research" question="How do dentists work?" title="Solo dentists run the whole clinic themselves.">
 
-<Rich tone="secondary" wp="320px">
+Admin work takes almost half the working hours. Solo dentists manage clinic operations entirely themselves, and tasks run into after-hours, increasing stress and burnout.
 
-DentStorm provides an all-in-one platform that helps dentists:
+<CaseFigure maxWidth={300} tag="Context" caption="A dental treatment room." images={[
+  { src: workflow, alt: "A dental treatment room with a dentist’s chair" },
+]} />
 
-- Automate daily clinic tasks to save time
-- Track patient medical plans and maintain follow-ups
-- Get started quickly through self-guided onboarding with no training required
-- Focus more on patient care and less on paperwork
+The dental software market is large and competitive. Most systems are complicated and need training, and very few support quick self-learning.
 
-The concept is built around clarity, speed, and professional simplicity — delivering only what is truly needed.
+<CaseFigure wide tag="Competitors" caption="Curve Hero, Dentrix and Eagle Soft." images={[
+  { src: competitors, alt: "Competitors: Curve Hero, Dentrix and Eagle Soft" },
+]} />
 
-</Rich>
+<DecisionBlock
+  options="A full system that needs training, like most competitors, or a lightweight tool people learn on their own"
+  chose="A lightweight, self-guided tool"
+  because="Most systems are complicated and need training, and very few support quick self-learning"
+/>
 
-</CaseSection>
+<CaseFigure wide tag="Persona" caption="A dentist’s background, pain points and goals." images={[
+  { src: persona, alt: "Persona: Miguel Connelly, a dentist, with his background, pain points and goals" },
+]} />
 
-</Split>
+<CaseFigure wide tag="Insights" caption="Appointments, patient data and communications." images={[
+  { src: insights, alt: "Insight themes from research: appointments, patient data and communications" },
+]} />
 
-<CaseSection title="Research">
+Dentists need a lightweight, intuitive tool that fits real clinic workflows and removes unnecessary complexity.
 
-#### Understanding Dentists’ Workflow
+</SubChapter>
 
-<Grid cols={2} gap={10}>
+<SubChapter id="flow" nav="Task flow" question="How does the app fit the day?" title="Storyboards and a task flow, before any screen.">
 
-<Rich tone="muted" width="70.2%">
+I storyboarded how a dentist uses the app to manage patients and appointments, close-up and across the whole day.
 
-- Admin work takes almost half the working hours
-
-{/* Framer splits this list in two, with a paragraph space between */}
-
-- Solo dentists manage clinic operations entirely themselves
-- Tasks extend into after-hours, increasing stress and burnout
-
-</Rich>
-
-<Figure src={workflow} alt="A dental treatment room with a dentist’s chair" w={306} h={322} r="16px" hp={240} frame={192.5} framep={240} />
-
-</Grid>
-
-#### Competitive Findings
-
-<Figure src={competitors} alt="Competitors: Curve Hero, Dentrix and Eagle Soft" h={217} hp={162} r="16px" />
-
-<Rich tone="secondary">
-
-- The dental software market is large and competitive
-- Most systems are complicated and require training
-- Very few support quick **self-learning adoption**
-
-</Rich>
-
-#### Persona
-
-<Figure src={persona} alt="Persona: Miguel Connelly, a dentist, with his background, pain points and goals" h={443} hp={208} r="16px" />
-
-#### Insights
-
-<Figure src={insights} alt="Insight themes from research: appointments, patient data and communications" h={282} hp={154} r="16px" />
-
-Dentists need a lightweight, intuitive tool that aligns with real clinic workflows and eliminates unnecessary complexity.
-
-</CaseSection>
-
-<CaseSection title="Design">
-
-<Rich tone="secondary" wt="593px">
-
-The concept focused on designing a streamlined and efficient clinic management experience, enabling dentists to effortlessly handle patient records, treatment plans, and follow-ups. The interface supports intuitive navigation, clear task visibility, and quick access to essential actions.
-
-</Rich>
-
-<ImageRow gap={10} h={298} ht={269} t1={[386, 222]} hp={232} boxp={298} pw={353} r="16px" phone="first" images={[
+<CaseFigure maxWidth={360} tag="Storyboard" caption="Close-up, and the big picture of a dentist’s day." images={[
   { src: design1, alt: "Hand-drawn storyboard: a dentist uses the app to manage his patients and appointments, close-up" },
   { src: design2, alt: "Hand-drawn storyboard: the big picture of a dentist’s day with the app" },
 ]} />
 
-<Rich tone="secondary" wt="593px">
+The task flow helped me see the experience from the dentist’s side, and decide how to fit in the features that matter most.
 
-Developing the task flow helped me understand the experience from the user’s perspective, structure the app logically, and determine the best approach to integrate features that matter most to dentists.
+<CaseFigure wide tag="Task flow" caption="From the doctor dashboard to schedule, patients, messages, payments and settings." images={[
+  { src: taskFlow, alt: "Task flow from the doctor dashboard to schedule, patients, messages, payments and settings" },
+]} />
 
-</Rich>
+<CaseFigure wide tag="Design system" caption="Colors, the Poppins font and UI elements." images={[
+  { src: designSystem, alt: "DentStorm design system: colors, Poppins font and UI elements" },
+]} />
 
-<Figure src={taskFlow} alt="Task flow from the doctor dashboard to schedule, patients, messages, payments and settings" ht={393} hp={184} r="40px" />
+</SubChapter>
 
-#### Design System
+<SubChapter id="screens" nav="Screens" question="What does the dentist get?" title="The clinic, a patient and a conversation, each on one screen.">
 
-<Figure src={designSystem} alt="DentStorm design system: colors, Poppins font and UI elements" ht={229} hp={156} r="40px" />
+<DesignMove n="01" title="Dashboard">
 
-<Rich tone="secondary" wt="593px">
+Manage everything in the clinic, with minimal cognitive load.
 
-**Dashboard**
+<CaseFigure wide frame tag="Dashboard" caption="Patient statistics, approval requests, today’s schedule and income." images={[
+  { src: dashboard1, alt: "Dashboard with patient statistics, approval requests, today’s schedule and income" },
+]} />
 
-</Rich>
+<CaseFigure wide tag="Calendar" caption="Appointments, week view." images={[
+  { src: dashboard2, alt: "Appointments calendar, week view" },
+]} />
 
-<Rich tone="secondary" wt="593px">
+</DesignMove>
 
-Manage everything in the clinic, minimal cognitive load 
+<DesignMove n="02" title="Patient profile">
 
-</Rich>
+The patient’s history, treatment plan and new appointments, all from the same page.
 
-<Figure src={dashboard1} alt="Dashboard with patient statistics, approval requests, today’s schedule and income" ht={410} hp={231} r="16px" />
+<CaseFigure wide tag="Patient" caption="Contact details, treatment plan and appointments." images={[
+  { src: patientProfile, alt: "Patient profile with contact details, treatment plan and appointments" },
+]} />
 
-<Figure src={dashboard2} alt="Appointments calendar, week view" ht={391} hp={250} r="16px" />
+</DesignMove>
 
-<Rich tone="secondary" wt="593px">
+<DesignMove n="03" title="Contact with patients">
 
-**Patient Profile**
+Follow up online and share documents with patients. Schedule instantly from the messages.
 
-</Rich>
+<CaseFigure wide tag="Messages" caption="Messages, and a video call with a patient." images={[
+  { src: messages, alt: "Messages screen and a video call with a patient" },
+]} />
 
-<Rich tone="secondary" wt="593px">
+</DesignMove>
 
-Check the patient’s history, patient plan and adding new appointment from the same page.
+</SubChapter>
 
-</Rich>
+</Chapter>
 
-<Figure src={patientProfile} alt="Patient profile with contact details, treatment plan and appointments" ht={413} hp={238} r="16px" />
+<Chapter id="result" nav="Result" question="Where did it land?" title="A self-guided clinic tool, with no training needed.">
 
-<Rich tone="secondary" wt="593px">
+<FactPairs pairs={[
+  { label: "One page", value: "Patient history, treatment plans and new appointments" },
+  { label: "From messages", value: "Follow-ups and instant scheduling" },
+]} />
 
-**Contact with patients**
+</Chapter>
 
-</Rich>
+<Chapter id="reflection" nav="Reflection" question="What did I learn?" title="Simpler tools give healthcare professionals their time back.">
 
-<Rich tone="secondary" wt="593px">
+<LearningCards cards={[
+  { title: "Simplify the tool", text: "Simplifying digital tools for healthcare professionals can improve their daily workflow and reduce operational stress." },
+  { title: "Design for self-guided use", text: "Focusing on usability, automation and self-guided adoption helps small practices run more efficiently." },
+  { title: "Give time back", text: "The point is more time where it matters most: caring for patients." },
+]} />
 
-Online follow up and share documents with patients, Instant schedule from the messages.
-
-</Rich>
-
-<Figure src={messages} alt="Messages screen and a video call with a patient" ht={383} hp={219} r="16px" />
-
-</CaseSection>
-
-<CaseSection title="Conclusion">
-
-<Rich tone="secondary">
-
-DentStorm demonstrates how simplifying digital tools for healthcare professionals can significantly improve their daily workflow and reduce operational stress. By focusing on usability, automation, and self-guided adoption, the solution empowers small dental practices to operate more efficiently and spend more time where it matters most — caring for their patients.
-
-</Rich>
-
-</CaseSection>
+</Chapter>
