@@ -72,6 +72,7 @@ const links = [
     line-height: 1;
     font-weight: var(--weight-regular);
     color: var(--color-text);
+    white-space: nowrap;
   }
 
   /* Phone (Framer "Phone" variant): logo only, smaller secondary-colour links */
@@ -83,6 +84,12 @@ const links = [
     }
     .nav__right { gap: 14px; }
     .nav__links { gap: 14px; }
-    .nav__link { color: var(--color-text-soft); }
+    .nav__link { padding-inline: var(--space-2); color: var(--color-text-soft); }
+  }
+  /* Very narrow phones: tighter nav so the switch still fits */
+  @media (max-width: 374px) {
+    .nav__inner { padding-inline: var(--space-6); }
+    .nav__right, .nav__links { gap: var(--space-2); }
+    .nav__link { padding-inline: var(--space-1); }
   }
 </style>

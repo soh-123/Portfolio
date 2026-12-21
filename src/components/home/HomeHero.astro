@@ -1,8 +1,11 @@
 ---
+/**
+ * Home hero: centred column. Night banner, greeting with a small avatar,
+ * where she is now, one paragraph, then two quiet links.
+ */
 import { Image } from "astro:assets";
-import PillLink from "../PillLink.astro";
+import NightBanner from "./NightBanner.astro";
 import portrait from "../../assets/home/portrait.png";
-
 import { RESUME_URL as RESUME } from "../../data/links";
 
 // Where she is now: role or study, then the place as a chip (a link when it has an href)
@@ -12,35 +15,31 @@ const now: { label: string; place: string; href?: string }[] = [
 ];
 ---
 <section class="hero" aria-labelledby="hero-title">
-  <div class="hero__content appear">
-    <p class="t-label hero__eyebrow">Barcelona // NMLA-01</p>
-    <div class="hero__text">
-      <h1 id="hero-title" class="sr-only">Sohier Lotfy</h1>
-      <p class="t-hero hero__line">I'm a product designer with an engineering background, focused on turning complex systems into clear flows, states and design systems.</p>
-      <ul class="hero__now" role="list">
-        {now.map((n) => (
-          <li class="hero__now-item">
-            <span class="t-meta hero__now-label">{n.label}</span>
-            {n.href
-              ? <a class="t-meta hero__chip" href={n.href} target="_blank" rel="noopener noreferrer">@ {n.place}<span class="sr-only"> (opens in a new tab)</span></a>
-              : <span class="t-meta hero__chip">@ {n.place}</span>}
-          </li>
-        ))}
-      </ul>
-      <div class="hero__actions">
-        <PillLink href="/#work">See my work</PillLink>
-        <PillLink href={RESUME} external variant="plain">Resume ↗</PillLink>
-      </div>
-    </div>
+  <div class="hero__banner appear-soft">
+    <NightBanner caption="Barcelona // NMLA-01" />
   </div>
-
-  <div class="hero__graphic">
-    <svg class="hero__path" width="297" height="287" viewBox="0 0 297 287" fill="none" aria-hidden="true">
-      <path d="M297 0V187C297 242.228 252.228 287 197 287H0" stroke-width="3" stroke-dasharray="6 6" />
-    </svg>
-    <Image src={portrait} alt="Portrait of Sohier Lotfy" width={330} height={330} densities={[1, 2]} class="hero__portrait" loading="eager" fetchpriority="high" />
-    <p class="t-label hero__label hero__label--long" aria-hidden="true">Long: curious_mind</p>
-    <p class="t-label hero__label hero__label--lat" aria-hidden="true">Lat: human scale</p>
+  <div class="hero__col appear">
+    <h1 id="hero-title" class="t-hero hero__hi">
+      Hi, I’m
+      <Image src={portrait} alt="" width={64} height={64} densities={[1, 2]} class="hero__avatar" loading="eager" />
+      Sohier<span class="sr-only"> Lotfy</span>
+    </h1>
+    <ul class="hero__now" role="list">
+      {now.map((n) => (
+        <li class="hero__now-item">
+          <span class="t-meta hero__now-label">{n.label}</span>
+          {n.href
+            ? <a class="t-meta hero__chip" href={n.href} target="_blank" rel="noopener noreferrer">@ {n.place}<span class="sr-only"> (opens in a new tab)</span></a>
+            : <span class="t-meta hero__chip">@ {n.place}</span>}
+        </li>
+      ))}
+    </ul>
+    <p class="t-body-long hero__intro">I'm a product designer with an engineering background, focused on turning complex systems into clear flows, states and design systems.</p>
+    <p class="t-body hero__links">
+      <a href="/#work">See my work</a>
+      <span aria-hidden="true">·</span>
+      <a href={RESUME} target="_blank" rel="noopener">Resume ↗<span class="sr-only"> (opens in a new tab)</span></a>
+    </p>
   </div>
 </section>
 
@@ -49,67 +48,52 @@ const now: { label: string; place: string; href?: string }[] = [
     width: 100%;
     max-width: var(--container-max);
     margin-inline: auto;
-    padding: var(--space-12) 32px;
-    display: grid;
-    grid-template-columns: 1fr 370px;
-    overflow: hidden;
+    padding: var(--space-8) 32px var(--space-12);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-10);
   }
-  .hero__content { display: flex; flex-direction: column; gap: 29px; padding-right: var(--space-11); }
-  .hero__text { display: flex; flex-direction: column; gap: var(--space-7); padding-block: 27px; }
-  .hero__line { max-width: var(--measure-short); text-wrap: pretty; }
-  .hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-7); }
+  .hero__banner { width: 100%; max-width: 680px; }
+  .hero__col { width: 100%; max-width: 520px; display: flex; flex-direction: column; gap: var(--space-5); }
 
-  /* "Currently designing @ Nextra   Master’s in HCI @ Georgia Tech" */
-  .hero__now { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-7); row-gap: var(--space-4); padding: 0; list-style: none; }
+  .hero__hi { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.3em; }
+  .hero__avatar {
+    width: 1.15em;
+    height: 1.15em;
+    border-radius: 0.32em;
+    object-fit: cover;
+    box-shadow: 0 0 0 1px var(--color-border-card);
+    rotate: -4deg;
+    transition: rotate var(--duration-spring) var(--ease-spring);
+  }
+  .hero__hi:hover .hero__avatar { rotate: 4deg; }
+
+  .hero__now { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-7); row-gap: var(--space-3); padding: 0; list-style: none; }
   .hero__now-item { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
-  .hero__now-label { color: var(--color-text-soft); }
   .hero__chip {
-    padding: 2px 10px;
+    padding: 1px 8px;
     border-radius: var(--radius-sm);
     background: var(--color-surface-pill);
     border: 1px solid var(--color-border-card);
-    color: var(--color-text-strong);
-    text-decoration: none;
+    color: var(--color-text);
     white-space: nowrap;
     transition: background-color var(--duration-base) var(--ease-out);
   }
   a.hero__chip:hover { background: var(--color-surface-card); }
 
-  .hero__graphic { position: relative; width: 370px; height: 447px; }
-  .hero__path { position: absolute; left: 73px; top: 118px; stroke: var(--color-accent-mustard); }
-  .hero__portrait {
-    position: relative;
-    width: 330px;
-    height: 330px;
-    object-fit: cover;
-    border-radius: var(--radius-portrait);
-    transition: transform var(--duration-spring) var(--ease-spring);
-  }
-  .hero__portrait:hover { transform: rotate(-4deg); }
-  .hero__label { position: absolute; white-space: nowrap; }
-  .hero__label--long { left: 17px; top: 347px; }
-  .hero__label--lat { left: 78px; top: 426px; }
+  .hero__intro { margin-top: var(--space-3); color: var(--color-text); }
+  .hero__links { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-5); color: var(--color-text-soft); }
+  .hero__links a { color: var(--color-text-soft); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: color var(--duration-fast) ease, text-decoration-color var(--duration-fast) ease; }
+  .hero__links a:hover { color: var(--color-text); text-decoration-color: currentColor; }
 
-  /* Framer "appear": from y+100, opacity 0, spring, 0.4s delay */
-  .appear { animation: hero-appear 0.9s var(--ease-out) 0.4s both; }
-  @keyframes hero-appear { from { opacity: 0; transform: translateY(100px); } }
+  /* Entrance: banner fades in, text rises a little after */
+  .appear-soft { animation: hero-fade 1s var(--ease-out) 0.1s both; }
+  .appear { animation: hero-appear 0.9s var(--ease-out) 0.35s both; }
+  @keyframes hero-fade { from { opacity: 0; scale: 0.98; } }
+  @keyframes hero-appear { from { opacity: 0; transform: translateY(24px); } }
 
-  @media (max-width: 1199.98px) {
-    .hero { padding-block: var(--space-11); }
-  }
   @media (max-width: 809.98px) {
-    .hero {
-      grid-template-columns: 1fr;
-      justify-items: center;
-      row-gap: var(--space-10);
-      padding: var(--space-10) var(--space-8);
-    }
-    .hero__content { gap: var(--space-6); padding-right: 0; }
-    .hero__graphic { zoom: 0.9; } /* Framer scales the group to 0.9 on phone */
-  }
-  /* Very narrow phones (below Framer's smallest canvas): keep the text column to the screen and shrink the photo group a bit more */
-  @media (max-width: 374px) {
-    .hero { grid-template-columns: minmax(0, 1fr); }
-    .hero__graphic { zoom: 0.8; }
+    .hero { padding: var(--space-5) var(--space-8) var(--space-11); gap: var(--space-8); }
   }
 </style>

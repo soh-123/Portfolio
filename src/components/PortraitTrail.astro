@@ -1,0 +1,37 @@
+---
+/**
+ * Portrait with the dashed mustard path and the "Long / Lat" captions
+ * (was the right side of the Home hero; now on About).
+ */
+import { Image } from "astro:assets";
+import portrait from "../assets/home/portrait.png";
+interface Props { eager?: boolean; class?: string }
+const { eager = false, class: className } = Astro.props;
+---
+<div class:list={["trail", className]}>
+  <svg class="trail__path" width="297" height="287" viewBox="0 0 297 287" fill="none" aria-hidden="true">
+    <path d="M297 0V187C297 242.228 252.228 287 197 287H0" stroke-width="3" stroke-dasharray="6 6" />
+  </svg>
+  <Image src={portrait} alt="Portrait of Sohier Lotfy" width={330} height={330} densities={[1, 2]} class="trail__portrait" loading={eager ? "eager" : "lazy"} />
+  <p class="t-label trail__label trail__label--long" aria-hidden="true">Long: curious_mind</p>
+  <p class="t-label trail__label trail__label--lat" aria-hidden="true">Lat: human scale</p>
+</div>
+
+<style>
+  .trail { position: relative; flex: none; width: 370px; height: 447px; }
+  .trail__path { position: absolute; left: 73px; top: 118px; stroke: var(--color-accent-mustard); }
+  .trail__portrait {
+    position: relative;
+    width: 330px;
+    height: 330px;
+    object-fit: cover;
+    border-radius: var(--radius-portrait);
+    transition: transform var(--duration-spring) var(--ease-spring);
+  }
+  .trail__portrait:hover { transform: rotate(-4deg); }
+  .trail__label { position: absolute; white-space: nowrap; }
+  .trail__label--long { left: 17px; top: 347px; }
+  .trail__label--lat { left: 78px; top: 426px; }
+  @media (max-width: 809.98px) { .trail { zoom: 0.9; } }
+  @media (max-width: 374px) { .trail { zoom: 0.8; } }
+</style>
