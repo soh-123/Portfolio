@@ -6,8 +6,8 @@
  * 1. It draws itself in (a mask reveals the dots).
  * 2. Then an amber copy blinks over it, like a beacon, until the visitor scrolls.
  * 3. On the first scroll the blinking stops, the trail bends down the right
- *    side into an arrow, and the dots march along it like ants heading down.
- * Reduced motion: drawn complete, no blink or march; the arrow shows at once.
+ *    side and down, and the dots march along it like ants heading down.
+ * Reduced motion: drawn complete, no blink or march; the downward tail shows at once.
  */
 const main = "M4 199.5 C40 189.4 48 153.4 70 130.4 C96 104.5 150 101.6 180 116 C214 133.3 214 173.6 186 177.9 C152 182.2 134 159.2 150 137.6 C170 105.9 222 87.2 272 88.6 C320 90.1 336 105.9 362 101.6 C402 97.3 422 80 440 58.4 C458 36.8 450 15.2 422 13.8 C388 12.3 386 39.7 410 58.4 C440 80 480 94.4 522 93 C580 90.8 618 59.8 648 36.8 C682 10.9 724 33.9 760 65.6 C792 94.4 846 97.3 874 72.8 C898 51.2 890 28.2 864 28.2 C838 28.2 836 52.6 862 65.6 C900 84.3 954 72.8 990 49.8";
 const tail = "M990 49.8 C1012 35.4 1018 72.8 1012 116 C1008 152 1006 180.8 1006 208.2";
@@ -34,13 +34,12 @@ const tail = "M990 49.8 C1012 35.4 1018 72.8 1012 116 C1008 152 1006 180.8 1006 
     <path class="trail-loop__blink" d={main} />
     <g class="trail-loop__down">
       <path class="trail-loop__tail" d={tail} mask="url(#trail-tail-reveal)" />
-      <path class="trail-loop__head" d="M996 196.2 L1006 210.2 L1016 196.2" />
     </g>
   </svg>
 </div>
 
 <script>
-  // First scroll turns the blinking trail into a downward arrow
+  // First scroll turns the blinking trail into a downward march
   const el = document.querySelector<HTMLElement>("[data-trail-loop]");
   if (el) {
     const go = () => { el.classList.add("is-moving"); window.removeEventListener("scroll", onScroll); };
@@ -73,17 +72,11 @@ const tail = "M990 49.8 C1012 35.4 1018 72.8 1012 116 C1008 152 1006 180.8 1006 
   }
   @keyframes trail-blink { 0%, 100% { opacity: 0; } 18%, 32% { opacity: 1; } 50% { opacity: 0; } }
 
-  /* 3. On scroll: the trail bends down into an arrow and the dots march */
+  /* 3. On scroll: the trail bends down and the dots march */
   .trail-loop__tail { stroke: var(--trail-color); }
   .trail-loop__tail-reveal { stroke-dasharray: 1; stroke-dashoffset: 1; }
-  .trail-loop__head {
-    stroke: var(--trail-color); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round;
-    opacity: 0; translate: 0 -6px;
-    transition: opacity 0.3s ease 0.7s, translate 0.4s var(--ease-spring) 0.7s;
-  }
   .is-moving .trail-loop__blink { animation: none; opacity: 0; }
   .is-moving .trail-loop__tail-reveal { animation: trail-draw 0.9s cubic-bezier(0.45, 0, 0.2, 1) forwards; }
-  .is-moving .trail-loop__head { opacity: 1; translate: 0 0; }
   .is-moving .trail-loop__dots, .is-moving .trail-loop__tail { animation: trail-march 1.4s linear infinite; }
   @keyframes trail-march { to { stroke-dashoffset: -18; } }
 
@@ -93,8 +86,7 @@ const tail = "M990 49.8 C1012 35.4 1018 72.8 1012 116 C1008 152 1006 180.8 1006 
     filter: drop-shadow(0 0 1.5px var(--firefly-glow)) drop-shadow(0 0 4px rgb(255 196 80 / 0.5));
   }
   :global(:root[data-theme="dark"]) .trail-loop__blink,
-  :global(:root[data-theme="dark"]) .trail-loop__tail,
-  :global(:root[data-theme="dark"]) .trail-loop__head {
+  :global(:root[data-theme="dark"]) .trail-loop__tail {
     stroke: var(--firefly-glow);
     filter: drop-shadow(0 0 4px rgb(255 196 80 / 0.6));
   }
@@ -102,7 +94,6 @@ const tail = "M990 49.8 C1012 35.4 1018 72.8 1012 116 C1008 152 1006 180.8 1006 
   @media (prefers-reduced-motion: reduce) {
     .trail-loop__reveal, .trail-loop__tail-reveal { animation: none; stroke-dashoffset: 0; }
     .trail-loop__blink { animation: none; opacity: 0; }
-    .trail-loop__head { opacity: 1; translate: 0 0; transition: none; }
     .is-moving .trail-loop__dots, .is-moving .trail-loop__tail, .is-moving .trail-loop__tail-reveal { animation: none; }
   }
 </style>
