@@ -17,23 +17,28 @@ interface Props {
   note?: string;
   /** Key screenshot: Figma-style corner marks around the image area */
   frame?: boolean;
+  /** Wide images (sites, spec sheets) at the full chapter width instead of phone width */
+  wide?: boolean;
 }
-const { images, tag, caption, panel, note, frame = false } = Astro.props;
+const { images, tag, caption, panel, note, frame = false, wide = false } = Astro.props;
+const w = (img: ImageMetadata) => wide ? cap(img, 1520) : cap(img, 600);
+const ws = (img: ImageMetadata) => wide ? [760, cap(img, 1520)] : [300, cap(img, 600)];
+const sizes = wide ? "(max-width: 809.98px) 100vw, 760px" : "(max-width: 809.98px) 70vw, 220px";
 const cap = (img: ImageMetadata, max: number) => Math.min(max, img.width);
 ---
-<figure class:list={["cfig", { "is-panel": panel }]} style={panel ? `--panel: var(--panel-${panel})` : undefined}>
+<figure class:list={["cfig", { "is-panel": panel, "is-wide": wide }]} style={panel ? `--panel: var(--panel-${panel})` : undefined}>
   {frame ? (
     <FrameCorners>
       <div class="cfig__media">
         {images.map((f) => (
-          <Image src={f.src} alt={f.alt} width={cap(f.src, 600)} widths={[300, cap(f.src, 600)]} sizes="(max-width: 809.98px) 70vw, 220px" class="cfig__img" />
+          <Image src={f.src} alt={f.alt} width={w(f.src)} widths={ws(f.src)} sizes={sizes} class="cfig__img" />
         ))}
       </div>
     </FrameCorners>
   ) : (
     <div class="cfig__media">
       {images.map((f) => (
-        <Image src={f.src} alt={f.alt} width={cap(f.src, 600)} widths={[300, cap(f.src, 600)]} sizes="(max-width: 809.98px) 70vw, 220px" class="cfig__img" />
+        <Image src={f.src} alt={f.alt} width={w(f.src)} widths={ws(f.src)} sizes={sizes} class="cfig__img" />
       ))}
     </div>
   )}
@@ -47,6 +52,7 @@ const cap = (img: ImageMetadata, max: number) => Math.min(max, img.width);
   .cfig { display: flex; flex-direction: column; gap: var(--space-5); }
   .cfig__media { display: flex; justify-content: center; align-items: flex-start; gap: var(--space-8); }
   .cfig__img { flex: 1; min-width: 0; max-width: 220px; height: auto; border-radius: var(--radius-md); }
+  .is-wide .cfig__img { max-width: 100%; border-radius: var(--radius-card); }
   .is-panel .cfig__media { padding: var(--space-9) var(--space-8); background: var(--panel); border-radius: var(--radius-card); }
   .cfig__caption { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-6); }
   .cfig__caption p { max-width: var(--measure-short); }
@@ -56,6 +62,7 @@ const cap = (img: ImageMetadata, max: number) => Math.min(max, img.width);
   @media (max-width: 809.98px) {
     .cfig__media { flex-direction: column; align-items: center; gap: var(--space-6); }
     .cfig__img { width: 100%; max-width: 230px; }
+    .is-wide .cfig__img { max-width: 100%; }
     .cfig__caption { flex-direction: column; gap: var(--space-3); }
   }
 </style>

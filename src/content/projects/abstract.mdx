@@ -14,7 +14,9 @@ home: { featured: true, order: 0, mobileOrder: 0, imageCorners: top, imageRadius
 seoTitle: Abstract-Open edX partner website
 description: Website and design system for Abstract Technology, an Open edX partner in Europe.
 
-intro: "Abstract Technology builds and hosts Open edX learning platforms for universities and companies across Europe. I designed their website and the design system behind it, so one set of components carries six pages, light and dark themes, desktop and mobile."
+template: chapters
+breadcrumb: ["Abstract Technology", "Open edX partner website", "Desktop and mobile"]
+statement: One set of components carries six pages, two themes and two screen sizes.
 showcase:
   kind: image
   border: sky
@@ -22,16 +24,25 @@ showcase:
   images:
     - image: ../../assets/projects/abstract/showcase.png
       alt: Abstract Technology website homepage
-meta:
-  - { label: Role, value: Website and design system }
-  - { label: Industry, value: EdTech · B2B services }
+nutshell:
+  - { label: Ownership, value: "The website and the design system behind it" }
+  - { label: Platform, value: "Website, desktop and mobile, light and dark" }
+  - { label: Scope, value: "Landing page plus About, Pricing, Events, Blog and Contact, on one design system" }
+  - { label: Timeline, value: 2 months }
+  - { label: Status, value: "Launched and live at abstract-technology.de", href: "https://abstract-technology.de/home" }
   - { label: Tools, value: Figma }
-  - { label: Time, value: 2 Months }
-  - { label: Live site, value: abstract-technology.de, href: "https://abstract-technology.de/home" }
-glance:
-  problem: "Abstract sells a technical service to people who aren’t technical. Learning leads need to see what they’d get, trust the team with their learners’ data, and judge how hard switching would be, all before booking a call."
-  did: "Designed the landing page and five supporting pages (About, Pricing, Events, Blog, Contact) in light and dark, plus mobile, on top of a design system I built for it: color scales, a type scale, 4/8 spacing and documented components."
-  outcome: "Launched and live at abstract-technology.de. Every core component ships with spacing and anatomy specs, so developers build from the spec instead of guessing from the mockup."
+chapters:
+  - { id: situation, label: Situation }
+  - { id: task, label: Task }
+  - id: action
+    label: Action
+    children:
+      - { id: landing, label: The landing page }
+      - { id: one-action, label: One action }
+      - { id: foundations, label: Foundations }
+      - { id: handoff, label: Handoff }
+  - { id: result, label: Result }
+  - { id: reflection, label: Reflection }
 next:
   title: Family Wallet for Kids →
   href: /projects/payit
@@ -44,82 +55,146 @@ import spacingScale from "../../assets/projects/abstract/spacing-scale.png";
 import buttonVariants from "../../assets/projects/abstract/button-variants.png";
 import componentSpec from "../../assets/projects/abstract/component-spec.png";
 
-<CaseSection title="The challenge" loose>
+<Chapter id="situation" nav="Situation" question="What was the problem?" title="A technical service, sold to people who aren’t technical.">
 
-Their buyers are heads of digital learning and L&D teams. Before they book a call, they need answers to three questions: what exactly do you build, can we trust you with our data, and how painful is it to move?
+Abstract Technology builds and hosts Open edX learning platforms for universities and companies across Europe.
 
-#### Structuring the page around those questions
+Their buyers are heads of digital learning and L&D teams. Before they book a call, they need answers to three questions.
 
-Each part of the landing page answers one of them, in the order a buyer asks:
+<StepSequence label="What a buyer asks, in order" steps={["What exactly do you build?", "Can we trust you with our data?", "How painful is it to move?"]} />
 
-<Rich>
+</Chapter>
 
-<Gap />
+<Chapter id="task" nav="Task" question="What did I need to do?" title="Design the website and the design system behind it.">
 
-**What do you build?** Three service cards, “Three things. Done properly.”: the Open edX platform, analytics and AI, and migration and support. Each has one short promise and one link.
+I designed the landing page and five supporting pages. Instead of designing each page on its own, I set up the foundations first and built every page from them.
 
-<Gap />
+<FactPairs pairs={[
+  { label: "Pages", value: "Landing, About, Pricing, Events, Blog and Contact" },
+  { label: "Themes", value: "Light and dark" },
+  { label: "Screens", value: "Desktop and mobile" },
+]} />
 
-**Can we trust you?** The Open edX certified partner badge sits in the hero, followed by GDPR-compliant EU hosting, “your code, your data, your infrastructure”, and testimonials from institutions.
+</Chapter>
 
-<Gap />
+<Chapter id="action" nav="Action" question="How did I approach it?" title="Answer the buyer’s questions, then make every page agree.">
 
-**How hard is it to move?** The migration card names Moodle, Canvas and Blackboard directly, and an FAQ and a four-step “From brief to go-live” process close the page.
+<SubChapter id="landing" nav="The landing page" question="How is the landing page structured?" title="Each part of the page answers one question.">
 
-</Rich>
+Each part of the landing page answers one of the three questions, in the order a buyer asks.
 
-<Figure src={whatWeBuild} alt="The “What we build” section of the landing page, with three service cards" />
+<DesignMove n="01" title="What do you build?">
 
-#### One action, one color
+Three service cards, “Three things. Done properly.”: the Open edX platform, analytics and AI, and migration and support. Each has one short promise and one link.
 
-Amber is used for one thing only: Book a call. Everything else uses Sky Blue or neutral Slate, so wherever a visitor is on the page, the next step is the most visible thing on screen. The same call to action closes the page for people who read everything first.
+<CaseFigure wide tag="Landing page" caption="The “What we build” section, with three service cards." images={[
+  { src: whatWeBuild, alt: "The “What we build” section of the landing page, with three service cards" },
+]} />
 
-</CaseSection>
+</DesignMove>
 
-<CaseSection title="Design system">
+<DesignMove n="02" title="Can we trust you?">
 
-The site had to work in light and dark, on desktop and mobile, across six page types. Instead of designing each page on its own, I set up the foundations first and built every page from them.
+The Open edX certified partner badge sits in the hero. It is followed by GDPR-compliant EU hosting, “your code, your data, your infrastructure”, and testimonials from institutions.
 
-<ImageRow images={[
+</DesignMove>
+
+<DesignMove n="03" title="How hard is it to move?">
+
+The migration card names Moodle, Canvas and Blackboard directly. An FAQ and a four-step “From brief to go-live” process close the page.
+
+</DesignMove>
+
+</SubChapter>
+
+<SubChapter id="one-action" nav="One action" question="What should stand out?" title="One action, one color.">
+
+<DesignMove n="04" title="Amber only for Book a call">
+
+Amber is used for one thing only: Book a call. Everything else uses Sky Blue or neutral Slate, so wherever a visitor is on the page, the next step is the most visible thing on screen.
+
+</DesignMove>
+
+The same call to action closes the page for people who read everything first.
+
+</SubChapter>
+
+<SubChapter id="foundations" nav="Foundations" question="What holds six pages together?" title="Foundations first, then every page.">
+
+<DesignMove n="05" title="Color by role">
+
+Six roles, each with a full 50–900 scale: Sky Blue for primary actions and links, Amber for the main call to action, Slate for text and dark surfaces, Steel and Ice for borders, and a neutral scale for backgrounds.
+
+Naming colors by role keeps both themes consistent: the role stays the same, only the value changes.
+
+<CaseFigure wide tag="Color" caption="Color scales for each role, from 50 to 900." images={[
   { src: colorScales, alt: "Color scales for each color role, from 50 to 900" },
+]} />
+
+</DesignMove>
+
+<DesignMove n="06" title="Two families, one type scale">
+
+Clash Display for headlines and Montserrat for everything else. Both run from Display 2xl down to Text xs in four weights, so a heading and a label can switch family without changing the size logic.
+
+<CaseFigure wide tag="Type" caption="The shared type scale, Clash Display and Montserrat." images={[
   { src: typeScale, alt: "Type scale with Clash Display and Montserrat" },
 ]} />
 
-#### Color
+</DesignMove>
 
-Six roles, each with a full 50–900 scale: Sky Blue for primary actions and links, Amber for the main call to action, Slate as the anchor for text and dark surfaces, Steel and Ice for borders, and a neutral scale for backgrounds. Naming colors by role keeps both themes consistent: the role stays the same, only the value changes.
-
-#### Type
-
-Two families on one shared scale: Clash Display for headlines and Montserrat for everything else. Both run from Display 2xl down to Text xs in four weights, so a heading and a label can switch family without changing the size logic.
-
-#### Spacing
+<DesignMove n="07" title="Spacing in fours, preferring eight">
 
 Multiples of 4, preferring 8, from 4 to 128px. Every padding and gap in the components comes from this list.
 
-<ImageRow images={[
+<CaseFigure wide tag="Spacing" caption="The spacing scale, 4 to 128px." images={[
   { src: spacingScale, alt: "Spacing scale from 4 to 128px" },
+]} />
+
+</DesignMove>
+
+<DesignMove n="08" title="Components with every state">
+
+Buttons come in default, CTA and secondary styles, three sizes, four icon positions and an icon-only version. Each has hover and disabled states in light and dark, and navigation, service cards, event cards, category pills and testimonials follow the same pattern.
+
+<CaseFigure wide tag="Components" caption="Button styles, sizes and icon positions." images={[
   { src: buttonVariants, alt: "Button variants: styles, sizes and icon positions" },
 ]} />
 
-#### Components
+</DesignMove>
 
-Buttons come in default, CTA and secondary styles, three sizes, four icon positions and an icon-only version, each with hover and disabled states in light and dark. Navigation, service cards, event cards, category pills and testimonials follow the same pattern.
+</SubChapter>
 
-</CaseSection>
+<SubChapter id="handoff" nav="Handoff" question="How do developers build it?" title="Every core component comes with its own spec.">
 
-<CaseSection title="Built for handoff">
+A design system only helps if developers can build from it without guessing.
 
-A design system only helps if developers can build from it without guessing, so each core component has its own spec.
+<FactPairs pairs={[
+  { label: "Spacing view", value: "Marks every padding, gap and width, and which sizes are fixed or hug their content" },
+  { label: "Anatomy view", value: "Numbers each part, with its font, size, line height and component properties" },
+]} />
 
-<Figure src={componentSpec} alt="Component spec showing spacing and anatomy" mw="600px" />
+<CaseFigure wide frame tag="Spec" caption="A component spec, with spacing and anatomy." images={[
+  { src: componentSpec, alt: "Component spec showing spacing and anatomy" },
+]} />
 
-The spacing view marks every padding, gap and width, and says which sizes are fixed and which hug their content. The anatomy view numbers each part and lists its font, size and line height, plus the properties a developer will see in the component, like left icon, right icon and variant. This is the part of the work closest to my engineering background: writing the instructions, not only drawing the screen.
+This is the part of the work closest to my engineering background: writing the instructions, not only drawing the screen.
 
-</CaseSection>
+</SubChapter>
 
-<CaseSection title="Reflections">
+</Chapter>
 
-This project was less about inventing new screens and more about making many screens agree with each other. Setting up the foundations first is what made six pages, two themes and two screen sizes manageable in two months.
+<Chapter id="result" nav="Result" question="Where did it land?" title="Launched and live at abstract-technology.de.">
 
-</CaseSection>
+Every core component ships with spacing and anatomy specs, so developers build from the spec instead of guessing from the mockup. See it at [abstract-technology.de](https://abstract-technology.de/home).
+
+</Chapter>
+
+<Chapter id="reflection" nav="Reflection" question="What did I learn?" title="Most of the work was making many screens agree.">
+
+<LearningCards cards={[
+  { title: "Make screens agree", text: "This project was less about inventing new screens and more about making many screens agree with each other." },
+  { title: "Foundations first", text: "Setting up the foundations first is what made six pages, two themes and two screen sizes manageable in two months." },
+]} />
+
+</Chapter>
