@@ -4,18 +4,19 @@ import SectionHeading from "../SectionHeading.astro";
 import ProjectCard from "../ProjectCard.astro";
 import PillLink from "../PillLink.astro";
 import Trail from "../trail/Trail.astro";
+import Star4 from "../Star4.astro";
 
 const all = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
 const shown = all.slice(0, 4);
 ---
 <section id="work" class="work" aria-labelledby="work-title">
   <div class="work__inner">
-    <SectionHeading scene={1} name="Work" meta={`${String(all.length).padStart(2, "0")} projects in all`} count={shown.length} id="work-title">Recent Work</SectionHeading>
+    <SectionHeading name="Work" eyebrow="WORK // NMLA-02" star count={shown.length} id="work-title">Recent Work</SectionHeading>
     <div class="work__list">
       {shown.map((p) => <ProjectCard project={p} />)}
     </div>
     <Trail site from=".work__list" to=".work__more" shape="down-center" draw="scroll" />
-    <PillLink href="/projects" size="small" class="work__more">More projects</PillLink>
+    <PillLink href="/projects" size="small" class="work__more"><Star4 size={12} class="work__more-star" />More projects<span class="work__more-arrow" aria-hidden="true">→</span></PillLink>
   </div>
 </section>
 
@@ -30,7 +31,31 @@ const shown = all.slice(0, 4);
     gap: var(--space-9);
   }
   .work__list { display: flex; flex-direction: column; gap: var(--space-7); }
-  :global(.work__more) { align-self: center; }
+  :global(.work__more) { align-self: center; position: relative; gap: 0; transition: rotate var(--duration-spring) var(--ease-spring), background-color var(--duration-base) ease; }
+  /* Hover, in the site's vibe: the border lights up in the cursor-trail colours,
+     the pill tilts, an amber star spins in and the arrow walks on */
+  :global(.work__more)::before {
+    content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px;
+    background: linear-gradient(120deg, var(--sparkle-1), var(--sparkle-2), var(--sparkle-3), var(--sparkle-4), var(--sparkle-5), var(--sparkle-6));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    opacity: 0; transition: opacity var(--duration-base) ease; pointer-events: none;
+  }
+  :global([data-theme="dark"] .work__more)::before { background: var(--firefly-glow); }
+  .work :global(.work__more-star), .work :global(.work__more-arrow) {
+    display: inline-block; width: 0; opacity: 0; overflow: hidden;
+    transition: width var(--duration-base) ease, margin var(--duration-base) ease, opacity var(--duration-base) ease, rotate var(--duration-spring) var(--ease-spring), translate var(--duration-spring) var(--ease-spring);
+  }
+  .work :global(.work__more-star) { rotate: -90deg; scale: 0.6; }
+  .work :global(.work__more-arrow) { translate: -6px 0; }
+  :global(.work__more:hover), :global(.work__more:focus-visible) { rotate: -2deg; }
+  :global(.work__more:hover)::before, :global(.work__more:focus-visible)::before { opacity: 1; }
+  .work :global(.work__more:hover .work__more-star), .work :global(.work__more:focus-visible .work__more-star) { width: 12px; margin-right: 8px; opacity: 1; rotate: 0deg; scale: 1; }
+  .work :global(.work__more:hover .work__more-arrow), .work :global(.work__more:focus-visible .work__more-arrow) { width: 1.1em; margin-left: 6px; opacity: 1; translate: 0 0; }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.work__more), .work :global(.work__more-star), .work :global(.work__more-arrow) { transition: none; }
+    :global(.work__more:hover), :global(.work__more:focus-visible) { rotate: none; }
+  }
   @media (max-width: 809.98px) {
     .work { padding: var(--space-11) var(--space-8); }
     .work__inner { gap: var(--space-8); }

@@ -1,4 +1,5 @@
 ---
+import Star4 from "./Star4.astro";
 /**
  * Section heading: an eyebrow row ("■ Scene 02 · Recent work" + optional meta
  * on the right), a display title with an optional superscript count, and an
@@ -7,6 +8,10 @@
  */
 interface Props {
   name: string;
+  /** Plain eyebrow text instead of "■ Scene NN · name", e.g. "Work // NMLA-02" */
+  eyebrow?: string;
+  /** An amber four-pointed star on the right of the eyebrow row */
+  star?: boolean;
   scene?: number;
   meta?: string;
   count?: number;
@@ -16,19 +21,20 @@ interface Props {
   size?: "h2" | "hero";
   class?: string;
 }
-const { name, scene, meta, count, subtitle, id, level = "h2", size = "h2", class: cls } = Astro.props;
+const { name, eyebrow, star = false, scene, meta, count, subtitle, id, level = "h2", size = "h2", class: cls } = Astro.props;
 const Heading = level;
 const pad = (n: number) => String(n).padStart(2, "0");
 if (subtitle && subtitle.length > 60) throw new Error(`SectionHeading subtitle over 60 characters: "${subtitle}"`);
 ---
 <div class:list={["sh", cls]}>
   <div class="sh__row">
-    <p class="sh__eyebrow">
+    {eyebrow ? <p class="sh__eyebrow">{eyebrow}</p> : <p class="sh__eyebrow">
       <span class="sh__mark" aria-hidden="true"></span>
       <span class:list={["sh__scene", { "is-counted": scene === undefined }]}>{scene !== undefined && `Scene ${pad(scene)}`}</span>
       <span class="sh__sep" aria-hidden="true">·</span>
       <span>{name}</span>
-    </p>
+    </p>}
+    {star && <Star4 size={18} class="sh__star" />}
     {meta && <p class="sh__eyebrow sh__meta">{meta}</p>}
   </div>
   <Heading id={id} class:list={[size === "hero" ? "t-hero" : "t-h2", "sh__title"]}>
@@ -55,6 +61,10 @@ if (subtitle && subtitle.length > 60) throw new Error(`SectionHeading subtitle o
     vertical-align: super; line-height: 0; margin-left: 0.25em;
   }
   .sh__sub { max-width: 60ch; }
+  /* The star twinkles: a slow turn with a small breath */
+  .sh :global(.sh__star) { align-self: center; animation: sh-twinkle 6s ease-in-out infinite; }
+  @keyframes sh-twinkle { 0%, 100% { rotate: 0deg; scale: 1; } 50% { rotate: 45deg; scale: 0.82; } }
+  @media (prefers-reduced-motion: reduce) { .sh :global(.sh__star) { animation: none; } }
   @media (max-width: 809.98px) {
     .sh__eyebrow { font-size: 11px; }
     .sh__count { font-size: 10px; }
