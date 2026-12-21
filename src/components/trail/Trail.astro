@@ -11,15 +11,17 @@
 interface Props {
   from: string;
   to: string;
-  shape?: "bracket" | "s-down";
+  shape?: "bracket" | "s-down" | "elbow" | "down-center";
   draw?: "static" | "scroll" | "hover";
   crumb?: boolean;
+  /** site: always shown (outside case studies) */
+  site?: boolean;
   class?: string;
 }
-const { from, to, shape = "s-down", draw = "static", crumb = false, class: cls } = Astro.props;
+const { from, to, shape = "s-down", draw = "static", crumb = false, site = false, class: cls } = Astro.props;
 const id = `trail-${Math.random().toString(36).slice(2, 9)}`;
 ---
-<svg class:list={["trail-svg trail-only trail", `trail--${draw}`, cls]} aria-hidden="true" focusable="false"
+<svg class:list={["trail-svg trail", site ? "trail-site" : "trail-only", `trail--${draw}`, cls]} aria-hidden="true" focusable="false"
   data-trail data-from={from} data-to={to} data-shape={shape}>
   {draw !== "static" && (
     <defs><mask id={id} maskUnits="userSpaceOnUse"><path class="trail__reveal" pathLength="100" /></mask></defs>
@@ -47,6 +49,18 @@ const id = `trail-${Math.random().toString(36).slice(2, 9)}`;
         const y2 = rb.top - s.top + rb.height / 2;
         d = `M ${x} ${y1} C ${x - 12} ${y1}, ${x - 12} ${y2}, ${x} ${y2}`;
         end = [x + 1, y2];
+      } else if (svg.dataset.shape === "elbow") {
+        // Right from the end of `from`, then down the gap into the left of `to`
+        const x1 = ra.right - s.left + 8, y1 = ra.top - s.top + ra.height / 2;
+        const x2 = rb.left - s.left - 10, y2 = rb.top - s.top + Math.min(rb.height / 2, 16);
+        const xm = rb.left - s.left - 22;
+        d = `M ${x1} ${y1} L ${xm - 12} ${y1} C ${xm} ${y1}, ${xm} ${y1 + 12}, ${xm} ${y1 + 24} L ${xm} ${y2 - 12} C ${xm} ${y2}, ${xm} ${y2}, ${x2} ${y2}`;
+        end = [x2 + 1, y2];
+      } else if (svg.dataset.shape === "down-center") {
+        const x = rb.left - s.left + rb.width / 2;
+        const y1 = ra.bottom - s.top + 8, y2 = rb.top - s.top - 8;
+        d = `M ${x} ${y1} C ${x - 10} ${(y1 * 2 + y2) / 3}, ${x + 10} ${(y1 + y2 * 2) / 3}, ${x} ${y2}`;
+        end = [x, y2];
       } else {
         const x1 = ra.left - s.left + 8, y1 = ra.bottom - s.top + 6;
         const x2 = rb.left - s.left + 40, y2 = rb.top - s.top - 6;
@@ -67,6 +81,8 @@ const id = `trail-${Math.random().toString(36).slice(2, 9)}`;
     if (e.isIntersecting) { e.target.classList.add("is-drawn"); io.unobserve(e.target); }
   }), { rootMargin: "0px 0px -15% 0px" });
   document.querySelectorAll(".trail--scroll").forEach((el) => io.observe(el));
+  // Hover trails are measured again when their parent is first hovered (layout may have shifted)
+  document.querySelectorAll(".trail--hover").forEach((el) => el.parentElement?.addEventListener("pointerenter", drawTrails));
   drawTrails();
   window.addEventListener("resize", drawTrails);
   document.fonts?.ready.then(drawTrails);
@@ -83,9 +99,11 @@ const id = `trail-${Math.random().toString(36).slice(2, 9)}`;
   .trail--scroll.is-drawn .trail__reveal { stroke-dashoffset: 0; }
   :global(*:hover) > .trail--hover .trail__reveal { stroke-dashoffset: 0; }
   .trail__crumb { transition: opacity 300ms ease 700ms; }
-  .trail--scroll:not(.is-drawn) .trail__crumb { opacity: 0; }
+  .trail--scroll:not(.is-drawn) .trail__crumb, .trail--hover .trail__crumb { opacity: 0; }
+  :global(*:hover) > .trail--hover .trail__crumb { opacity: 1; transition-delay: 600ms; }
   @media (prefers-reduced-motion: reduce) {
     .trail__reveal { stroke-dashoffset: 0; transition: none; }
     .trail--scroll:not(.is-drawn) .trail__crumb { opacity: 1; }
+    .trail--hover .trail__crumb { transition: none; }
   }
 </style>

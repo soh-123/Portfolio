@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import SectionHeading from "../SectionHeading.astro";
 import ProjectCard from "../ProjectCard.astro";
 import PillLink from "../PillLink.astro";
+import Trail from "../trail/Trail.astro";
 
 const all = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
 const shown = all.slice(0, 4);
@@ -13,6 +14,7 @@ const shown = all.slice(0, 4);
     <div class="work__list">
       {shown.map((p) => <ProjectCard project={p} />)}
     </div>
+    <Trail site from=".work__list" to=".work__more" shape="down-center" draw="scroll" />
     <PillLink href="/projects" size="small" class="work__more">More projects</PillLink>
   </div>
 </section>
@@ -20,6 +22,7 @@ const shown = all.slice(0, 4);
 <style>
   .work { padding: var(--space-12) 32px; scroll-margin-top: 20px; }
   .work__inner {
+    position: relative;
     max-width: var(--container-footer);
     margin-inline: auto;
     display: flex;

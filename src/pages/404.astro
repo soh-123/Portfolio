@@ -10,13 +10,18 @@ import logo from "../assets/pages/logo-404.png";
     <div class="lost__content">
       <div class="lost__text">
         <div class="lost__titles">
+          <svg class="trail-svg lost__trail" width="260" height="40" viewBox="0 0 260 40" aria-hidden="true" focusable="false">
+            <defs><mask id="lost-reveal" maskUnits="userSpaceOnUse" x="-10" y="-10" width="280" height="60"><path class="lost__reveal" d="M4 30 C 40 6, 80 6, 110 22 S 170 38, 200 20 S 236 10, 246 16" pathLength="100" /></mask></defs>
+            <path d="M4 30 C 40 6, 80 6, 110 22 S 170 38, 200 20 S 236 10, 246 16" mask="url(#lost-reveal)" />
+            <circle class="trail-crumb lost__end" cx="248" cy="17" r="3" />
+          </svg>
           <p class="t-label lost__eyebrow">Error 404 // Off the trail</p>
           <h1 id="lost-title" class="t-hero">Looks like this<br /><span class="lost__accent">trail</span> ends here.</h1>
           <p class="t-body lost__body">The page you are looking for doesn't exist or has been moved.</p>
         </div>
         <div class="lost__actions">
           <GlowButton href="/">Back to Home</GlowButton>
-          <a href="/#work" class="t-body lost__work">See my work →</a>
+          <a href="/#work" class="t-body lost__work trail-underline">See my work →</a>
         </div>
       </div>
       <div class="lost__badge" aria-hidden="true">
@@ -60,7 +65,15 @@ import logo from "../assets/pages/logo-404.png";
     color: var(--color-text);
     text-decoration: none;
   }
-  .lost__work:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .lost__trail { display: block; max-width: 100%; height: auto; margin-bottom: 8px; }
+  .lost__reveal { fill: none !important; stroke: #fff !important; stroke-width: 8 !important; stroke-dasharray: 100 100 !important; stroke-dashoffset: 100; animation: lost-draw 1.6s var(--ease-out) 0.2s forwards; }
+  .lost__end { opacity: 0; animation: lost-end 0.4s ease 1.7s forwards; }
+  @keyframes lost-draw { to { stroke-dashoffset: 0; } }
+  @keyframes lost-end { to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .lost__reveal { animation: none; stroke-dashoffset: 0; }
+    .lost__end { animation: none; opacity: 1; }
+  }
 
   .lost__badge { position: relative; width: 220px; height: 220px; flex: none; display: grid; place-items: center; }
   .lost__badge :global(.text-ring) { position: absolute; inset: 0; width: 100%; height: 100%; }

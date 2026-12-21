@@ -70,6 +70,7 @@ strong, b { font-weight: var(--weight-medium); }
    aria-hidden and ignores the pointer. Case studies opt in with .has-trails. */
 .trail-only { display: none; }
 .has-trails .trail-only { display: block; }
+.trail-svg.trail-site { display: block; }
 .trail-svg { overflow: visible; pointer-events: none; }
 .trail-svg path, .trail-svg line {
   fill: none;
@@ -119,7 +120,7 @@ strong, b { font-weight: var(--weight-medium); }
 .has-trails .move__body a:not([class]):hover { text-decoration-color: transparent; }
 
 /* Margin-note arrows in trail mode: the stroke becomes a short trail */
-.has-trails .margin-note__arrow path:first-child { stroke-dasharray: 1.5 3.5; }
+.margin-note__arrow path:first-child { stroke-dasharray: 1.5 3.5; }
 
 @media (prefers-reduced-motion: reduce) {
   .trail-underline::after, .has-trails .chapter__body a::after, .has-trails .move__body a::after { transition: none; }

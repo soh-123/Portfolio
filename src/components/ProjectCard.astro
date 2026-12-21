@@ -8,6 +8,7 @@
 import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 import FrameCorners from "./FrameCorners.astro";
+import Trail from "./trail/Trail.astro";
 
 interface Props {
   project: CollectionEntry<"projects">;
@@ -51,10 +52,12 @@ const position = card.imagePosition === "top-left" ? "0% 0%" : "50% 0%";
     )}
     <span class="pcard__cta">Read case study <span aria-hidden="true">→</span></span>
   </div>
+  <Trail site from=".pcard__domain" to=".pcard__title" shape="elbow" draw="hover" crumb class="pcard__trail" />
 </a>
 
 <style>
   .pcard {
+    position: relative;
     display: grid;
     grid-template-columns: minmax(0, 45%) minmax(0, 1fr);
     align-items: center;
@@ -71,6 +74,7 @@ const position = card.imagePosition === "top-left" ? "0% 0%" : "50% 0%";
 
   .pcard__left { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
   .pcard__domain {
+    align-self: flex-start;
     font-family: var(--font-mono); font-size: 12px; line-height: 1.4;
     letter-spacing: var(--tracking-label); color: var(--color-text-soft);
   }
@@ -127,5 +131,6 @@ const position = card.imagePosition === "top-left" ? "0% 0%" : "50% 0%";
   @media (max-width: 767.98px) {
     .pcard { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-6); padding: 16px 16px 20px; }
     .pcard__desc { font-size: 14px; }
+    .pcard :global(.pcard__trail) { display: none; }
   }
 </style>

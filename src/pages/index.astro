@@ -3,9 +3,17 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import HomeHero from "../components/home/HomeHero.astro";
 import RecentWork from "../components/home/RecentWork.astro";
 import LetsTalk from "../components/home/LetsTalk.astro";
+import TrailDivider from "../components/trail/TrailDivider.astro";
 ---
 <BaseLayout>
   <HomeHero />
+  <div class="home-divider"><TrailDivider index={0} /></div>
   <RecentWork />
+  <div class="home-divider"><TrailDivider index={2} /></div>
   <LetsTalk />
 </BaseLayout>
+
+<style>
+  .home-divider { max-width: calc(var(--container-footer) + 64px); margin-inline: auto; padding-inline: 32px; }
+  @media (max-width: 809.98px) { .home-divider { padding-inline: var(--space-8); } }
+</style>

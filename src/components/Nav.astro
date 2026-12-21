@@ -2,6 +2,7 @@
 /** Site navigation (Framer component "Navigation 2"). Not sticky, transparent background. */
 import ThemeToggle from "./ThemeToggle.astro";
 
+const path = Astro.url.pathname;
 const links = [
   { label: "Work", href: "/#work" },
   { label: "About", href: "/about-me" },
@@ -20,7 +21,7 @@ const links = [
     <div class="nav__right">
       <ul class="nav__links" role="list">
         {links.map((l) => (
-          <li><a href={l.href} class="nav__link">{l.label}</a></li>
+          <li><a href={l.href} class="nav__link trail-underline" aria-current={(l.label === "About" && path.startsWith("/about")) || (l.label === "Work" && path.startsWith("/projects")) ? "page" : undefined}>{l.label}</a></li>
         ))}
       </ul>
       <ThemeToggle />
@@ -75,6 +76,9 @@ const links = [
     white-space: nowrap;
   }
 
+  .nav__link.trail-underline::after { left: var(--space-5); right: var(--space-5); bottom: 10px; }
+  .nav__link[aria-current="page"]::after { clip-path: inset(0 0 0 0); }
+
   /* Phone (Framer "Phone" variant): logo only, smaller secondary-colour links */
   @media (max-width: 809.98px) {
     .nav__inner { padding: 30px 20px; gap: var(--space-4); }
@@ -85,6 +89,8 @@ const links = [
     .nav__right { gap: 14px; }
     .nav__links { gap: 14px; }
     .nav__link { padding-inline: var(--space-2); color: var(--color-text-soft); }
+    .nav__link.trail-underline::after { left: var(--space-2); right: var(--space-2); }
+    .nav__link[aria-current="page"] { color: var(--color-text); }
   }
   /* Very narrow phones: tighter nav so the switch still fits */
   @media (max-width: 374px) {

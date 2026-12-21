@@ -2,6 +2,7 @@
 /** Site footer (Framer component "Footer content" + page "Footer" wrapper). */
 import MarginNote from "./MarginNote.astro";
 import InspectToggle from "./InspectToggle.astro";
+import TrailDivider from "./trail/TrailDivider.astro";
 const links = [
   { label: "Email", href: "mailto:sohier.lotfy@hotmail.com", external: false },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/sohierlotfy/", external: true },
@@ -11,6 +12,7 @@ const links = [
 const year = new Date().getFullYear();
 ---
 <footer class="footer">
+  <TrailDivider index={1} class="footer__divider" />
   <div class="footer__inner">
     <p class="footer__copy"><span aria-hidden="true" class="footer__mark">©</span><span class="sr-only">Copyright </span><span class="footer__text"><span class="footer__year">{year}</span>  Sohier Lotfy</span><span class="sr-only"> · </span><MarginNote class="footer__signoff">Built one step at a time</MarginNote></p>
     <ul class="footer__links" role="list">
@@ -18,7 +20,7 @@ const year = new Date().getFullYear();
         <li>
           <a
             href={l.href}
-            class="footer__link"
+            class="footer__link trail-underline"
             {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
           >
             {l.label}{l.external && <span class="sr-only"> (opens in a new tab)</span>}
@@ -34,7 +36,8 @@ const year = new Date().getFullYear();
 <style>
   .footer {
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    align-items: center;
     padding: 40px var(--gutter) 24px;
   }
   .footer__inner {
@@ -45,8 +48,8 @@ const year = new Date().getFullYear();
     justify-content: space-between;
     gap: var(--space-6);
     padding-top: var(--space-8);
-    box-shadow: inset 0 1px 0 var(--color-border-subtle); /* inside border, like Framer */
   }
+  .footer :global(.footer__divider) { max-width: var(--container-footer); }
   .footer__copy {
     display: flex;
     align-items: center;
