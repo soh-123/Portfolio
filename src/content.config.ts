@@ -32,6 +32,8 @@ const projects = defineCollection({
         tag: z.string(),
         title: z.string(),
         summary: z.string(),
+        /** 2–3 role pills on the card, e.g. "Interaction design" */
+        roles: z.array(z.string()).optional(),
         /** One image... */
         image: image().optional(),
         alt: z.string().optional(),

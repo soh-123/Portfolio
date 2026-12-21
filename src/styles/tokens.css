@@ -43,6 +43,7 @@
   /* ── Borders ──────────────────────────────────────────── */
   --color-border-card: rgb(140 105 65 / 0.28);     /* Border / Card */
   --color-border-subtle: rgb(217 217 217);         /* Border / Subtle */
+  --color-border-strong: rgb(0 0 0 / 0.2);          /* Outlined cards and pills */
   --color-timeline-line: rgb(140 105 65 / 0.4);     /* Framer #8c694166, same in dark */
   /* Glow button (fixed colours in both themes, as in Framer) */
   --color-glow-btn-top: rgb(39 27 27);
@@ -252,6 +253,7 @@
 
   --color-border-card: rgb(190 210 255 / 0.14);
   --color-border-subtle: rgb(200 220 255 / 0.12);
+  --color-border-strong: rgb(200 220 255 / 0.26);
   --color-border-button: rgb(190 210 255 / 0.28);
 
   /* Card tints: each keeps its hue, leaning toward navy */

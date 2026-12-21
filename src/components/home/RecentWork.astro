@@ -4,17 +4,14 @@ import SectionHeading from "../SectionHeading.astro";
 import ProjectCard from "../ProjectCard.astro";
 import PillLink from "../PillLink.astro";
 
-const all = await getCollection("projects");
-const onHome = all.filter((p) => p.data.home);
-const featured = onHome.find((p) => p.data.home!.featured);
-const grid = onHome.filter((p) => !p.data.home!.featured).sort((a, b) => a.data.home!.order - b.data.home!.order);
+const all = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+const shown = all.slice(0, 4);
 ---
 <section id="work" class="work" aria-labelledby="work-title">
   <div class="work__inner">
-    <SectionHeading scene={1} name="Work" meta={`${String(all.length).padStart(2, "0")} projects in all`} count={onHome.length} id="work-title">Recent Work</SectionHeading>
-    {featured && <ProjectCard project={featured} full onHome />}
-    <div class="work__grid">
-      {grid.map((p) => <ProjectCard project={p} onHome style={`--mobile-order: ${p.data.home!.mobileOrder}`} class="work__card" />)}
+    <SectionHeading scene={1} name="Work" meta={`${String(all.length).padStart(2, "0")} projects in all`} count={shown.length} id="work-title">Recent Work</SectionHeading>
+    <div class="work__list">
+      {shown.map((p) => <ProjectCard project={p} />)}
     </div>
     <PillLink href="/projects" size="small" class="work__more">More projects</PillLink>
   </div>
@@ -29,17 +26,11 @@ const grid = onHome.filter((p) => !p.data.home!.featured).sort((a, b) => a.data.
     flex-direction: column;
     gap: var(--space-9);
   }
-  .work__grid { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: var(--space-7); }
+  .work__list { display: flex; flex-direction: column; gap: var(--space-7); }
   :global(.work__more) { align-self: center; }
-
-  /* Framer shows the grid in a different order on tablet and phone.
-     This is visual only (DOM/tab order stays the desktop order). */
-  @media (max-width: 1199.98px) {
-    .work__grid :global(.work__card) { order: var(--mobile-order); }
-  }
   @media (max-width: 809.98px) {
     .work { padding: var(--space-11) var(--space-8); }
     .work__inner { gap: var(--space-8); }
-    .work__grid { grid-template-columns: 1fr; grid-auto-rows: auto; gap: var(--space-6); }
+    .work__list { gap: var(--space-6); }
   }
 </style>
