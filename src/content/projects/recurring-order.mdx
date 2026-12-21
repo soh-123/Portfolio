@@ -14,7 +14,9 @@ home: { order: 4, mobileOrder: 2 }
 seoTitle: Recurring Order
 description: "Turning a recurring-order brief into complete flows: setup, management, cancellation and edge cases."
 
-intro: "A recurring order feature for a food and coffee ordering app. Customers turn an order they repeat into one that places itself, on a schedule they choose, and stay in control of what they pay for and when."
+template: chapters
+breadcrumb: ["E-commerce · Food ordering", "Recurring order feature", "Customer app"]
+statement: Orders that place themselves, with customers still in control.
 showcase:
   kind: phones
   theme: recurring
@@ -25,14 +27,33 @@ showcase:
       alt: Recurring order details
     - image: ../../assets/projects/recurring-order/list.png
       alt: Recurring orders list
-meta:
-  - { label: Role, value: UX Designer }
-  - { label: Industry, value: E-commerce · Food ordering }
-  - { label: Tools, value: Figma }
-glance:
-  problem: "Customers who order the same thing again and again had to rebuild it by hand every time. The business wanted those orders to repeat on their own, without customers losing control of what they pay and when."
-  did: "Took the product requirements and turned each one into a complete flow: creating a recurring order, choosing its cycle, managing it, cancelling and reactivating it, and handling items that are no longer available."
-  outcome: "Every requirement mapped to a flow, and every flow to its states, in a handoff-ready Figma file."
+impact:
+  groups:
+    - label: Ownership
+      bullets:
+        - "**Requirements to complete flows**: create, choose a cycle, manage, cancel and reactivate."
+        - "**Two more features** for the same app: gift cards and transactional emails."
+    - label: Interaction & systems
+      bullets:
+        - "**Every flow mapped to its states**, including items that are no longer available."
+        - "**Customers stay in control** of what they pay for and when."
+  outcome:
+    - { label: Status, value: "Handoff-ready Figma file" }
+    - { label: Platform, value: "Food and coffee ordering app" }
+    - { label: Handoff, value: "Every requirement mapped to a flow" }
+chapters:
+  - { id: situation, label: Situation }
+  - { id: task, label: Task }
+  - id: action
+    label: Action
+    children:
+      - { id: setup, label: Setting it up }
+      - { id: manage, label: Managing it }
+      - { id: stop, label: Stopping it }
+      - { id: unavailable, label: Missing items }
+  - { id: result, label: Result }
+  - { id: reflection, label: Reflection }
+  - { id: appendix, label: Appendix }
 next:
   title: Easy Cash Mobile Wallet →
   href: /projects/easycash
@@ -44,87 +65,132 @@ import list from "../../assets/projects/recurring-order/list.png";
 import allUnavailable from "../../assets/projects/recurring-order/all-unavailable.png";
 import cancelConfirm from "../../assets/projects/recurring-order/cancel-confirm.png";
 
-<CaseSection title="The brief" loose>
+<Chapter id="situation" nav="Situation" question="What was the problem?" title="Customers rebuilt the same order by hand, again and again.">
 
-The requirements were clear. A customer should be able to:
+A recurring order feature for a food and coffee ordering app. Customers who order the same thing again and again had to rebuild it by hand every time.
 
-<Rich>
+<PairedCards
+  left={{ label: "The business", text: "Wanted those orders to repeat on their own." }}
+  right={{ label: "The customer", text: "Needs to stay in control of what they pay and when." }}
+/>
 
-<Gap />
+</Chapter>
 
-- Create a recurring order at checkout, or from one of their past orders.
-- Choose the cycle: every few weeks or months, on specific days, or with no fixed date.
-- Be charged automatically on each cycle, on the day they picked.
-- See all their recurring orders, active and inactive, and when the next one is due.
-- Change the items, cycle, delivery address and payment method, and see the order history.
-- Cancel a recurring order, or reactivate one they cancelled.
-- Decide what happens when items aren’t available on the day an order is due.
+<Chapter id="task" nav="Task" question="What did I need to do?" title="Turn each requirement into a flow that meets it exactly.">
 
-</Rich>
+The requirements were clear. My job was to give each one a flow: nothing missing, nothing extra, and no screen that contradicted the rules underneath.
 
-My job was to turn each of these into a flow that met it exactly: nothing missing, nothing extra, and no screen that contradicted the rules underneath.
+<FactPairs pairs={[
+  { label: "Create", value: "At checkout, or from one of their past orders" },
+  { label: "Cycle", value: "Every few weeks or months, on specific days, or with no fixed date" },
+  { label: "Charge", value: "Automatically on each cycle, on the day they picked" },
+  { label: "Overview", value: "All recurring orders, active and inactive, and when the next one is due" },
+  { label: "Change", value: "Items, cycle, delivery address and payment method, plus the order history" },
+  { label: "Cancel", value: "Cancel a recurring order, or reactivate one they cancelled" },
+  { label: "Missing items", value: "The customer decides what happens when items aren’t available" },
+]} />
 
-</CaseSection>
+</Chapter>
 
-<CaseSection title="From requirement to flow">
+<Chapter id="action" nav="Action" question="How did I approach it?" title="From requirement to flow, one at a time.">
 
-#### Setting it up
+<SubChapter id="setup" nav="Setting it up" question="How does a customer set it up?" title="One sheet covers the whole cycle.">
 
-A single sheet covers the whole cycle: weeks or months, how many, and which days, with an option to recur without a fixed date. The rule that matters most to customers, when their money is taken, sits right under the day picker: the day you pick is the day you’re charged on each cycle.
+<DesignMove n="01" title="The whole cycle on one sheet">
 
-#### Managing it
+Weeks or months, how many, and which days, with an option to recur without a fixed date.
 
-The details screen opens with the next order date, then lists everything that can change: cycle, address, payment method and order history, each one tap away. The list of recurring orders separates active from inactive, shows when the next order is due, and keeps expired and cancelled orders visible instead of making them disappear.
+</DesignMove>
 
-<ImageRow panel="recurring" images={[
+<DesignMove n="02" title="The charge day under the day picker">
+
+The rule that matters most to customers is when their money is taken. It sits right under the day picker: the day you pick is the day you’re charged on each cycle.
+
+<CaseFigure frame panel="recurring" tag="Create" caption="Setting the cycle, with the charge rule under the day picker." images={[
   { src: create, alt: "Creating a recurring order" },
+]} />
+
+</DesignMove>
+
+</SubChapter>
+
+<SubChapter id="manage" nav="Managing it" question="How do customers manage it?" title="Everything that can change is one tap away.">
+
+<DesignMove n="03" title="The next order date first">
+
+The details screen opens with the next order date. It then lists cycle, address, payment method and order history, each one tap away.
+
+</DesignMove>
+
+<DesignMove n="04" title="Inactive orders stay visible">
+
+The list separates active from inactive and shows when the next order is due. Expired and cancelled orders stay visible instead of disappearing.
+
+<CaseFigure panel="recurring" tag="Manage" caption="Order details, and the list of recurring orders." images={[
   { src: details, alt: "Recurring order details" },
   { src: list, alt: "Recurring orders list" },
 ]} />
 
-#### Stopping it
+</DesignMove>
 
-Cancelling is always confirmed with a plain question, and the safe option, going back, is the main button. A cancelled order stays in the list as inactive, and reactivating it asks the customer to confirm the date the next order will be placed.
+</SubChapter>
 
-</CaseSection>
+<SubChapter id="stop" nav="Stopping it" question="How do customers stop it?" title="Cancelling is always confirmed, and it can be undone.">
 
-<CaseSection title="When items aren’t available">
+<DecisionBlock
+  options="Make cancelling the main button, or make going back the main button"
+  chose="Going back"
+  because="It’s the safe option, and cancelling is always confirmed with a plain question"
+/>
 
-The requirement said the customer decides, so the flow splits on how much is missing:
+<StepSequence label="Cancel and reactivate" steps={["Cancel, and confirm", "The order stays in the list as inactive", "Reactivate, and confirm the next order date"]} />
 
-<Rich>
-
-<Gap />
-
-- Some items missing: the customer gets a notification and chooses to continue with the remaining items, with the new total shown, or cancel that order.
-- All items missing: that cycle’s order is cancelled, and the customer chooses whether to keep the recurring order for the next cycle or stop it.
-
-</Rich>
-
-<ImageRow panel="recurring" images={[
-  { src: allUnavailable, alt: "All items unavailable" },
+<CaseFigure panel="recurring" tag="State" caption="The cancel confirmation." images={[
   { src: cancelConfirm, alt: "Cancel confirmation" },
 ]} />
 
-</CaseSection>
+</SubChapter>
 
-<CaseSection title="Also on this project">
+<SubChapter id="unavailable" nav="Missing items" question="What if items aren’t available?" title="The flow splits on how much is missing.">
 
-Recurring order was one of several features I designed for the same app. Two others followed the same approach: start from the requirements, then cover every state before handing over.
+The requirement said the customer decides.
 
-<Rich>
+<PairedCards
+  left={{ label: "Some items missing", text: "The customer is notified and chooses to continue with the rest, with the new total shown, or cancel that order." }}
+  right={{ label: "All items missing", text: "That cycle’s order is cancelled, and the customer chooses to keep the recurring order for the next cycle or stop it." }}
+/>
 
-<Gap />
+<CaseFigure panel="recurring" tag="State" caption="All items unavailable." images={[
+  { src: allUnavailable, alt: "All items unavailable" },
+]} />
 
-- Gift cards: buying cards for up to 10 people at once, with a set amount range, a personal message and scheduled delivery. Redeeming works by code, and each card moves through clear statuses: active, sent and used.
-- Transactional emails: the full order lifecycle for customers (confirmation, update, cancellation, delivery and review) and the matching emails for merchants (new order, no action after a day, awaiting fulfilment, unavailable items, and daily, weekly and monthly summaries).
+</SubChapter>
 
-</Rich>
+</Chapter>
 
-</CaseSection>
+<Chapter id="result" nav="Result" question="Where did it land?" title="Every requirement mapped to a flow, and every flow to its states.">
 
-<CaseSection title="Reflections">
+Everything went over in a handoff-ready Figma file.
 
-This project was about precision more than invention. The requirements were already clear, so the work was making sure every one of them had a screen, every screen had its states, and nothing in the flow contradicted the rules underneath, like when money is taken or what happens to an order that can’t be fulfilled.
+</Chapter>
 
-</CaseSection>
+<Chapter id="reflection" nav="Reflection" question="What did I learn?" title="This project was about precision more than invention.">
+
+<LearningCards cards={[
+  { title: "Every requirement gets a screen", text: "The requirements were already clear, so the work was making sure every one of them had a screen." },
+  { title: "Every screen gets its states", text: "Each screen needed all of its states before handover." },
+  { title: "Nothing contradicts the rules", text: "No flow could contradict the rules underneath, like when money is taken or what happens to an order that can’t be fulfilled." },
+]} />
+
+</Chapter>
+
+<Chapter id="appendix" nav="Appendix" question="What else did I design?" title="Two more features for the same app, with the same approach.">
+
+Recurring order was one of several features I designed for the same app. Both of these started from the requirements and covered every state before handover.
+
+<FactPairs pairs={[
+  { label: "Gift cards", value: "Cards for up to 10 people at once, with an amount range, a personal message and scheduled delivery. Redeemed by code, with active, sent and used statuses" },
+  { label: "Transactional emails", value: "The full order lifecycle for customers, and the matching emails for merchants, including daily, weekly and monthly summaries" },
+]} />
+
+</Chapter>
