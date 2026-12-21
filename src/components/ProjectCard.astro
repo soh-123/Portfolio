@@ -7,7 +7,6 @@
  */
 import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
-import FrameCorners from "./FrameCorners.astro";
 import Trail from "./trail/Trail.astro";
 
 interface Props {
@@ -31,16 +30,14 @@ const position = card.imagePosition === "top-left" ? "0% 0%" : "50% 0%";
 >
   <div class="pcard__left">
     <p class="pcard__domain">{card.tag}</p>
-    <FrameCorners class="pcard__frame">
-      <div class:list={["pcard__media", { "is-gallery": card.gallery }]}>
-        {card.image && (
-          <Image src={card.image} alt={card.alt ?? ""} width={1040} widths={[520, 1040]} sizes="(max-width: 767.98px) 100vw, 480px" class="pcard__img" />
-        )}
-        {card.gallery && card.gallery.map((g) => (
-          <Image src={g.image} alt={g.alt} width={360} widths={[180, 360]} sizes="140px" class="pcard__tile" style={`--tile-rotate: ${g.rotate}deg`} />
-        ))}
-      </div>
-    </FrameCorners>
+    <div class:list={["pcard__media", { "is-gallery": card.gallery }]}>
+      {card.image && (
+        <Image src={card.image} alt={card.alt ?? ""} width={1040} widths={[520, 1040]} sizes="(max-width: 767.98px) 100vw, 480px" class="pcard__img" />
+      )}
+      {card.gallery && card.gallery.map((g) => (
+        <Image src={g.image} alt={g.alt} width={360} widths={[180, 360]} sizes="140px" class="pcard__tile" style={`--tile-rotate: ${g.rotate}deg`} />
+      ))}
+    </div>
   </div>
   <div class="pcard__right">
     <Title class="t-h2 pcard__title">{title}</Title>
@@ -67,9 +64,20 @@ const position = card.imagePosition === "top-left" ? "0% 0%" : "50% 0%";
     border-radius: 24px;
     background: transparent;
     color: var(--color-text);
-    transition: border-color var(--duration-base) ease;
+    transition: border-color var(--duration-base) ease, box-shadow var(--duration-base) ease;
   }
-  .pcard:hover { border-color: var(--color-note); }
+  /* Hover border in the cursor trail's colours: the sparkle hues in light mode,
+     the firefly glow in dark mode. A masked ::before draws it over the 1px border. */
+  .pcard::before {
+    content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px;
+    background: linear-gradient(120deg, var(--sparkle-1), var(--sparkle-2), var(--sparkle-3), var(--sparkle-4), var(--sparkle-5), var(--sparkle-6));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    opacity: 0; transition: opacity var(--duration-base) ease; pointer-events: none;
+  }
+  .pcard:hover::before, .pcard:focus-visible::before { opacity: 1; }
+  :global([data-theme="dark"]) .pcard::before { background: var(--firefly-glow); }
+  :global([data-theme="dark"]) .pcard:hover { box-shadow: 0 0 18px -4px color-mix(in srgb, var(--firefly-glow) 45%, transparent); }
   .pcard:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
 
   .pcard__left { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
@@ -78,9 +86,6 @@ const position = card.imagePosition === "top-left" ? "0% 0%" : "50% 0%";
     font-family: var(--font-mono); font-size: 12px; line-height: 1.4;
     letter-spacing: var(--tracking-label); color: var(--color-text-soft);
   }
-  /* Corner marks only while the card is hovered or focused */
-  .pcard :global(.fc__marks) { opacity: 0; transition: opacity var(--duration-base) ease; }
-  .pcard:hover :global(.fc__marks), .pcard:focus-visible :global(.fc__marks) { opacity: 0.55; }
 
   .pcard__media {
     position: relative;
