@@ -2,9 +2,11 @@
 /** Decision block: Options / Chose / Because. */
 interface Props { options: string; chose: string; because: string }
 const { options, chose, because } = Astro.props;
+import Trail from "../trail/Trail.astro";
 const rows = [["Options", options], ["Chose", chose], ["Because", because]];
 ---
-<dl class="decision">
+<div class="decision">
+<dl class="decision__list">
   {rows.map(([label, value]) => (
     <div class="decision__row">
       <dt class="t-label">{label}</dt>
@@ -12,9 +14,12 @@ const rows = [["Options", options], ["Chose", chose], ["Because", because]];
     </div>
   ))}
 </dl>
+<Trail from=".decision__row:nth-child(1) dt" to=".decision__row:nth-child(2) dt" shape="bracket" draw="scroll" crumb />
+</div>
 
 <style>
-  .decision {
+  .decision { position: relative; max-width: var(--measure-long); }
+  .decision__list {
     display: grid;
     gap: var(--space-5);
     max-width: var(--measure-long);
@@ -26,4 +31,5 @@ const rows = [["Options", options], ["Chose", chose], ["Because", because]];
   @media (max-width: 809.98px) {
     .decision__row { grid-template-columns: 1fr; gap: var(--space-1); }
   }
+  :global(.has-trails) .decision__list { box-shadow: none; }
 </style>

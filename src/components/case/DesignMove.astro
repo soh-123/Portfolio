@@ -4,13 +4,17 @@ interface Props { n: string; title: string }
 const { n, title } = Astro.props;
 ---
 <div class="move">
+  <span class="move__rail trail-v trail-only" aria-hidden="true"></span>
   <p class="t-label">{n}</p>
   <h4 class="t-title move__title">{title}</h4>
   <div class="move__body"><slot /></div>
 </div>
 
 <style>
-  .move { display: flex; flex-direction: column; gap: var(--space-3); }
+  .move { position: relative; display: flex; flex-direction: column; gap: var(--space-3); }
   .move__body { display: flex; flex-direction: column; gap: var(--space-8); margin-top: var(--space-3); }
   .move__body > :global(p) { max-width: var(--measure-long); }
+  /* Trail: from the number down the move, in the gutter left of the column */
+  .move__rail { position: absolute; left: -28px; top: 6px; bottom: 0; background: var(--trail-muted); }
+  @media (max-width: 809.98px) { .move__rail { display: none !important; } }
 </style>

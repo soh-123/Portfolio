@@ -64,3 +64,63 @@ html { scroll-behavior: smooth; }
 /* No bold anywhere: headings and emphasis use the medium weight at most */
 h1, h2, h3, h4, h5, h6 { font-weight: var(--weight-regular); font-size: inherit; }
 strong, b { font-weight: var(--weight-medium); }
+
+/* ── Trails: the Namlah motif ───────────────────────────────────────────
+   Dashed amber paths with round caps. Decorative only: every trail is
+   aria-hidden and ignores the pointer. Case studies opt in with .has-trails. */
+.trail-only { display: none; }
+.has-trails .trail-only { display: block; }
+.trail-svg { overflow: visible; pointer-events: none; }
+.trail-svg path, .trail-svg line {
+  fill: none;
+  stroke: var(--trail-color);
+  stroke-width: var(--trail-width);
+  stroke-dasharray: var(--trail-dash);
+  stroke-linecap: round;
+}
+.trail-svg .trail-muted { stroke: var(--trail-muted); }
+.trail-svg .trail-crumb { fill: var(--trail-color); stroke: none; }
+
+/* Dashed vertical and horizontal trails drawn with a mask, so they stretch to any size */
+.trail-v, .trail-h { background: var(--trail-color); pointer-events: none; }
+.trail-v {
+  width: 2px;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2' height='8'%3E%3Cline x1='1' y1='1' x2='1' y2='2.5' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 2px 8px repeat-y;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2' height='8'%3E%3Cline x1='1' y1='1' x2='1' y2='2.5' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 2px 8px repeat-y;
+}
+.trail-h {
+  height: 2px;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='2'%3E%3Cline x1='1' y1='1' x2='2.5' y2='1' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 8px 2px repeat-x;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='2'%3E%3Cline x1='1' y1='1' x2='2.5' y2='1' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 8px 2px repeat-x;
+}
+
+/* TrailUnderline: a dashed underline that draws in on hover and focus */
+.trail-underline { position: relative; text-decoration: none; }
+.trail-underline::after,
+.has-trails .chapter__body a:not([class])::after,
+.has-trails .move__body a:not([class])::after {
+  content: "";
+  position: absolute; left: 0; right: 0; bottom: -3px;
+  height: 2px;
+  background: var(--trail-color);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='2'%3E%3Cline x1='1' y1='1' x2='2.5' y2='1' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 8px 2px repeat-x;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='2'%3E%3Cline x1='1' y1='1' x2='2.5' y2='1' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 8px 2px repeat-x;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 420ms var(--ease-out, ease-out);
+  pointer-events: none;
+}
+.trail-underline:hover::after, .trail-underline:focus-visible::after,
+.has-trails .chapter__body a:not([class]):is(:hover, :focus-visible)::after,
+.has-trails .move__body a:not([class]):is(:hover, :focus-visible)::after { clip-path: inset(0 0 0 0); }
+/* Prose links inside trail case studies get the same treatment */
+.has-trails .chapter__body a:not([class]),
+.has-trails .move__body a:not([class]) { position: relative; text-decoration: underline; text-decoration-color: var(--color-border-card); text-underline-offset: 4px; }
+.has-trails .chapter__body a:not([class]):hover,
+.has-trails .move__body a:not([class]):hover { text-decoration-color: transparent; }
+
+/* Margin-note arrows in trail mode: the stroke becomes a short trail */
+.has-trails .margin-note__arrow path:first-child { stroke-dasharray: 1.5 3.5; }
+
+@media (prefers-reduced-motion: reduce) {
+  .trail-underline::after, .has-trails .chapter__body a::after, .has-trails .move__body a::after { transition: none; }
+}

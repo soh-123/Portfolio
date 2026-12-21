@@ -13,11 +13,12 @@ const { chapters } = Astro.props;
   <details class="cnav__menu" data-cnav-menu>
     <summary class="cnav__summary">
       <img src="/logo.png" alt="" width="20" height="20" class="cnav__ant-mini" />
+      <span class="cnav__dot-mini" aria-hidden="true"></span>
       <span class="t-body cnav__current" data-cnav-current>{chapters[0]?.label}</span>
       <svg class="cnav__chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
     </summary>
     <div class="cnav__trail" data-cnav-trail>
-      <img src="/logo.png" alt="" width="22" height="22" class="cnav__ant" data-cnav-ant />
+      <span class="cnav__ant" data-cnav-ant><img src="/logo.png" alt="" width="22" height="22" class="cnav__ant-img" /></span>
       <ol class="cnav__list" role="list">
         {chapters.map((c) => (
           <li>
@@ -116,6 +117,20 @@ const { chapters } = Astro.props;
     height: 22px;
     border-radius: var(--radius-round);
     transition: transform var(--duration-spring) var(--ease-spring);
+  }
+  .cnav__ant-img { display: block; width: 100%; height: 100%; border-radius: inherit; }
+  .cnav__dot-mini { display: none; }
+  /* Trail mode: the reading trail carries the ant, so the nav marks the chapter with a crumb */
+  :global(.has-trails) .cnav__ant-img, :global(.has-trails) .cnav__ant-mini { display: none; }
+  :global(.has-trails) .cnav__ant::before {
+    content: ""; position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px;
+    border-radius: 50%; background: var(--trail-color); box-shadow: 0 0 0 3px var(--color-surface-page);
+  }
+  :global(.has-trails) .cnav__dot-mini { display: block; width: 9px; height: 9px; border-radius: 50%; background: var(--trail-color); flex: none; margin-inline: 5px; }
+  :global(.has-trails) .cnav__trail::before {
+    width: 2px; background: var(--trail-muted);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2' height='8'%3E%3Cline x1='1' y1='1' x2='1' y2='2.5' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 2px 8px repeat-y;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2' height='8'%3E%3Cline x1='1' y1='1' x2='1' y2='2.5' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 2px 8px repeat-y;
   }
   .cnav__list, .cnav__sub { list-style: none; padding: 0; display: flex; flex-direction: column; }
   .cnav__list { gap: var(--space-4); }

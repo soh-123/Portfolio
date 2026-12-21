@@ -1,0 +1,91 @@
+---
+/**
+ * A short dashed connector between two elements inside the same parent
+ * (the parent needs position: relative). The path is measured in the browser.
+ *   from / to: CSS selectors, looked up inside the parent
+ *   shape: "bracket" — a curve in the left gutter (Options → Chose)
+ *          "s-down"  — a soft S from the bottom of `from` to the top of `to`
+ *   draw:  "static" (default), "scroll" (draws once when it scrolls into view), "hover" (draws while the parent is hovered)
+ * Decorative: aria-hidden, no pointer events. Reduced motion: drawn, no animation.
+ */
+interface Props {
+  from: string;
+  to: string;
+  shape?: "bracket" | "s-down";
+  draw?: "static" | "scroll" | "hover";
+  crumb?: boolean;
+  class?: string;
+}
+const { from, to, shape = "s-down", draw = "static", crumb = false, class: cls } = Astro.props;
+const id = `trail-${Math.random().toString(36).slice(2, 9)}`;
+---
+<svg class:list={["trail-svg trail-only trail", `trail--${draw}`, cls]} aria-hidden="true" focusable="false"
+  data-trail data-from={from} data-to={to} data-shape={shape}>
+  {draw !== "static" && (
+    <defs><mask id={id} maskUnits="userSpaceOnUse"><path class="trail__reveal" pathLength="100" /></mask></defs>
+  )}
+  <path class="trail__path" mask={draw !== "static" ? `url(#${id})` : undefined} />
+  {crumb && <circle class="trail-crumb trail__crumb" r="2.25" />}
+</svg>
+
+<script>
+  function drawTrails() {
+    document.querySelectorAll<SVGSVGElement>("[data-trail]").forEach((svg) => {
+      const scope = svg.parentElement;
+      if (!scope || !svg.getClientRects().length) return;
+      const a = scope.querySelector(svg.dataset.from!);
+      const b = scope.querySelector(svg.dataset.to!);
+      if (!a || !b) return;
+      const s = scope.getBoundingClientRect();
+      const ra = a.getBoundingClientRect();
+      const rb = b.getBoundingClientRect();
+      let d = "", end = [0, 0];
+      if (svg.dataset.shape === "bracket") {
+        // In the gutter left of both elements: out, down, back in
+        const x = Math.min(ra.left, rb.left) - s.left - 10;
+        const y1 = ra.top - s.top + ra.height / 2;
+        const y2 = rb.top - s.top + rb.height / 2;
+        d = `M ${x} ${y1} C ${x - 12} ${y1}, ${x - 12} ${y2}, ${x} ${y2}`;
+        end = [x + 1, y2];
+      } else {
+        const x1 = ra.left - s.left + 8, y1 = ra.bottom - s.top + 6;
+        const x2 = rb.left - s.left + 40, y2 = rb.top - s.top - 6;
+        const my = (y1 + y2) / 2;
+        d = `M ${x1} ${y1} C ${x1} ${my}, ${x2} ${my}, ${x2} ${y2}`;
+        end = [x2, y2];
+      }
+      svg.style.width = `${s.width}px`;
+      svg.style.height = `${s.height}px`;
+      svg.querySelectorAll("path").forEach((p) => p.setAttribute("d", d));
+      const m = svg.querySelector("mask");
+      if (m) { m.setAttribute("x", "-20"); m.setAttribute("y", "-20"); m.setAttribute("width", String(s.width + 40)); m.setAttribute("height", String(s.height + 40)); }
+      const c = svg.querySelector("circle");
+      if (c) { c.setAttribute("cx", String(end[0])); c.setAttribute("cy", String(end[1])); }
+    });
+  }
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add("is-drawn"); io.unobserve(e.target); }
+  }), { rootMargin: "0px 0px -15% 0px" });
+  document.querySelectorAll(".trail--scroll").forEach((el) => io.observe(el));
+  drawTrails();
+  window.addEventListener("resize", drawTrails);
+  document.fonts?.ready.then(drawTrails);
+  window.addEventListener("load", drawTrails);
+</script>
+
+<style>
+  .trail { position: absolute; left: 0; top: 0; }
+  /* Draw-in: a solid mask path reveals the dashes from start to end */
+  .trail__reveal {
+    fill: none !important; stroke: #fff !important; stroke-width: 6 !important; stroke-dasharray: 100 100 !important;
+    stroke-dashoffset: 100; transition: stroke-dashoffset 900ms var(--ease-out, ease-out);
+  }
+  .trail--scroll.is-drawn .trail__reveal { stroke-dashoffset: 0; }
+  :global(*:hover) > .trail--hover .trail__reveal { stroke-dashoffset: 0; }
+  .trail__crumb { transition: opacity 300ms ease 700ms; }
+  .trail--scroll:not(.is-drawn) .trail__crumb { opacity: 0; }
+  @media (prefers-reduced-motion: reduce) {
+    .trail__reveal { stroke-dashoffset: 0; transition: none; }
+    .trail--scroll:not(.is-drawn) .trail__crumb { opacity: 1; }
+  }
+</style>

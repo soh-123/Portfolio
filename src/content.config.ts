@@ -92,6 +92,8 @@ const projects = defineCollection({
       // ── Chaptered template (CaseTemplateLayout) ───────────
       /** "chapters" = the chaptered template; otherwise the original Framer layout */
       template: z.enum(["framer", "chapters"]).default("framer"),
+      /** Preview of the trail system on this case study (reading trail, connectors, dividers) */
+      trails: z.boolean().default(false),
       /** Company or context · product type · platform */
       breadcrumb: z.array(z.string()).optional(),
       /** Statement headline (display font); falls back to `title` */

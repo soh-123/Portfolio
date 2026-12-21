@@ -9,7 +9,7 @@ const { steps, label } = Astro.props;
     {steps.map((s, i) => (
       <li class="seq__step">
         <span class="t-body seq__text">{s}</span>
-        {i < steps.length - 1 && <span class="seq__arrow" aria-hidden="true">→</span>}
+        {i < steps.length - 1 && <span class="seq__arrow" aria-hidden="true"><span class="seq__glyph">→</span><svg class="trail-svg trail-only seq__trail" width="28" height="10" viewBox="0 0 28 10"><path d="M2 6 C 9 2, 17 9, 24 5" /><circle class="trail-crumb" cx="25.5" cy="4.6" r="1.6" /></svg></span>}
       </li>
     ))}
   </ol>
@@ -26,5 +26,6 @@ const { steps, label } = Astro.props;
     box-shadow: inset 0 0 0 1px var(--color-border-card);
     color: var(--color-text);
   }
-  .seq__arrow { color: var(--color-text-soft); }
+  .seq__arrow { color: var(--color-text-soft); display: inline-flex; }
+  :global(.has-trails) .seq__glyph { display: none; }
 </style>

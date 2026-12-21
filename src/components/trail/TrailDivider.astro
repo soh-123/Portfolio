@@ -1,0 +1,54 @@
+---
+/**
+ * A gently wandering dashed path that separates sections. Four hand-tuned
+ * variants, picked by `index` so neighbours differ; a 3px amber crumb on every
+ * third divider. Static. Decorative: aria-hidden (pass `separator` to wrap it
+ * in role="separator" where a semantic break is needed).
+ */
+interface Props {
+  index?: number;
+  /** auto: render all four variants and let CSS pick by the parent's position (chapters) */
+  auto?: boolean;
+  separator?: boolean;
+  class?: string;
+}
+const { index = 0, auto = false, separator = false, class: cls } = Astro.props;
+const variants = [
+  { d: "M2 12 C 180 2, 320 22, 500 12 S 820 4, 998 13", cx: 50, cy: 12 },
+  { d: "M2 14 C 220 22, 380 3, 560 11 S 860 20, 998 10", cx: 56, cy: 11 },
+  { d: "M2 10 C 140 20, 300 20, 440 12 S 700 2, 998 14", cx: 44, cy: 12 },
+  { d: "M2 12 C 260 4, 420 4, 600 14 S 880 22, 998 11", cx: 60, cy: 14 },
+];
+const v = variants[index % variants.length];
+const crumb = index % 3 === 2;
+---
+<div class:list={["tdiv", { "tdiv--auto": auto }, cls]} {...(separator ? { role: "separator" } : { "aria-hidden": "true" })}>
+  <svg class="trail-svg tdiv__svg" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    {auto
+      ? variants.map((x, i) => <path d={x.d} class={`trail-muted tdiv__v tdiv__v${i}`} vector-effect="non-scaling-stroke" />)
+      : <path d={v.d} class="trail-muted" vector-effect="non-scaling-stroke" />}
+  </svg>
+  {auto
+    ? variants.map((x, i) => <span class={`tdiv__crumb tdiv__c${i}`} style={`left: ${x.cx}%; top: ${x.cy}px`}></span>)
+    : crumb && <span class="tdiv__crumb" style={`left: ${v.cx}%; top: ${v.cy}px`}></span>}
+</div>
+
+<style>
+  .tdiv { position: relative; width: 100%; height: 24px; pointer-events: none; }
+  .tdiv__svg { display: block; width: 100%; height: 24px; }
+  .tdiv__svg path { stroke-width: 1px; }
+  .tdiv__crumb {
+    position: absolute; width: 3px; height: 3px; margin: -1.5px 0 0 -1.5px;
+    border-radius: 50%; background: var(--trail-color);
+  }
+  /* auto: the 2nd, 3rd, 4th… sibling picks variant 0–3 in turn; every third gets the crumb */
+  .tdiv--auto .tdiv__v, .tdiv--auto .tdiv__crumb { display: none; }
+  :global(:nth-child(4n+2)) > .tdiv--auto .tdiv__v0,
+  :global(:nth-child(4n+3)) > .tdiv--auto .tdiv__v1,
+  :global(:nth-child(4n+4)) > .tdiv--auto .tdiv__v2,
+  :global(:nth-child(4n+5)) > .tdiv--auto .tdiv__v3 { display: inline; }
+  :global(:nth-child(3n+4):nth-child(4n+2)) > .tdiv--auto .tdiv__c0,
+  :global(:nth-child(3n+4):nth-child(4n+3)) > .tdiv--auto .tdiv__c1,
+  :global(:nth-child(3n+4):nth-child(4n+4)) > .tdiv--auto .tdiv__c2,
+  :global(:nth-child(3n+4):nth-child(4n+5)) > .tdiv--auto .tdiv__c3 { display: block; }
+</style>

@@ -126,6 +126,11 @@
   --highlight-amber: rgb(252 211 77 / 0.5);
   --highlight-rose: rgb(140 31 45 / 0.13);
   --highlight-text: rgb(28 25 23);
+  /* Trails (the Namlah motif): dashed amber paths, round caps */
+  --trail-color: rgb(214 150 30);
+  --trail-muted: rgb(214 150 30 / 0.5);
+  --trail-width: 1.5px;
+  --trail-dash: 2 6;
 
   /* ── Focus ring (derived, for accessibility) ──────────── */
   --color-focus: var(--color-accent-burgundy);
@@ -248,6 +253,8 @@
   --highlight-amber: rgb(252 211 77 / 0.2);
   --highlight-rose: rgb(236 128 140 / 0.22);
   --highlight-text: rgb(245 240 230);
+  --trail-color: rgb(252 211 77);
+  --trail-muted: rgb(252 211 77 / 0.38);
   --step-1: rgb(250 140 110);
   --step-2: rgb(252 211 77);
   --step-3: rgb(110 220 170);

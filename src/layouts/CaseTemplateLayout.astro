@@ -13,6 +13,7 @@ import Nutshell from "../components/case/Nutshell.astro";
 import Impact from "../components/case/Impact.astro";
 import ChapterNav from "../components/case/ChapterNav.astro";
 import EndCard from "../components/case/EndCard.astro";
+import ReadingTrail from "../components/trail/ReadingTrail.astro";
 
 interface Props { project: CollectionEntry<"projects"> }
 const { project } = Astro.props;
@@ -27,7 +28,8 @@ const prose = (project.body ?? "")
 const minutes = Math.max(1, Math.round(prose.split(/\s+/).filter((w) => /[A-Za-z0-9]/.test(w)).length / 220));
 ---
 <BaseLayout title={d.seoTitle ?? d.title} description={d.description} image={ogImage}>
-  <article class="ct">
+  <article class:list={["ct", { "has-trails": d.trails }]}>
+    {d.trails && <ReadingTrail target=".ct__main" />}
     <header class="ct__header">
       {d.showcase && <FrameCorners class="ct__hero fc--phone-inset"><Showcase {...d.showcase} /></FrameCorners>}
       <div class="ct__heading">
@@ -48,7 +50,7 @@ const minutes = Math.max(1, Math.round(prose.split(/\s+/).filter((w) => /[A-Za-z
       <div class="ct__chapters"><slot /></div>
     </div>
 
-    {d.next && <EndCard {...d.next} />}
+    {d.next && <EndCard {...d.next} trails={d.trails} />}
   </article>
 </BaseLayout>
 

@@ -1,20 +1,23 @@
 ---
 /** End of a case study: back to work, and the next story. */
-interface Props { title: string; href: string }
-const { title, href } = Astro.props;
+import Trail from "../trail/Trail.astro";
+interface Props { title: string; href: string; trails?: boolean }
+const { title, href, trails = false } = Astro.props;
 const name = title.replace(/\s*→\s*$/, "");
 ---
 <nav class="end" aria-label="Next case study">
   <p class="t-body end__lead">End of trail… how about another story?</p>
+  {trails && <Trail from=".end__lead" to=".end__card" draw="scroll" crumb />}
   <a class="end__card" href={href}>
     <span class="t-label">Next case study</span>
     <span class="t-h2 end__title">{name} <span aria-hidden="true">→</span></span>
   </a>
-  <a class="t-meta end__back" href="/#work">← Back to all work</a>
+  <a class:list={["t-meta end__back", { "trail-underline": trails }]} href="/#work">← Back to all work</a>
 </nav>
 
 <style>
   .end {
+    position: relative;
     width: 100%;
     max-width: var(--container-max);
     margin: 96px auto 0;
@@ -40,4 +43,6 @@ const name = title.replace(/\s*→\s*$/, "");
     .end { margin-top: 72px; padding: 0 var(--space-8); }
     .end__card { padding: var(--space-8); }
   }
+  :global(.has-trails) .end { row-gap: var(--space-10); }
+  :global(.has-trails) .end__back { margin-top: calc(var(--space-6) - var(--space-10)); }
 </style>

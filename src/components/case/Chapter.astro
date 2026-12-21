@@ -7,15 +7,21 @@
 interface Props { id: string; nav: string; question: string; title: string }
 const { id, nav, question, title } = Astro.props;
 import SectionHeading from "../SectionHeading.astro";
+import TrailDivider from "../trail/TrailDivider.astro";
 ---
 <section class="chapter" id={id} data-chapter={id} aria-labelledby={`${id}-title`}>
+  <TrailDivider auto class="chapter__divider trail-only" />
   <SectionHeading name={nav} meta={question} id={`${id}-title`}>{title}</SectionHeading>
   <div class="chapter__body"><slot /></div>
 </section>
 
 <style>
-  .chapter { counter-increment: scene; display: flex; flex-direction: column; gap: var(--space-4); scroll-margin-top: var(--space-9); }
+  .chapter { position: relative; counter-increment: scene; display: flex; flex-direction: column; gap: var(--space-4); scroll-margin-top: var(--space-9); }
   .chapter__body { display: flex; flex-direction: column; gap: var(--space-8); margin-top: var(--space-6); }
   .chapter__body > :global(p), .chapter__body > :global(ul) { max-width: var(--measure-long); }
   @media (max-width: 809.98px) { .chapter { scroll-margin-top: 72px; } }
+  /* Sits in the middle of the 96px gap above the chapter (72px on phones) */
+  .chapter :global(.chapter__divider) { position: absolute; left: 0; right: 0; top: -60px; }
+  .chapter:first-child :global(.chapter__divider) { display: none; }
+  @media (max-width: 809.98px) { .chapter :global(.chapter__divider) { top: -48px; } }
 </style>
