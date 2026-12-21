@@ -10,6 +10,7 @@ import BaseLayout from "./BaseLayout.astro";
 import Showcase from "../components/case-study/Showcase.astro";
 import FrameCorners from "../components/FrameCorners.astro";
 import Nutshell from "../components/case/Nutshell.astro";
+import Impact from "../components/case/Impact.astro";
 import ChapterNav from "../components/case/ChapterNav.astro";
 import EndCard from "../components/case/EndCard.astro";
 
@@ -17,6 +18,13 @@ interface Props { project: CollectionEntry<"projects"> }
 const { project } = Astro.props;
 const d = project.data;
 const ogImage = d.card.image?.src;
+// Reading time from the MDX body: drop imports, image refs and alt text, then count words (220 wpm)
+const prose = (project.body ?? "")
+  .replace(/^import .*$/gm, "")
+  .replace(/alt:\s*"[^"]*"/g, "")
+  .replace(/<\/?[A-Za-z]+|\/?>|[{}\[\]=]/g, " ")
+  .replace(/\b(src|label|value|text|title|tag|caption|images|id|nav|question|left|right|steps|pairs|cards|options|chose|because|wide|frame|panel|note|quotes|cite|theme|rotate|n)\b\s*:?/g, " ");
+const minutes = Math.max(1, Math.round(prose.split(/\s+/).filter((w) => /[A-Za-z0-9]/.test(w)).length / 220));
 ---
 <BaseLayout title={d.seoTitle ?? d.title} description={d.description} image={ogImage}>
   <article class="ct">
@@ -30,7 +38,9 @@ const ogImage = d.card.image?.src;
         )}
         <h1 class="t-hero ct__statement">{d.statement ?? d.title}</h1>
       </div>
-      {d.nutshell && d.nutshell.length > 0 && <Nutshell items={d.nutshell} />}
+      {d.impact
+        ? <Impact groups={d.impact.groups} outcome={d.impact.outcome} chapters={d.chapters} minutes={minutes} />
+        : d.nutshell && d.nutshell.length > 0 && <Nutshell items={d.nutshell} />}
     </header>
 
     <div class="ct__main">

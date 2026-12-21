@@ -1,0 +1,134 @@
+---
+/**
+ * "My impact, in a nutshell": the case study's summary box.
+ * Left: the heading. Right: up to four groups with a handwritten label on a
+ * highlighter (amber = my own work, rose = collaboration and results),
+ * 1–2 bullets each with one **bold key phrase**, and an Outcome facts grid.
+ * Below: "On this page · about N min to read" with chips to each chapter.
+ */
+import MarginNote from "../MarginNote.astro";
+
+interface Props {
+  groups: { label: string; bullets: string[] }[];
+  outcome?: { label: string; value: string; href?: string }[];
+  chapters?: { id: string; label: string }[];
+  minutes: number;
+}
+const { groups, outcome = [], chapters = [], minutes } = Astro.props;
+const tone = (label: string) => (label === "Collaboration" || label === "Outcome" ? "rose" : "amber");
+// "**Key phrase** rest" → [ {bold}, {text} ] (one bold phrase per bullet)
+const parts = (b: string) => b.split(/(\*\*[^*]+\*\*)/).filter(Boolean).map((t) => t.startsWith("**") ? { bold: true, t: t.slice(2, -2) } : { bold: false, t });
+const external = (href: string) => /^https?:/.test(href);
+---
+<div class="impact-wrap">
+  <section class="impact" aria-labelledby="impact-title">
+    <div class="impact__head">
+      <h2 id="impact-title" class="t-h2 impact__title">My impact <span class="sr-only">in a nutshell</span></h2>
+      <span aria-hidden="true" class="impact__note-wrap"><MarginNote class="impact__note">in a nutshell</MarginNote></span>
+    </div>
+    <div class="impact__groups">
+      {groups.map((g) => (
+        <div class="impact__group">
+          <h3 class:list={["impact__label", `is-${tone(g.label)}`]}>{g.label}</h3>
+          <ul class="impact__list" role="list">
+            {g.bullets.map((b) => (
+              <li class="impact__item">
+                <span class="impact__tick" aria-hidden="true">{"\u2714\uFE0E"}</span>
+                <span>{parts(b).map((p) => p.bold ? <strong>{p.t}</strong> : p.t)}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      {outcome.length > 0 && (
+        <div class="impact__group">
+          <h3 class="impact__label is-rose">Outcome</h3>
+          <dl class="impact__facts">
+            {outcome.map((f) => (
+              <div class="impact__fact">
+                <dt class="impact__key">{f.label}</dt>
+                <dd class="impact__value">
+                  {f.href
+                    ? <a href={f.href} class="impact__link" {...(external(f.href) ? { target: "_blank", rel: "noopener" } : {})}>{f.value}</a>
+                    : f.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      )}
+    </div>
+  </section>
+
+  {chapters.length > 0 && (
+    <nav class="impact__toc" aria-label="On this page">
+      <p class="impact__toc-label">On this page · about {minutes} min to read</p>
+      <ul class="impact__chips" role="list">
+        {chapters.map((c) => <li><a class="impact__chip" href={`#${c.id}`}>{c.label}</a></li>)}
+      </ul>
+    </nav>
+  )}
+</div>
+
+<style>
+  .impact-wrap { display: flex; flex-direction: column; gap: var(--space-6); }
+  .impact {
+    display: grid;
+    grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+    gap: var(--space-10);
+    padding: var(--space-9);
+    background: var(--color-surface-card);
+    box-shadow: inset 0 0 0 1px var(--color-border-card);
+    border-radius: var(--radius-glance);
+  }
+  .impact__head { display: flex; flex-direction: column; gap: var(--space-1); }
+  .impact__title { font-size: var(--text-hero); line-height: 1.1; }
+  :global(.impact__note) { transform: rotate(-2deg); transform-origin: left center; align-self: flex-start; margin-left: var(--space-4); }
+
+  .impact__groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8) var(--space-9); }
+  .impact__group { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); }
+  .impact__label {
+    font-family: var(--font-note); font-size: var(--text-note); font-weight: 500; line-height: 1.1;
+    color: var(--highlight-text);
+    padding: 1px 8px 3px;
+    border-radius: 3px 8px 4px 9px / 6px 3px 8px 4px; /* uneven, like a highlighter stroke */
+  }
+  .impact__label.is-amber { background: var(--highlight-amber); }
+  .impact__label.is-rose { background: var(--highlight-rose); }
+
+  .impact__list { display: flex; flex-direction: column; gap: var(--space-3); padding: 0; margin: 0; list-style: none; }
+  .impact__item {
+    display: grid; grid-template-columns: 16px 1fr; gap: var(--space-2);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.55; color: var(--color-text-soft);
+  }
+  .impact__item strong { font-weight: var(--weight-medium); color: var(--color-text); }
+  .impact__tick { color: var(--color-note); font-size: 13px; line-height: 1.8; font-variant-emoji: text; }
+
+  .impact__facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-6); width: 100%; margin: 0; }
+  .impact__fact { display: flex; flex-direction: column; gap: var(--space-1); }
+  .impact__value { margin: 0; font-family: var(--font-body); font-size: 19px; line-height: 1.3; color: var(--color-text); }
+  .impact__key { font-family: var(--font-mono); font-size: 12px; color: var(--color-text-soft); }
+  .impact__link { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--color-border-card); }
+  .impact__link:hover { text-decoration-color: currentColor; }
+
+  .impact__toc { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); }
+  .impact__toc-label { font-family: var(--font-mono); font-size: 12px; color: var(--color-text-soft); }
+  .impact__chips { display: flex; flex-wrap: wrap; gap: var(--space-2); padding: 0; margin: 0; list-style: none; }
+  .impact__chip {
+    display: inline-block; padding: 4px 12px;
+    border: 0.5px solid var(--color-border-strong); border-radius: var(--radius-pill);
+    font-family: var(--font-body); font-size: 12px; color: var(--color-text-soft);
+    transition: border-color var(--duration-fast) ease, color var(--duration-fast) ease;
+  }
+  .impact__chip:hover { border-color: var(--color-note); color: var(--color-text); }
+
+  @media (max-width: 1199.98px) {
+    .impact { grid-template-columns: 1fr; gap: var(--space-7); }
+  }
+  @media (max-width: 809.98px) {
+    .impact { padding: var(--space-8) var(--space-7); }
+    .impact__groups { grid-template-columns: 1fr; gap: var(--space-8); }
+    .impact__title { font-size: var(--text-h2); }
+    .impact__value { font-size: 18px; }
+  }
+</style>

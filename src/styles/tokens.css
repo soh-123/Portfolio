@@ -122,6 +122,10 @@
   /* ── Margin notes (amber; dark enough to pass 4.5:1 on the light page) ── */
   --color-note: rgb(161 98 7);
   --redline: rgb(226 64 40);       /* Inspect mode redlines */
+  /* Highlighter behind Impact group labels: amber = my own work, rose = collaboration and results */
+  --highlight-amber: rgb(252 211 77 / 0.5);
+  --highlight-rose: rgb(140 31 45 / 0.13);
+  --highlight-text: rgb(28 25 23);
 
   /* ── Focus ring (derived, for accessibility) ──────────── */
   --color-focus: var(--color-accent-burgundy);
@@ -241,6 +245,9 @@
   --color-text-link: rgb(150 180 255);
   --color-note: rgb(252 211 77);
   --redline: rgb(240 90 66);
+  --highlight-amber: rgb(252 211 77 / 0.2);
+  --highlight-rose: rgb(236 128 140 / 0.22);
+  --highlight-text: rgb(245 240 230);
   --step-1: rgb(250 140 110);
   --step-2: rgb(252 211 77);
   --step-3: rgb(110 220 170);

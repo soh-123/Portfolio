@@ -98,6 +98,11 @@ const projects = defineCollection({
       statement: z.string().optional(),
       /** "In a nutshell" pairs (Ownership, Platform, Scope, Timeline, Status, Tools): all optional */
       nutshell: z.array(z.object({ label: z.string(), value: z.string(), href: z.string().optional() })).optional(),
+      /** "My impact, in a nutshell": up to three bullet groups (1–2 bullets, **one bold phrase** each) + an Outcome facts grid. Facts from the case study only. */
+      impact: z.object({
+        groups: z.array(z.object({ label: z.enum(["Ownership", "Interaction & systems", "Collaboration"]), bullets: z.array(z.string()).min(1).max(2) })).max(3),
+        outcome: z.array(z.object({ label: z.enum(["Status", "Platform", "Timeline", "Handoff"]), value: z.string(), href: z.string().optional() })).optional(),
+      }).optional(),
       /** Chapter nav: ids match <Chapter id> / <SubChapter id> in the MDX */
       chapters: z
         .array(z.object({ id: z.string(), label: z.string(), children: z.array(z.object({ id: z.string(), label: z.string() })).optional() }))
