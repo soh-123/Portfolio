@@ -15,23 +15,41 @@ description: "Kody is a playful edtech mobile app aimed at children around ages 
 
 wideTitle: true
 introPhoneLarge: true
-intro: "Kody is a playful edtech mobile app aimed at children around ages 9–12 that seeks to spark curiosity and build coding skills through interactive lessons, games, and hands-on exploration. The project was completed in a 4 week timeframe, with the designer working solo."
+template: chapters
+breadcrumb: ["Education technology", "Coding app for kids aged 9–12", "Mobile app"]
+statement: "Coding for 9–12-year-olds: not too childish, not too complex."
 showcase:
   kind: image
   images:
     - image: ../../assets/projects/kody/showcase.png
       alt: Kody app screens for teaching programming to kids
-details: split
-meta:
-  - { label: Role, value: UI/UX Designer }
-  - { label: Industry, value: Education Technology }
-  - { label: Tools, value: "Figma, Miro" }
-  - { label: Time, value: 4 Weeks }
-  - { label: Prototype, value: Click Here, href: "https://www.figma.com/proto/hAsagyzlezumiQeadCp1Rz/Kody---teaching-programming-for-kids?page-id=20%3A0&node-id=223-17396&viewport=-310%2C-1160%2C0.13&t=7mZBkjhjr92AaJUk-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=223%3A17396" }
-glance:
-  problem: "Coding apps for 9–12-year-olds are either too childish or too complex, so kids get bored or overwhelmed and lose interest."
-  did: "Researched child development and coding education, prioritized ideas by value versus complexity, and iterated through 9+ Figma versions with feedback from kids, solo in 4 weeks."
-  outcome: "Testing drove three key changes: a learning path matched to each child’s grade, visual progress tiles instead of statistics, and a visual progress bar for onboarding."
+impact:
+  groups:
+    - label: Ownership
+      bullets:
+        - "**Solo, in 4 weeks**: research on child development and coding education, then 9+ Figma versions."
+    - label: Interaction & systems
+      bullets:
+        - "**A learning path matched to each child’s grade.**"
+        - "**Visual progress**: big tiles instead of statistics, and a progress bar for onboarding."
+    - label: Collaboration
+      bullets:
+        - "**Feedback from kids** in testing drove three key changes."
+  outcome:
+    - { label: Status, value: "Interactive prototype", href: "https://www.figma.com/proto/hAsagyzlezumiQeadCp1Rz/Kody---teaching-programming-for-kids?page-id=20%3A0&node-id=223-17396&viewport=-310%2C-1160%2C0.13&t=7mZBkjhjr92AaJUk-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=223%3A17396" }
+    - { label: Platform, value: "Mobile app, ages 9–12" }
+    - { label: Timeline, value: "4 weeks" }
+chapters:
+  - { id: situation, label: Situation }
+  - { id: task, label: Task }
+  - id: action
+    label: Action
+    children:
+      - { id: research, label: Research }
+      - { id: ideas, label: Ideas }
+      - { id: testing, label: Testing }
+  - { id: result, label: Result }
+  - { id: reflection, label: Reflection }
 next:
   title: Dental Management System →
   href: /projects/dentstorm
@@ -50,141 +68,147 @@ import learningPath from "../../assets/projects/kody/learning-path.png";
 import profile from "../../assets/projects/kody/profile.png";
 import onboarding from "../../assets/projects/kody/onboarding.png";
 
-<Split meta={frontmatter.meta}>
+<Chapter id="situation" nav="Situation" question="What was the problem?" title="Coding apps for kids are either too childish or too complex.">
 
-<CaseSection title="Challenge" nested>
+Children aged 9–12 learn quickly, are naturally curious, and are at a stage where building problem-solving skills is key.
 
-<Rich tone="secondary" wp="328px">
+<CaseFigure wide tag="Problem" caption="Two ways coding apps fail kids: too childlike or too complicated." images={[
+  { src: challenge, alt: "Two ways coding apps fail kids: too childlike or too complicated" },
+]} />
 
-Children aged 9–12 learn quickly, are naturally curious, and are in a developmental phase where building problem-solving skills is key.
+There aren’t many apps to support them with programming or robotics. Too childlike, and kids get bored quickly. Too complicated, and they get overwhelmed and lose interest.
 
-</Rich>
+</Chapter>
 
-<Figure src={challenge} alt="Two ways coding apps fail kids: too childlike or too complicated" h={201} hp={116} r="16px" />
+<Chapter id="task" nav="Task" question="What did I need to do?" title="Find the best way to teach programming to 9–12-year-olds.">
 
-<Rich tone="secondary" wp="322px">
+Tailor the learning experience to their developmental stage and curiosity, so coding feels engaging, accessible and age-appropriate.
 
-There aren't many apps to support their learning journey when it comes to programming or robotics. Either they're too childlike, so kids get bored quickly, or too complicated, so they get overwhelmed and lose interest.
+<FactPairs pairs={[
+  { label: "Users", value: "Children aged 9–12" },
+  { label: "Time", value: "4 weeks, solo" },
+  { label: "Tools", value: "Figma, Miro" },
+]} />
 
-</Rich>
+</Chapter>
 
-</CaseSection>
+<Chapter id="action" nav="Action" question="How did I approach it?" title="Understand the child first, then test with kids and iterate.">
 
-<CaseSection title="Solution" nested>
+<SubChapter id="research" nav="Research" question="Who is the user?" title="Children this age learn through concrete, intuitive interaction.">
 
-<Rich tone="secondary" wp="320px">
+To understand my young users, I focused on three research paths.
 
-Find the best approach to teach programming to children aged 9–12, tailoring the learning experience to their developmental stage and curiosity, and making coding education engaging, accessible, and age-appropriate.
+<CaseFigure wide tag="Research" caption="Cognitive development, mobile interaction, and the limits of teaching programming." images={[
+  { src: researchPaths, alt: "The three research paths: cognitive development, mobile interaction and limitations of teaching programming" },
+]} />
 
-</Rich>
+Children aged 7–12 understand the world through logical thinking more than abstract concepts. Their learning needs concrete, intuitive interactions.
 
-</CaseSection>
+<CaseFigure wide tag="Cognitive development" caption="Piaget’s stages: ages 7–12 understand the world through logical thinking." images={[
+  { src: research2, alt: "Cognitive development: Piaget’s stages, showing that ages 7–12 understand the world through logical thinking" },
+]} />
 
-</Split>
+<CaseFigure wide tag="Mobile interaction" caption="Less motor load, more visual or auditory engagement." images={[
+  { src: research3, alt: "Mobile interaction research: less motor load and more visual or auditory engagement" },
+]} />
 
-<CaseSection title="Research">
+Many studies show that programming is hard at this age. Complexity often overwhelms children, reducing motivation and retention.
 
-<Rich tone="secondary">
+<CaseFigure wide tag="Limits" caption="Teaching certain code segments to create an early interest." images={[
+  { src: research4, alt: "Limitations of teaching programming: teaching certain code segments to create an early interest" },
+]} />
 
-**To better understand my little user, I focused on 3 main paths:**
+These insights, and listening to the target audience’s experiences, shaped the design direction.
 
-</Rich>
+<CaseFigure wide tag="Synthesis" caption="Interview notes and clustered themes." images={[
+  { src: research5, alt: "Interview notes and clustered themes from analyzing the research data" },
+]} />
 
-<Figure src={researchPaths} alt="The three research paths: cognitive development, mobile interaction and limitations of teaching programming" h={217} hp={162} wp={322} r="16px" />
+</SubChapter>
 
-<Figure src={research2} alt="Cognitive development: Piaget’s stages, showing that ages 7–12 understand the world through logical thinking" h={376} hp={162} wp={322} r="16px" />
+<SubChapter id="ideas" nav="Ideas" question="Which idea came first?" title="The most valuable idea that was doable to build.">
 
-After a deep dive into child psychology and advanced methods for teaching programming, research shows that children between ages 7–12 understand the world more through logical thinking than through abstract concepts, meaning their learning requires concrete, intuitive interactions.
+I used the 2-minute idea generation method, then arranged the ideas on a complexity–value prioritization graph.
 
-<Figure src={research3} alt="Mobile interaction research: less motor load and more visual or auditory engagement" h={403} ht={356} wt={648} hp={162} wp={322} r="16px" />
-
-<Figure src={research4} alt="Limitations of teaching programming: teaching certain code segments to create an early interest" h={350} hp={162} wp={322} r="16px" />
-
-Many studies highlight that programming can be particularly difficult for that age group — complexity often overwhelms them, reducing motivation and retention.
-
-<Figure src={research5} alt="Interview notes and clustered themes from analyzing the research data" h={344} ht={314} wt={653} hp={162} wp={322} r="16px" />
-
-Based on these insights and listening to the target audience’s experiences, the design direction was shaped to match the cognitive and interaction characteristics of 9–12-year-old children.
-
-</CaseSection>
-
-<CaseSection title="Design">
-
-#### Ideation & Prioritization
-
-<Rich tone="secondary">
-
-To help with coming up with the best idea, I used the 2-minute idea generation method and arranged the ideas on a complexity-value feature prioritization graph to find the best idea that would be doable to build.
-
-</Rich>
-
-<ImageRow gap={10} h={298} ht={269} r="16px" phone="hidden" images={[
+<CaseFigure maxWidth={360} tag="Ideation" caption="Two-minute ideas, then the complexity–value graph." images={[
   { src: ideas, alt: "Sticky notes from the two-minute idea generation" },
   { src: prioritization, alt: "Ideas arranged on a complexity and value prioritization graph" },
 ]} />
 
-<Rich tone="secondary">
+<DesignMove n="01" title="One design system">
 
-**Design System**
+Colors, logo, buttons, UI elements and typography.
 
-</Rich>
+<CaseFigure wide tag="Design system" caption="The Kody design system." images={[
+  { src: designSystem, alt: "Kody design system: colors, logo, buttons, UI elements and typography" },
+]} />
 
-<Figure src={designSystem} alt="Kody design system: colors, logo, buttons, UI elements and typography" h={420} ht={360} hp={240} r="16px" />
+</DesignMove>
 
-#### Major Improvements to the Design
+</SubChapter>
 
-<Rich tone="secondary">
+<SubChapter id="testing" nav="Testing" question="What did testing change?" title="Three changes came straight from kids’ reactions.">
 
-Developing the task flow helped me understand the experience from the user’s perspective, structure the app logically, and determine the best approach to integrate features that matter most to children.
+Developing the task flow helped me see the experience from the user’s side, and decide how to fit in the features that matter most to children.
 
-</Rich>
+<DesignMove n="02" title="A learning path matched to their grade">
 
-<MediaRow src={learningPath} alt="Learning path screen, before and after the layout change" h={390} ht={324} hp={300} pgap={50}>
+Users reacted negatively to content made for children even one school grade above or below their own. They also wanted more detail about the next level, without it being too serious or too childish.
 
-<Rich width="332px">
+<CaseFigure frame maxWidth={460} tag="Before and after" caption="The learning path, before and after the layout change." images={[
+  { src: learningPath, alt: "Learning path screen, before and after the layout change" },
+]} />
 
-**Changing the learning path layout**<br /><br />I found that users reacted negatively to content designed for children who were even one school grade below or above their own level. <br /><br />And they wanted to know more details about the next level without being too serious or too childish.
+</DesignMove>
 
-</Rich>
+<DesignMove n="03" title="Tiles instead of statistics">
 
-</MediaRow>
+<DecisionBlock
+  options="Keep the profile statistics, or show the same information as big squares with matching icons"
+  chose="Big squares with matching icons"
+  because="Users didn’t interact with the statistics, which defeated the reason for adding them"
+/>
 
-<MediaRow src={profile} alt="Profile screen, before and after replacing the statistics with large tiles" h={390} ht={324} hp={300} pgap={60} reverse>
+The statistics were there to build accountability and encourage the user. The squares got great feedback.
 
-<Rich width="332px">
+<CaseFigure maxWidth={460} tag="Before and after" caption="The profile, before and after replacing the statistics." images={[
+  { src: profile, alt: "Profile screen, before and after replacing the statistics with large tiles" },
+]} />
 
-**Remove Statistics**
+</DesignMove>
 
-<br />Originally designed to build accountability and encourage the user.<br /><br />Based on feedback, users didn’t interact with the statistics on the profile screen, which defeated the reason for adding them.<br /><br />Instead, showing the same information in big squares with matching icons got great feedback.
+<DesignMove n="04" title="A visual progress bar for onboarding">
 
-</Rich>
+In testing, most users were overwhelmed by onboarding. Step numbers were already there, but this age group is drawn more to visuals.
 
-</MediaRow>
+<CaseFigure maxWidth={460} tag="Before and after" caption="An onboarding step, before and after the progress bar." images={[
+  { src: onboarding, alt: "Onboarding step, before and after adding a visual progress bar" },
+]} />
 
-<MediaRow src={onboarding} alt="Onboarding step, before and after adding a visual progress bar" h={390} ht={324} hp={300} pgap={40}>
+</DesignMove>
 
-<Rich width="332px">
+</SubChapter>
 
-**Visual progress bar**
+</Chapter>
 
-<br />During the testing sessions, I found that most users were overwhelmed by the onboarding process.<br /><br />I had already added step numbers, but I found that this age group is drawn more to visuals.
+<Chapter id="result" nav="Result" question="Where did it land?" title="Testing drove three key changes, across 9+ Figma versions.">
 
-</Rich>
+<FactPairs pairs={[
+  { label: "Learning path", value: "Matched to each child’s grade" },
+  { label: "Profile", value: "Visual tiles instead of statistics" },
+  { label: "Onboarding", value: "A visual progress bar" },
+]} />
 
-</MediaRow>
+You can [open the prototype](https://www.figma.com/proto/hAsagyzlezumiQeadCp1Rz/Kody---teaching-programming-for-kids?page-id=20%3A0&node-id=223-17396&viewport=-310%2C-1160%2C0.13&t=7mZBkjhjr92AaJUk-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=223%3A17396) in Figma.
 
-</CaseSection>
+</Chapter>
 
-<CaseSection title="Conclusion" ptop={50}>
+<Chapter id="reflection" nav="Reflection" question="What did I learn?" title="Kody was my first full UX project.">
 
-<Rich tone="secondary">
+<LearningCards cards={[
+  { title: "Iterate", text: "Over 9 Figma file versions showed how much good design depends on iteration and feedback." },
+  { title: "Be intentional", text: "Every design decision needs an intention behind it." },
+  { title: "Plan for accessibility", text: "Accessibility standards belong in the plan from the start, like the planned WCAG compliance." },
+]} />
 
-Kody was my first full UX project. Through the process, many lessons were learned: the importance of iteration (over 9 Figma file versions), the need for intention in every design decision, and adherence to accessibility standards (e.g. planned WCAG compliance). 
-
-<Gap />
-
-More importantly — beyond the deliverables — the journey gave a real sense of what working through a full UX process feels like. The designer realized that good design is not just about output, but about aligning solutions with real user needs, constantly seeking feedback, and being willing to iterate and improve.
-
-</Rich>
-
-</CaseSection>
+</Chapter>
