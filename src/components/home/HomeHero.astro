@@ -1,7 +1,8 @@
 ---
 /**
- * Home hero: centred column. Dotted trail, greeting with a small avatar,
- * where she is now, one paragraph, then two quiet links.
+ * Home hero, on the same edges as the rest of the page: text on the left
+ * (greeting with a small avatar, where she is now, one paragraph, two quiet
+ * links), the dotted trail on the right. On phones the trail sits on top.
  */
 import { Image } from "astro:assets";
 import TrailLoop from "./TrailLoop.astro";
@@ -47,16 +48,16 @@ const now: { label: string; place: string; href?: string }[] = [
 <style>
   .hero {
     width: 100%;
-    max-width: var(--container-max);
+    max-width: calc(var(--container-footer) + 64px); /* same edges as Recent Work */
     margin-inline: auto;
-    padding: var(--space-8) 32px var(--space-12);
-    display: flex;
-    flex-direction: column;
+    padding: var(--space-12) 32px var(--space-9);
+    display: grid;
+    grid-template-columns: minmax(0, 500px) minmax(0, 1fr);
     align-items: center;
-    gap: var(--space-10);
+    column-gap: var(--space-11);
   }
-  .hero__banner { width: 100%; max-width: 540px; }
-  .hero__col { width: 100%; max-width: 520px; display: flex; flex-direction: column; gap: var(--space-5); }
+  .hero__banner { grid-column: 2; grid-row: 1; justify-self: end; width: 100%; max-width: 480px; }
+  .hero__col { grid-column: 1; grid-row: 1; display: flex; flex-direction: column; gap: var(--space-5); }
 
   .hero__hi { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.3em; }
   .hero__avatar {
@@ -93,6 +94,8 @@ const now: { label: string; place: string; href?: string }[] = [
   @keyframes hero-appear { from { opacity: 0; transform: translateY(24px); } }
 
   @media (max-width: 809.98px) {
-    .hero { padding: var(--space-5) var(--space-8) var(--space-11); gap: var(--space-8); }
+    .hero { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-8); padding: var(--space-5) var(--space-8) var(--space-11); }
+    .hero__banner { grid-column: 1; grid-row: 1; justify-self: start; max-width: 420px; }
+    .hero__col { grid-row: 2; }
   }
 </style>
